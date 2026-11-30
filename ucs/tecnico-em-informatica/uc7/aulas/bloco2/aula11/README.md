@@ -38,3 +38,9 @@ Nas Aulas 07 e 08, a equipe gerenciou usuários locais máquina por máquina. Ag
 3. Migrar os usuários dos setores para dentro de suas respectivas OUs.
 4. Criar os grupos de segurança de domínio e associar as contas corporativas.
 5. Delegar controle de redefinição de senha na OU Secretaria para o usuário da TI.
+
+---
+
+## Materiais de Apoio
+
+- [`scripts/README.md`](scripts/README.md) --- scripts de logon: conceitos, exemplos em batch e PowerShell, publicação, testes e boas práticas.
