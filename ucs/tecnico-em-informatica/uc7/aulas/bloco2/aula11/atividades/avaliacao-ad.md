@@ -3,7 +3,7 @@
 **Entrega:** relatório individual com prints do servidor configurado, domínio criado, usuários e grupos no AD, cliente ingressado e login de usuário de domínio funcionando.  
 **Formato:** individual  
 **Ponto de partida:** duas VMs limpas, sem funções instaladas e sem domínio:
-- `HZ-DC01` — Windows Server recém-instalado;
+- `HZ-DC01` — Windows Server com **Desktop Experience** (interface gráfica), recém-instalado;
 - `HZ-CLI01` — Windows 10 recém-instalado.
 
 > **Regra de ouro:** o cliente só entra no domínio se o **DNS preferencial for o IP do controlador**. Apontar para o roteador ou para `8.8.8.8` faz o ingresso e o login falharem, mesmo com a senha correta.
@@ -33,6 +33,7 @@ Configure **as duas VMs** (`HZ-DC01` e `HZ-CLI01`) com os mesmos recursos:
 
 | Item | Configuração |
 | :--- | :--- |
+| Sistema operacional | Windows Server com **Desktop Experience** no servidor e Windows 10 no cliente |
 | Memória RAM | `2048 MB` (2 GB) |
 | Processadores | `1 vCPU` |
 | Disco rígido | `40 GB` |
@@ -49,6 +50,8 @@ Passo a passo:
 6. Inicie as duas VMs.
 
 > As duas VMs precisam estar na **mesma rede interna**. Se uma estiver em NAT ou no modo Bridge, o cliente não encontrará o controlador de domínio.
+>
+> No `HZ-DC01`, use a instalação **Windows Server com Desktop Experience**. A versão **Server Core** não possui a interface gráfica necessária para esta atividade.
 
 ---
 

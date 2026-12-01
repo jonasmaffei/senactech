@@ -62,9 +62,9 @@
   h1 { font-size: clamp(1.8rem, 3.8vw, 2.9rem); line-height: 1.1; margin: 0 0 14px; font-weight: 700; }
   h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); margin: 0 0 14px; line-height: 1.15; }
   h3 { font-size: 1.05rem; margin: 0 0 6px; color: var(--text); }
-  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 75ch; }
+  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 78ch; }
   p strong, li strong { color: var(--text); }
-  .lead { font-size: 1.12rem; color: var(--text); max-width: 75ch; }
+  .lead { font-size: 1.12rem; color: var(--text); max-width: 78ch; }
   .muted { color: var(--muted); font-weight: 400; }
   .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .pill {
@@ -84,6 +84,8 @@
   }
   .card h3 { line-height: 1.3; }
   .card p { font-size: .92rem; margin: 0; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .card li { margin-bottom: 4px; }
   .card-num {
     display: inline-block; font-size: .7rem; letter-spacing: .12em;
     color: var(--accent-2); font-weight: 700; margin-bottom: 4px;
@@ -100,26 +102,33 @@
     border-color: rgba(239,68,68,.5);
     background: linear-gradient(180deg, rgba(239,68,68,.12), var(--panel-2));
   }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
   .code-box {
     background: #060913; border: 1px solid var(--border);
     border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
     font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
+    line-height: 1.6;
   }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
   .code-box span.orange { color: var(--accent-3); }
 
-  /* Tabela de Comparação de Camadas */
   .layers-table {
-    width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: 8px;
+    width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: 8px;
   }
   .layers-table th, .layers-table td {
-    padding: 8px 12px; border: 1px solid var(--border); text-align: left;
+    padding: 7px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top;
   }
   .layers-table th {
     background: var(--panel-2); color: var(--text); font-weight: 600;
   }
   .layers-table tr:nth-child(even) { background: rgba(255,255,255,.02); }
+  .layers-table td code { white-space: nowrap; }
   .badge {
     display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: .75rem; font-weight: bold;
   }
@@ -129,20 +138,30 @@
   .b-link { background: #f59e0b; color: #1e1e1e; }
   .b-phy { background: #64748b; color: white; }
 
-  /* Diagrama de Encapsulamento */
-  .encap-flow {
-    display: flex; flex-direction: column; gap: 8px; margin: 10px 0;
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
   }
-  .encap-step {
-    display: flex; align-items: center; gap: 10px; font-size: .88rem;
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
   }
-  .encap-layer {
-    width: 140px; padding: 6px 10px; border-radius: 6px; font-weight: bold; text-align: center;
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
   }
-  .encap-pdu {
-    padding: 6px 12px; background: #060913; border: 1px dashed var(--border); border-radius: 6px;
-    font-family: monospace; color: var(--accent-2); flex: 1;
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
   }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
 
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
@@ -170,62 +189,486 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 12</div>
-  <div id="counter">1 / 4</div>
+  <div id="counter">1 / 20</div>
 </header>
 <main id="deck">
+
 <section class="slide active">
-              <span class="kicker">UC7 · Bloco 2 · Aula 12</span>
-              <h1>Serviço de DNS no Windows Server</h1>
-              <p class="lead">Domine a gestão de zonas diretas, zonas reversas, tipos de registros essenciais e encaminhadores condicionais.</p>
-              <div class="meta-row">
-                <span class="pill">Carga: 3 horas</span>
-                <span class="pill">Resolução de Nomes</span>
-                <span class="pill">DNS Integrado ao AD</span>
-              </div>
-              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-            </section>
+  <span class="kicker">UC7 · Bloco 2 · Aula 12</span>
+  <h1>DNS no Windows Server</h1>
+  <p class="lead">Do nome ao endereço IP: como o DNS sustenta o Active Directory, os serviços e a navegação da NexaTech.</p>
+  <div class="meta-row">
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">Camada de aplicação</span>
+    <span class="pill">Porta 53 (UDP/TCP)</span>
+    <span class="pill">Zonas integradas ao AD</span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight">
+      <span class="card-num">01</span>
+      <h3>Resolve nomes</h3>
+      <p>Traduz nomes amigáveis, como <code>app.nexatech.local</code>, para endereços IP.</p>
+    </div>
+    <div class="card highlight">
+      <span class="card-num">02</span>
+      <h3>Localiza o domínio</h3>
+      <p>O cliente usa o DNS para encontrar o controlador de domínio e os serviços do AD.</p>
+    </div>
+    <div class="card highlight">
+      <span class="card-num">03</span>
+      <h3>Abre a internet</h3>
+      <p>Encaminhadores permitem resolver nomes externos sem perder o controle da zona interna.</p>
+    </div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Zonas de Resolução</span>
-              <h2>Zonas de Pesquisa Direta vs. Reversa</h2>
-              <div class="grid cols-2" style="margin-top:14px;">
-                <div class="card highlight">
-                  <h3>Zona de Pesquisa Direta</h3>
-                  <p><strong>Traduz: Nome &rarr; Endereço IP</strong></p>
-                  <p>Exemplo: <code>app.nexatech.local &rarr; 192.168.10.20</code></p>
-                  <p>Indispensável para que os navegadores e estações alcancem os servidores.</p>
-                </div>
-                <div class="card">
-                  <h3>Zona de Pesquisa Reversa</h3>
-                  <p><strong>Traduz: Endereço IP &rarr; Nome FQDN</strong></p>
-                  <p>Exemplo: <code>192.168.10.10 &rarr; dc01.nexatech.local</code></p>
-                  <p>Registros PTR. Vital para servidores de e-mail, diagnósticos de segurança e ferramentas de log.</p>
-                </div>
-              </div>
-            </section>
+  <span class="kicker">Fundamentos</span>
+  <h2>O que é DNS e por que ele importa?</h2>
+  <p class="lead">DNS (<em>Domain Name System</em>) é a “agenda telefônica” da rede: converte nomes legíveis por pessoas em endereços IP usados pelas máquinas.</p>
+  <div class="grid cols-3" style="margin-top:14px;">
+    <div class="card">
+      <h3>Nome (FQDN)</h3>
+      <p><code>dc01.nexatech.local.</code></p>
+      <p class="small">Host + domínio + ponto final da raiz.</p>
+    </div>
+    <div class="card">
+      <h3>Endereço IP</h3>
+      <p><code>192.168.10.10</code></p>
+      <p class="small">É o endereço que a máquina realmente usa para conversar.</p>
+    </div>
+    <div class="card">
+      <h3>Porta 53</h3>
+      <p>UDP para consultas rápidas; TCP para transferências de zona e respostas grandes.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Sem DNS:</strong> o usuário precisaria decorar IPs. <strong>Com DNS:</strong> usa nomes, e o AD consegue localizar o controlador de domínio automaticamente.</div>
+</section>
+
 <section class="slide">
-              <span class="kicker">Encaminhadores</span>
-              <h2>Como o DNS Local resolve a Internet (Forwarders)</h2>
-              <p class="lead">O servidor DC01 é autoritativo apenas para <code>nexatech.local</code>. Como ele resolve sites externos como <code>senac.br</code>?</p>
-              <div class="grid cols-2" style="margin-top:14px;">
-                <div class="card">
-                  <h3>Encaminhadores (Forwarders)</h3>
-                  <p>Configuramos no DNS do Windows para repassar qualquer consulta desconhecida para o Gateway (pfSense <code>192.168.10.1</code>) ou para DNSs públicos (<code>1.1.1.1</code> / <code>8.8.8.8</code>).</p>
-                </div>
-                <div class="card">
-                  <h3>Dicas de Raiz (Root Hints)</h3>
-                  <p>Se os encaminhadores falharem, o DNS consulta diretamente os 13 servidores-raiz mundiais da internet (A até M).</p>
-                </div>
-              </div>
-            </section>
+  <span class="kicker">Hierarquia</span>
+  <h2>Como o DNS é organizado</h2>
+  <p class="lead">O DNS é uma base distribuída e hierárquica. Nenhum servidor conhece “toda a internet”; cada um responde pela sua parte.</p>
+  <div class="flow">
+    <div class="flow-step"><strong>1. Raiz</strong>“.” — aponta para os TLDs</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2. TLD</strong>“br”, “com”, “local” no laboratório</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3. Autoritativo</strong>“nexatech.local” no DC01</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4. Resposta</strong>Nome → IP</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:10px;">
+    <div class="card">
+      <h3>No laboratório</h3>
+      <p>O <code>DC01</code> é autoritativo pela zona <code>nexatech.local</code>. Ele responde pelos nomes internos da empresa.</p>
+    </div>
+    <div class="card">
+      <h3>Para a internet</h3>
+      <p>O <code>DC01</code> não é autoritativo por <code>senac.br</code>. Ele usa <strong>encaminhadores</strong> ou <strong>root hints</strong> para consultar fora.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:10px;">O domínio <code>.local</code> é interno do laboratório; ele não é resolvido na internet pública.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fechamento</span>
-              <h2>Conclusão da Aula 12</h2>
-              <div class="next">
-                <span>Próxima Aula</span>
-                <strong>Aula 13 - DHCP no Windows Server</strong>
-                <p>Criação de escopos, faixas de exclusão, reservas por MAC e autorização do serviço no Active Directory.</p>
-              </div>
-            </section>
+  <span class="kicker">Resolução</span>
+  <h2>O caminho de uma consulta DNS</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1. Cache local</strong>O cliente já sabe? Usa o cache.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2. DNS do cliente</strong>Pergunta ao DC01.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3. Cache do servidor</strong>O DC01 já consultou antes?</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4. Encaminhador</strong>Consulta o pfSense ou DNS público.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5. Autoritativo</strong>O servidor dono da zona responde.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>6. Cache + TTL</strong>Resposta fica guardada por um tempo.</div>
+  </div>
+  <p>Em uma consulta <strong>recursiva</strong>, o cliente pede a resposta final. Em uma consulta <strong>iterativa</strong>, cada servidor indica o próximo a ser consultado.</p>
+  <div class="code-box"><span class="comment"># Exemplo no cliente</span><br>C:\&gt; nslookup app.nexatech.local<br>Servidor:  dc01.nexatech.local<br>Address:  192.168.10.10<br><br>Nome:    app.nexatech.local<br>Address:  192.168.10.20</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Papéis</span>
+  <h2>Tipos de servidor DNS</h2>
+  <div class="grid cols-2">
+    <div class="card highlight">
+      <h3>Recursivo</h3>
+      <p>Recebe a consulta do cliente e busca a resposta completa, consultando outros servidores quando necessário.</p>
+    </div>
+    <div class="card highlight">
+      <h3>Autoritativo</h3>
+      <p>É o “dono” da zona. Responde com segurança pelos registros de um domínio, como <code>nexatech.local</code>.</p>
+    </div>
+    <div class="card">
+      <h3>Encaminhador (forwarder)</h3>
+      <p>Não resolve tudo sozinho: repassa consultas desconhecidas para outro servidor DNS.</p>
+    </div>
+    <div class="card">
+      <h3>Somente cache</h3>
+      <p>Não possui zonas próprias. Apenas guarda respostas temporariamente para acelerar consultas.</p>
+    </div>
+  </div>
+  <div class="note"><strong>No Windows Server:</strong> o mesmo servidor pode ser autoritativo pela zona interna, recursivo para os clientes e encaminhador para a internet. É o caso do <code>DC01</code>.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Zonas de Resolução</span>
+  <h2>Zonas de Pesquisa Direta vs. Reversa</h2>
+  <div class="grid cols-2" style="margin-top:14px;">
+    <div class="card highlight">
+      <h3>Zona de Pesquisa Direta</h3>
+      <p><strong>Traduz: Nome → Endereço IP</strong></p>
+      <p>Exemplo: <code>app.nexatech.local → 192.168.10.20</code></p>
+      <p>Indispensável para que navegadores e estações alcancem os servidores.</p>
+    </div>
+    <div class="card">
+      <h3>Zona de Pesquisa Reversa</h3>
+      <p><strong>Traduz: Endereço IP → Nome FQDN</strong></p>
+      <p>Exemplo: <code>192.168.10.10 → dc01.nexatech.local</code></p>
+      <p>Usa registros <strong>PTR</strong>. Vital para e-mail, diagnósticos de segurança e ferramentas de log.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Por que a reversa importa?</strong> Muitos sistemas registram o IP e depois precisam descobrir o nome. Sem PTR, a auditoria fica mais difícil e alguns serviços recusam a conexão.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Tipos de zona</span>
+  <h2>Primária, secundária e integrada ao AD</h2>
+  <table class="layers-table">
+    <thead>
+      <tr><th>Tipo</th><th>O que é</th><th>Uso típico</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Primária</strong></td><td>Zona mestre, onde as alterações são feitas.</td><td>Zona <code>nexatech.local</code> no DC01.</td></tr>
+      <tr><td><strong>Secundária</strong></td><td>Cópia somente leitura obtida por transferência de zona.</td><td>Servidor DNS adicional para redundância.</td></tr>
+      <tr><td><strong>Stub</strong></td><td>Contém apenas os registros necessários para localizar outro DNS.</td><td>Delegação e integração entre redes.</td></tr>
+      <tr><td><strong>Integrada ao AD</strong></td><td>Os dados ficam no banco do Active Directory, não em arquivo local.</td><td>Replicação automática entre controladores.</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:12px;">Em domínio Active Directory, a zona integrada ao AD é a escolha mais comum: ela usa a replicação do próprio AD e permite <strong>atualizações dinâmicas seguras</strong>.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Registros DNS</span>
+  <h2>Registros essenciais — parte 1</h2>
+  <table class="layers-table">
+    <thead>
+      <tr><th>Tipo</th><th>Função</th><th>Exemplo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>A</strong></td><td>Nome do host para IPv4.</td><td><code>dc01.nexatech.local → 192.168.10.10</code></td></tr>
+      <tr><td><strong>AAAA</strong></td><td>Nome do host para IPv6.</td><td><code>dc01.nexatech.local → 2001:db8::10</code></td></tr>
+      <tr><td><strong>CNAME</strong></td><td>Apelido que aponta para outro nome.</td><td><code>app.nexatech.local → srv-app.nexatech.local</code></td></tr>
+      <tr><td><strong>PTR</strong></td><td>IP para nome, usado na zona reversa.</td><td><code>192.168.10.10 → dc01.nexatech.local</code></td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:12px;">O <strong>TTL</strong> (<em>Time To Live</em>) define por quanto tempo a resposta pode ficar em cache. TTL curto acelera mudanças; TTL longo reduz consultas.</p>
+  <div class="note"><strong>CNAME não pode ser usado na raiz da zona</strong> e não deve apontar para outro CNAME. Prefira apontar para um registro A.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Registros DNS</span>
+  <h2>Registros essenciais — parte 2</h2>
+  <table class="layers-table">
+    <thead>
+      <tr><th>Tipo</th><th>Função</th><th>Exemplo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>MX</strong></td><td>Servidor de e-mail do domínio.</td><td><code>mail.nexatech.local</code> com prioridade 10</td></tr>
+      <tr><td><strong>NS</strong></td><td>Servidor autoritativo pela zona.</td><td><code>ns1.nexatech.local</code></td></tr>
+      <tr><td><strong>SOA</strong></td><td>Informações administrativas da zona: serial, refresh, retry, expire e TTL mínimo.</td><td>Criado automaticamente com a zona.</td></tr>
+      <tr><td><strong>SRV</strong></td><td>Localiza serviços por protocolo, porta e prioridade.</td><td><code>_ldap._tcp.dc._msdcs.nexatech.local</code></td></tr>
+      <tr><td><strong>TXT</strong></td><td>Texto livre para validações e políticas.</td><td>SPF, DKIM, verificação de domínio.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>SRV é o registro mais importante para o AD:</strong> é por meio dele que o cliente descobre qual servidor oferece LDAP e Kerberos.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">DNS + Active Directory</span>
+  <h2>Por que o AD depende do DNS?</h2>
+  <p class="lead">O Active Directory não funciona “no IP”: ele depende de nomes e registros SRV para localizar serviços.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card highlight">
+      <h3>Registros SRV</h3>
+      <p>Informam onde estão LDAP, Kerberos e o catálogo global. Exemplo: <code>_ldap._tcp.dc._msdcs.nexatech.local</code>.</p>
+    </div>
+    <div class="card highlight">
+      <h3>Zona _msdcs</h3>
+      <p>Subzona criada na promoção do domínio. Contém os registros que permitem ao cliente encontrar o controlador.</p>
+    </div>
+    <div class="card">
+      <h3>Atualizações dinâmicas</h3>
+      <p>O cliente registra seu próprio nome no DNS. Em domínio, use <strong>Secure only</strong> para exigir autenticação.</p>
+    </div>
+    <div class="card">
+      <h3>Replicação</h3>
+      <p>Com zona integrada ao AD, os registros são replicados entre controladores de domínio automaticamente.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Regra de ouro:</strong> o DC01 deve apontar o DNS para si mesmo (ou para outro DC). O cliente deve apontar para o DC01. Nunca use <code>8.8.8.8</code> como DNS primário de uma máquina do domínio.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Windows Server</span>
+  <h2>Instalar o papel DNS</h2>
+  <p>Antes de instalar, o servidor já deve estar com <strong>IP fixo</strong> e nome definido.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Pela interface gráfica</h3>
+      <ul>
+        <li><strong>Gerenciador do Servidor → Gerenciar → Adicionar Funções e Recursos</strong>.</li>
+        <li>Marque <strong>Servidor DNS</strong>.</li>
+        <li>Conclua a instalação e abra <strong>Ferramentas → DNS</strong>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pelo PowerShell</h3>
+      <div class="code-box">Install-WindowsFeature DNS -IncludeManagementTools<br><br><span class="comment"># Conferir zonas</span><br>Get-DnsServerZone</div>
+    </div>
+  </div>
+  <div class="note"><strong>Ao promover o AD DS</strong>, o assistente pode instalar o DNS automaticamente. Nesse caso, o papel já aparece instalado e a zona do domínio é criada.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Prática no DNS Manager</span>
+  <h2>Criar a zona direta primária</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1</strong>DNS Manager</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2</strong>Forward Lookup Zones</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3</strong>New Zone</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4</strong>Primary Zone</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5</strong>AD-integrated</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>6</strong>nexatech.local</div>
+  </div>
+  <ol style="color:var(--muted); line-height:1.7; font-size:.94rem; margin-top:8px;">
+    <li>Abra <strong>Ferramentas → DNS</strong> no DC01.</li>
+    <li>Clique com o botão direito em <strong>Forward Lookup Zones → New Zone</strong>.</li>
+    <li>Escolha <strong>Primary zone</strong> e marque <strong>Store the zone in Active Directory</strong>.</li>
+    <li>Defina o nome <code>nexatech.local</code>.</li>
+    <li>Permita <strong>atualizações dinâmicas seguras</strong>.</li>
+  </ol>
+  <div class="code-box"><span class="comment"># Teste no cliente</span><br>nslookup dc01.nexatech.local<br><br><span class="comment"># Saída esperada</span><br>Address: 192.168.10.10</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Prática no DNS Manager</span>
+  <h2>Criar a zona reversa e os PTR</h2>
+  <p>A zona reversa recebe o nome invertido da rede. Para a faixa <code>192.168.10.0/24</code>, o nome é <code>10.168.192.in-addr.arpa</code>.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Passo a passo</h3>
+      <ol style="color:var(--muted); line-height:1.65; font-size:.9rem; margin:6px 0 0; padding-left:18px;">
+        <li><strong>Reverse Lookup Zones → New Zone</strong>.</li>
+        <li>Escolha <strong>Primary zone</strong> e integre ao AD.</li>
+        <li>Selecione <strong>IPv4 Reverse Lookup Zone</strong>.</li>
+        <li>Informe a rede <code>192.168.10</code>.</li>
+        <li>Crie o PTR do DC01 ou marque a opção de PTR no registro A.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Teste</h3>
+      <div class="code-box">nslookup 192.168.10.10<br><br><span class="comment"># Esperado</span><br>10.10.168.192.in-addr.arpa<br>name = dc01.nexatech.local</div>
+      <p class="small" style="margin-top:8px;">Se o PTR não aparecer, confira a zona reversa e a atualização dinâmica.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Encaminhadores e cache</span>
+  <h2>Como o DNS local resolve a internet</h2>
+  <p class="lead">O DC01 é autoritativo apenas por <code>nexatech.local</code>. Para nomes externos, ele precisa perguntar a outro servidor.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Encaminhadores (Forwarders)</h3>
+      <p>No DNS do Windows, aponte para o pfSense (<code>192.168.10.1</code>) ou para DNS públicos, como <code>1.1.1.1</code> e <code>8.8.8.8</code>.</p>
+    </div>
+    <div class="card">
+      <h3>Root Hints</h3>
+      <p>Se não houver encaminhador, o DNS consulta diretamente os servidores-raiz da internet.</p>
+    </div>
+    <div class="card">
+      <h3>Cache</h3>
+      <p>Respostas ficam guardadas pelo tempo do TTL. Isso reduz consultas repetidas e acelera a navegação.</p>
+    </div>
+    <div class="card">
+      <h3>Scavenging</h3>
+      <p>Remove registros antigos que não são mais atualizados. Configure os intervalos de <em>no-refresh</em> e <em>refresh</em>.</p>
+    </div>
+  </div>
+  <div class="code-box"><span class="comment"># Testar resolução externa usando o DC01</span><br>nslookup senac.br 192.168.10.10</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Cliente DNS</span>
+  <h2>Configurar o cliente corretamente</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card highlight">
+      <h3>Configuração obrigatória</h3>
+      <ul>
+        <li>IP fixo na mesma rede do servidor.</li>
+        <li><strong>DNS preferencial: 192.168.10.10</strong> (DC01).</li>
+        <li>Não usar o roteador nem <code>8.8.8.8</code> como DNS primário.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Registro dinâmico</h3>
+      <p>O cliente pode registrar seu nome no DNS. Em domínio, a atualização segura exige credencial de computador.</p>
+      <p class="small">Sufixo DNS: <code>nexatech.local</code>.</p>
+    </div>
+  </div>
+  <div class="code-box"><span class="comment"># No cliente, como Administrador</span><br>ipconfig /all<br>ipconfig /registerdns<br>ipconfig /flushdns<br>ipconfig /displaydns</div>
+  <div class="note"><strong>Erro clássico:</strong> o cliente aponta para o DNS do roteador. O ingresso no domínio falha com “domínio não encontrado”, mesmo com a senha correta.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Diagnóstico</span>
+  <h2>Ferramentas de teste no Windows</h2>
+  <table class="layers-table">
+    <thead>
+      <tr><th>Comando</th><th>Para que serve</th><th>Exemplo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>nslookup</code></td><td>Consulta nomes e tipos de registro.</td><td><code>nslookup app.nexatech.local</code></td></tr>
+      <tr><td><code>nslookup -type=SRV</code></td><td>Verifica os registros de serviço do AD.</td><td><code>nslookup -type=SRV _ldap._tcp.dc._msdcs.nexatech.local</code></td></tr>
+      <tr><td><code>Resolve-DnsName</code></td><td>Consulta DNS pelo PowerShell, com saída detalhada.</td><td><code>Resolve-DnsName dc01.nexatech.local</code></td></tr>
+      <tr><td><code>dcdiag /test:dns</code></td><td>Valida a saúde do DNS do domínio.</td><td>Executar no controlador.</td></tr>
+      <tr><td><code>Get-DnsServerZone</code></td><td>Lista as zonas configuradas no servidor.</td><td>Executar no DC01.</td></tr>
+      <tr><td><code>ipconfig /flushdns</code></td><td>Limpa o cache DNS do cliente.</td><td>Após corrigir um registro.</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:8px;"><code>dig</code> não é nativo do Windows; use <code>nslookup</code> ou <code>Resolve-DnsName</code>. Em Linux/WSL, o <code>dig</code> é uma boa opção.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Troubleshooting</span>
+  <h2>Problemas comuns de DNS</h2>
+  <table class="layers-table">
+    <thead>
+      <tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Cliente não ingressa no domínio</td><td>DNS aponta para roteador ou internet</td><td>Configurar DNS para o IP do DC01</td></tr>
+      <tr><td><code>nslookup</code> não responde</td><td>Serviço DNS parado, firewall ou IP errado</td><td>Conferir serviço, porta 53 e conectividade</td></tr>
+      <tr><td>Registros SRV ausentes</td><td>Zona <code>_msdcs</code> ou atualização dinâmica com problema</td><td>Verificar zona, replicação e <code>dcdiag</code></td></tr>
+      <tr><td>Nome resolve IP antigo</td><td>Registro obsoleto ou cache</td><td>Remover registro, ajustar scavenging e <code>flushdns</code></td></tr>
+      <tr><td>Sites externos não abrem</td><td>Encaminhadores ou root hints incorretos</td><td>Revisar forwarders e testar a saída</td></tr>
+      <tr><td>AD instável</td><td>DNS mal configurado em um controlador</td><td>Garantir DNS correto em todos os DCs</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:8px;">No DC01, o <strong>Event Viewer → DNS Server</strong> e o <code>dcdiag /test:dns</code> ajudam a localizar a causa.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Boas práticas</span>
+  <h2>DNS seguro e sustentável</h2>
+  <div class="grid cols-2">
+    <div class="card highlight">
+      <h3>No servidor</h3>
+      <ul>
+        <li>IP fixo e nome definido.</li>
+        <li>Zona integrada ao AD.</li>
+        <li>Atualizações dinâmicas seguras.</li>
+        <li>Scavenging configurado.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Nos clientes</h3>
+      <ul>
+        <li>DNS apontando apenas para o DC.</li>
+        <li>Sufixo DNS correto.</li>
+        <li>Registro dinâmico habilitado.</li>
+        <li>Cache limpo após mudanças.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Segurança</h3>
+      <ul>
+        <li>Restringir transferência de zona.</li>
+        <li>Limitar recursão em servidores expostos.</li>
+        <li>Monitorar logs e consultas suspeitas.</li>
+        <li>Manter o Windows Server atualizado.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Operação</h3>
+      <ul>
+        <li>Backup das zonas.</li>
+        <li>Monitorar replication e eventos.</li>
+        <li>Documentar registros e TTLs.</li>
+        <li>Testar resolução direta e reversa.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top:10px;">Em produção, evite usar <code>.local</code> como domínio público: ele pode conflitar com mDNS. No laboratório, mantemos <code>nexatech.local</code> por simplicidade.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Prática da aula</span>
+  <h2>O que fazer no laboratório</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>No DC01</h3>
+      <ol style="color:var(--muted); line-height:1.65; font-size:.9rem; margin:6px 0 0; padding-left:18px;">
+        <li>Criar a zona direta <code>nexatech.local</code>.</li>
+        <li>Criar a zona reversa <code>192.168.10.0/24</code>.</li>
+        <li>Cadastrar registros A, CNAME e PTR.</li>
+        <li>Configurar encaminhadores.</li>
+        <li>Conferir as zonas no DNS Manager.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>No cliente</h3>
+      <ol style="color:var(--muted); line-height:1.65; font-size:.9rem; margin:6px 0 0; padding-left:18px;">
+        <li>Conferir o DNS preferencial <code>192.168.10.10</code>.</li>
+        <li>Testar resolução direta e reversa.</li>
+        <li>Validar o registro SRV do AD.</li>
+        <li>Registrar prints e saídas.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="note"><strong>Entrega:</strong> plano de DNS com zonas, registros, encaminhadores e evidências de resolução. Consulte a atividade da aula para o detalhamento.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Fechamento</span>
+  <h2>Resumo da Aula 12</h2>
+  <div class="grid cols-2">
+    <div class="card highlight">
+      <h3>O que levar para a prática</h3>
+      <ul>
+        <li>DNS traduz nome ↔ IP.</li>
+        <li>Zona direta = nome para IP; reversa = IP para nome.</li>
+        <li>SRV é essencial para o Active Directory.</li>
+        <li>Cliente do domínio usa o DC como DNS.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Para revisar</h3>
+      <ul>
+        <li>Qual a diferença entre consulta recursiva e iterativa?</li>
+        <li>Por que o DC não deve usar <code>8.8.8.8</code> como DNS primário?</li>
+        <li>O que acontece se a zona reversa não existir?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="next">
+    <span>Próxima aula</span>
+    <strong>Aula 13 - DHCP no Windows Server</strong>
+    <p>Criação de escopos, faixas de exclusão, reservas por MAC e autorização do serviço no Active Directory.</p>
+  </div>
+</section>
+
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>
