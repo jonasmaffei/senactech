@@ -27,6 +27,31 @@ A **Horizonte Logística** abriu uma nova filial e precisa montar a autenticaç�
 
 ---
 
+## Configuração das VMs no VirtualBox
+
+Configure **as duas VMs** (`HZ-DC01` e `HZ-CLI01`) com os mesmos recursos:
+
+| Item | Configuração |
+| :--- | :--- |
+| Memória RAM | `2048 MB` (2 GB) |
+| Processadores | `1 vCPU` |
+| Disco rígido | `40 GB` |
+| Rede | Adaptador 1 em **Rede Interna** |
+| Nome da rede interna | `rede-horizonte-filial` |
+
+Passo a passo:
+
+1. Selecione a VM e abra **Configurações → Sistema → Placa-mãe**: memória `2048 MB`.
+2. Em **Processador**, deixe **1 CPU**.
+3. Em **Armazenamento**, confirme o disco de **40 GB**.
+4. Em **Rede → Adaptador 1**, selecione **Rede Interna** e informe o nome `rede-horizonte-filial`.
+5. Repita exatamente a mesma configuração de rede na outra VM.
+6. Inicie as duas VMs.
+
+> As duas VMs precisam estar na **mesma rede interna**. Se uma estiver em NAT ou no modo Bridge, o cliente não encontrará o controlador de domínio.
+
+---
+
 ## Bloco 1 - Preparar o servidor
 
 No `HZ-DC01`:
