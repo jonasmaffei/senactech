@@ -44,7 +44,7 @@
 7. Selecione: *"Yes, I want to configure these options now"* &rarr; **Next**.
 8. **Configurar as Opções do Escopo:**
    - **Router (Default Gateway - Opção 003):** Digite `192.168.10.1` &rarr; Clique em **Add** &rarr; **Next**.
-   - **Domain Name and DNS Servers (Opção 006):** Verifique se o IP `192.168.10.2` do DC01 está listado.
+   - **DNS Servers (Opção 006):** Verifique se o IP `192.168.10.2` do DC01 está listado.
    - **Domain Name (Opção 015):** `nexatech.local` &rarr; **Next**.
 9. Marque *"Yes, I want to activate this scope now"* &rarr; **Next &rarr; Finish**.
 

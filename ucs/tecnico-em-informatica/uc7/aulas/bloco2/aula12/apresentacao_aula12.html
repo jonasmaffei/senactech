@@ -235,7 +235,7 @@
     </div>
     <div class="card">
       <h3>Endereço IP</h3>
-      <p><code>192.168.10.10</code></p>
+      <p><code>192.168.10.2</code></p>
       <p class="small">É o endereço que a máquina realmente usa para conversar.</p>
     </div>
     <div class="card">
@@ -289,7 +289,7 @@
     <div class="flow-step"><strong>6. Cache + TTL</strong>Resposta fica guardada por um tempo.</div>
   </div>
   <p>Em uma consulta <strong>recursiva</strong>, o cliente pede a resposta final. Em uma consulta <strong>iterativa</strong>, cada servidor indica o próximo a ser consultado.</p>
-  <div class="code-box"><span class="comment"># Exemplo no cliente</span><br>C:\&gt; nslookup app.nexatech.local<br>Servidor:  dc01.nexatech.local<br>Address:  192.168.10.10<br><br>Nome:    app.nexatech.local<br>Address:  192.168.10.20</div>
+  <div class="code-box"><span class="comment"># Exemplo no cliente</span><br>C:\&gt; nslookup app.nexatech.local<br>Servidor:  dc01.nexatech.local<br>Address:  192.168.10.2<br><br>Nome:    app.nexatech.local<br>Address:  192.168.10.20</div>
 </section>
 
 <section class="slide">
@@ -329,7 +329,7 @@
     <div class="card">
       <h3>Zona de Pesquisa Reversa</h3>
       <p><strong>Traduz: Endereço IP → Nome FQDN</strong></p>
-      <p>Exemplo: <code>192.168.10.10 → dc01.nexatech.local</code></p>
+      <p>Exemplo: <code>192.168.10.2 → dc01.nexatech.local</code></p>
       <p>Usa registros <strong>PTR</strong>. Vital para e-mail, diagnósticos de segurança e ferramentas de log.</p>
     </div>
   </div>
@@ -361,10 +361,10 @@
       <tr><th>Tipo</th><th>Função</th><th>Exemplo</th></tr>
     </thead>
     <tbody>
-      <tr><td><strong>A</strong></td><td>Nome do host para IPv4.</td><td><code>dc01.nexatech.local → 192.168.10.10</code></td></tr>
+      <tr><td><strong>A</strong></td><td>Nome do host para IPv4.</td><td><code>dc01.nexatech.local → 192.168.10.2</code></td></tr>
       <tr><td><strong>AAAA</strong></td><td>Nome do host para IPv6.</td><td><code>dc01.nexatech.local → 2001:db8::10</code></td></tr>
       <tr><td><strong>CNAME</strong></td><td>Apelido que aponta para outro nome.</td><td><code>app.nexatech.local → srv-app.nexatech.local</code></td></tr>
-      <tr><td><strong>PTR</strong></td><td>IP para nome, usado na zona reversa.</td><td><code>192.168.10.10 → dc01.nexatech.local</code></td></tr>
+      <tr><td><strong>PTR</strong></td><td>IP para nome, usado na zona reversa.</td><td><code>192.168.10.2 → dc01.nexatech.local</code></td></tr>
     </tbody>
   </table>
   <p style="margin-top:12px;">O <strong>TTL</strong> (<em>Time To Live</em>) define por quanto tempo a resposta pode ficar em cache. TTL curto acelera mudanças; TTL longo reduz consultas.</p>
@@ -458,7 +458,7 @@
     <li>Defina o nome <code>nexatech.local</code>.</li>
     <li>Permita <strong>atualizações dinâmicas seguras</strong>.</li>
   </ol>
-  <div class="code-box"><span class="comment"># Teste no cliente</span><br>nslookup dc01.nexatech.local<br><br><span class="comment"># Saída esperada</span><br>Address: 192.168.10.10</div>
+  <div class="code-box"><span class="comment"># Teste no cliente</span><br>nslookup dc01.nexatech.local<br><br><span class="comment"># Saída esperada</span><br>Address: 192.168.10.2</div>
 </section>
 
 <section class="slide">
@@ -478,7 +478,7 @@
     </div>
     <div class="card">
       <h3>Teste</h3>
-      <div class="code-box">nslookup 192.168.10.10<br><br><span class="comment"># Esperado</span><br>10.10.168.192.in-addr.arpa<br>name = dc01.nexatech.local</div>
+      <div class="code-box">nslookup 192.168.10.2<br><br><span class="comment"># Esperado</span><br>2.10.168.192.in-addr.arpa<br>name = dc01.nexatech.local</div>
       <p class="small" style="margin-top:8px;">Se o PTR não aparecer, confira a zona reversa e a atualização dinâmica.</p>
     </div>
   </div>
@@ -506,7 +506,7 @@
       <p>Remove registros antigos que não são mais atualizados. Configure os intervalos de <em>no-refresh</em> e <em>refresh</em>.</p>
     </div>
   </div>
-  <div class="code-box"><span class="comment"># Testar resolução externa usando o DC01</span><br>nslookup senac.br 192.168.10.10</div>
+  <div class="code-box"><span class="comment"># Testar resolução externa usando o DC01</span><br>nslookup senac.br 192.168.10.2</div>
 </section>
 
 <section class="slide">
@@ -517,7 +517,7 @@
       <h3>Configuração obrigatória</h3>
       <ul>
         <li>IP fixo na mesma rede do servidor.</li>
-        <li><strong>DNS preferencial: 192.168.10.10</strong> (DC01).</li>
+        <li><strong>DNS preferencial: 192.168.10.2</strong> (DC01).</li>
         <li>Não usar o roteador nem <code>8.8.8.8</code> como DNS primário.</li>
       </ul>
     </div>
@@ -630,7 +630,7 @@
     <div class="card">
       <h3>No cliente</h3>
       <ol style="color:var(--muted); line-height:1.65; font-size:.9rem; margin:6px 0 0; padding-left:18px;">
-        <li>Conferir o DNS preferencial <code>192.168.10.10</code>.</li>
+        <li>Conferir o DNS preferencial <code>192.168.10.2</code>.</li>
         <li>Testar resolução direta e reversa.</li>
         <li>Validar o registro SRV do AD.</li>
         <li>Registrar prints e saídas.</li>

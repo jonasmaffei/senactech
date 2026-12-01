@@ -108,6 +108,38 @@
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
   .code-box span.orange { color: var(--accent-3); }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .card ul, .card ol { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .card li { margin-bottom: 4px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
+  }
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
+  }
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
 
   /* Tabela de Comparação de Camadas */
   .layers-table {
@@ -170,25 +202,335 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 30</div>
-  <div id="counter">1 / 2</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
+
 <section class="slide active">
-              <span class="kicker">UC7 · Bloco 5 · Aula 30</span>
-              <h1>Monitoramento Proativo & Troubleshooting</h1>
-              <p class="lead">Descubra problemas antes dos usuários: métricas de CPU, memória, I/O de disco, protocolo SNMP e dashboards de telemetria.</p>
-              <div class="meta-row"><span class="pill">Carga: 3 horas</span><span class="pill">Observabilidade</span><span class="pill">SNMP & Zabbix</span></div>
-              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-            </section>
+  <span class="kicker">UC7 · Bloco 5 · Aula 30</span>
+  <h1>Monitoramento, automação e troubleshooting</h1>
+  <p class="lead">Descubra o problema antes do usuário: colete métricas, centralize logs, automatize verificações e diagnostique o ambiente integrado com método.</p>
+  <div class="meta-row">
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">Observabilidade</span>
+    <span class="pill">Zabbix / Prometheus</span>
+    <span class="pill">APP01 · DC01 · DB01</span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight"><span class="card-num">01</span><h3>Antecipar falhas</h3><p>Alertas de disco, serviço e disponibilidade antes da reclamação.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Automatizar rotinas</h3><p>Scripts e timers verificam o ambiente sem intervenção manual.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Diagnosticar com método</h3><p>Sintoma, hipótese, teste e solução registrados para reutilizar.</p></div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fechamento</span>
-              <h2>Conclusão da Aula 30</h2>
-              <div class="next">
-                <span>Próxima Aula</span>
-                <strong>Aula 31 - Governança de TI, ITIL 4 e LGPD</strong>
-                <p>Gestão de Incidentes, Mudanças, Acordos de Nível de Serviço (SLA) e conformidade de dados.</p>
-              </div>
-            </section>
+  <span class="kicker">Problema de negócio</span>
+  <h2>Reativo x proativo: por que monitorar?</h2>
+  <p class="lead">Na NexaTech, a equipe só descobria a queda quando o usuário reclamava. Isso aumentava o tempo de parada e transformava o diagnóstico em tentativa e erro.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card danger">
+      <h3>Postura reativa</h3>
+      <ul>
+        <li>Usuário abre o chamado.</li>
+        <li>Equipe procura o problema sem histórico.</li>
+        <li>Não se sabe quando o serviço caiu.</li>
+        <li>Mesmo erro volta na semana seguinte.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Postura proativa</h3>
+      <ul>
+        <li>Coleta contínua de métricas e logs.</li>
+        <li>Alerta disparado antes da reclamação.</li>
+        <li>Histórico mostra tendência e reincidência.</li>
+        <li>Diagnóstico registrado e reutilizável.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>SLO:</strong> objetivo de nível de serviço, por exemplo “disponibilidade de 99% no horário comercial”. O monitoramento mede se o serviço está cumprindo o SLO acordado.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Fundamentos</span>
+  <h2>Os três pilares da observabilidade</h2>
+  <div class="grid cols-3" style="margin-top:12px;">
+    <div class="card">
+      <h3>Métricas</h3>
+      <p>Números ao longo do tempo: CPU, memória, disco, rede, latência e disponibilidade.</p>
+    </div>
+    <div class="card">
+      <h3>Logs</h3>
+      <p>Eventos textuais com data, origem e gravidade. Ajudam a entender a causa e o momento da falha.</p>
+    </div>
+    <div class="card">
+      <h3>Traces / testes</h3>
+      <p>Mostram o caminho de uma requisição e permitem validar cada camada com comandos e sondas.</p>
+    </div>
+  </div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>SNMP</h3>
+      <p>Protocolo para consultar dispositivos de rede e servidores. Usa <strong>UDP 161</strong> para consulta e <strong>162</strong> para traps. O agente expõe uma MIB com contadores e estados.</p>
+    </div>
+    <div class="card">
+      <h3>Agente x agentless</h3>
+      <p>Com agente (ex.: Zabbix agent, <strong>TCP 10050</strong>) há coleta detalhada. Sem agente, usa-se SNMP, ICMP ou checagem HTTP.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:8px;">Um bom painel responde rápido: o serviço está no ar? Está lento? Está saturado? Está gerando erros?</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Arquitetura do laboratório</span>
+  <h2>O que será monitorado na NexaTech</h2>
+  <table class="layers-table">
+    <thead><tr><th>Host</th><th>IP</th><th>Papel</th><th>O que observar</th></tr></thead>
+    <tbody>
+      <tr><td><strong>FW01</strong></td><td><code>192.168.10.1</code></td><td>Gateway / pfSense</td><td>Disponibilidade da LAN, NAT e regras de firewall.</td></tr>
+      <tr><td><strong>DC01</strong></td><td><code>192.168.10.2</code></td><td>AD, DNS e DHCP</td><td>Serviços de domínio, resolução de nomes e concessões DHCP.</td></tr>
+      <tr><td><strong>APP01</strong></td><td><code>192.168.10.20</code></td><td>Web e monitoramento</td><td>Apache/PHP, <code>health.php</code> e o próprio servidor de monitoramento.</td></tr>
+      <tr><td><strong>DB01</strong></td><td><code>192.168.10.30</code></td><td>Banco MariaDB</td><td>Serviço <code>mariadb</code>, conexões e espaço em disco.</td></tr>
+    </tbody>
+  </table>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Onde instalar</h3>
+      <p>O monitoramento fica no <strong>APP01</strong>. A interface web é acessada em <code>http://192.168.10.20/zabbix</code>; pelo host físico, o laboratório sugere a porta <code>8082</code>.</p>
+    </div>
+    <div class="card">
+      <h3>Rede interna</h3>
+      <p>Todos os hosts usam a rede <code>rede-nexatech</code> (<code>192.168.10.0/24</code>). O adaptador NAT serve apenas para atualizações e internet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Instalação</span>
+  <h2>Preparar o monitoramento no APP01</h2>
+  <p>No Ubuntu Server 24.04 do APP01, atualize o sistema e instale o servidor, o frontend e o agente. O exemplo usa a trilha Zabbix; Prometheus + Grafana é a alternativa citada no guia.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Pacotes e serviços</h3>
+      <div class="code-box">sudo apt update<br>sudo apt install zabbix-server-mysql zabbix-frontend-php \<br>&nbsp;&nbsp;zabbix-apache-conf zabbix-sql-scripts zabbix-agent<br><br><span class="comment"># habilitar no boot</span><br>sudo systemctl enable --now zabbix-server zabbix-agent apache2</div>
+    </div>
+    <div class="card">
+      <h3>Arquivos de configuração</h3>
+      <ul>
+        <li><code>/etc/zabbix/zabbix_server.conf</code> — banco e escuta.</li>
+        <li><code>/etc/zabbix/zabbix_agentd.conf</code> — endereço do servidor.</li>
+        <li><code>/etc/zabbix/apache.conf</code> — publicação do frontend.</li>
+      </ul>
+      <p style="margin-top:6px;">O banco do monitoramento pode ficar no próprio APP01, separado do <code>nexatech_db</code> do DB01.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Validação:</strong> <code>systemctl status zabbix-server zabbix-agent apache2</code> deve mostrar os três serviços ativos antes de abrir a interface web.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Configuração</span>
+  <h2>Adicionar DC01, APP01 e DB01 como hosts</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1</strong>Data collection → Hosts</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2</strong>Create host</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3</strong>Nome + grupo</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4</strong>Interface com IP</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5</strong>Template + agente</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>6</strong>Add</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Cadastro dos hosts</h3>
+      <ul>
+        <li><strong>DC01</strong> — <code>192.168.10.2</code>, grupo <em>Servidores Windows</em>.</li>
+        <li><strong>APP01</strong> — <code>192.168.10.20</code>, grupo <em>Servidores Linux</em>.</li>
+        <li><strong>DB01</strong> — <code>192.168.10.30</code>, grupo <em>Servidores Linux</em>.</li>
+      </ul>
+      <p style="margin-top:6px;">Use template de sistema operacional e o template de agente compatível com cada host.</p>
+    </div>
+    <div class="card">
+      <h3>Teste de comunicação</h3>
+      <div class="code-box"><span class="comment"># a partir do APP01</span><br>ping -c 3 192.168.10.2<br>ping -c 3 192.168.10.30<br><br><span class="comment"># agente Zabbix disponível?</span><br>nc -zv 192.168.10.20 10050<br>sudo systemctl status zabbix-agent</div>
+    </div>
+  </div>
+  <p class="small" style="margin-top:8px;">Se o host aparecer como <em>“ZBX” vermelho</em>, o problema está na comunicação com o agente ou no IP cadastrado.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Visualização e alerta</span>
+  <h2>Dashboard, triggers e notificações</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>O que colocar no dashboard</h3>
+      <ul>
+        <li>Disponibilidade dos três hosts e do site.</li>
+        <li>Uso de CPU, memória e disco do APP01 e DB01.</li>
+        <li>Latência e código HTTP de <code>health.php</code>.</li>
+        <li>Serviços <code>apache2</code>, <code>mariadb</code> e <code>bind9</code>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Alertas que fazem sentido</h3>
+      <ul>
+        <li>Disco acima de <strong>80%</strong> por 10 minutos.</li>
+        <li>Serviço parado por mais de <strong>2 minutos</strong>.</li>
+        <li>Site retornando erro ou tempo acima do limite.</li>
+        <li>Host sem resposta por <strong>3 coletas</strong>.</li>
+      </ul>
+    </div>
+  </div>
+  <table class="layers-table" style="margin-top:12px;">
+    <thead><tr><th>Severidade</th><th>Exemplo</th><th>Ação esperada</th></tr></thead>
+    <tbody>
+      <tr><td>Informação</td><td>Host reiniciou</td><td>Registrar e acompanhar.</td></tr>
+      <tr><td>Atenção</td><td>Disco em 80%</td><td>Limpar logs e planejar expansão.</td></tr>
+      <tr><td>Alta</td><td>Apache parado</td><td>Reiniciar serviço e investigar a causa.</td></tr>
+      <tr><td>Desastre</td><td>DB01 indisponível</td><td>Acionar o plano de continuidade.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Evite fadiga de alertas:</strong> um alerta que dispara toda hora e nunca exige ação treina a equipe a ignorá-lo.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Automação Linux</span>
+  <h2>Script de verificação + systemd timer</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>1. Script de health check</h3>
+      <div class="code-box">#!/usr/bin/env bash<br>LOG=/var/log/nexatech/health.log<br>mkdir -p /var/log/nexatech<br>{<br>&nbsp;&nbsp;date '+%F %T'<br>&nbsp;&nbsp;systemctl is-active --quiet apache2 \<br>&nbsp;&nbsp;&nbsp;&nbsp;&amp;&amp; echo "apache2 OK" || echo "apache2 FALHOU"<br>&nbsp;&nbsp;nc -z 192.168.10.30 3306 \<br>&nbsp;&nbsp;&nbsp;&nbsp;&amp;&amp; echo "mariadb OK" || echo "mariadb FALHOU"<br>&nbsp;&nbsp;curl -fsS -H "Host: app.nexatech.local" \<br>&nbsp;&nbsp;&nbsp;&nbsp;http://192.168.10.20/health.php &gt;/dev/null \<br>&nbsp;&nbsp;&nbsp;&nbsp;&amp;&amp; echo "app OK" || echo "app FALHOU"<br>} &gt;&gt; "$LOG"</div>
+    </div>
+    <div class="card">
+      <h3>2. Timer a cada 5 minutos</h3>
+      <div class="code-box"><span class="comment"># /etc/systemd/system/nexatech-healthcheck.service</span><br>[Service]<br>Type=oneshot<br>ExecStart=/usr/local/bin/healthcheck-nexatech.sh<br><br><span class="comment"># ...healthcheck.timer</span><br>[Timer]<br>OnBootSec=2min<br>OnUnitActiveSec=5min<br>Unit=nexatech-healthcheck.service</div>
+    </div>
+  </div>
+  <div class="code-box"><span class="comment"># instalar e ativar</span><br>sudo chmod +x /usr/local/bin/healthcheck-nexatech.sh<br>sudo systemctl daemon-reload<br>sudo systemctl enable --now nexatech-healthcheck.timer<br>systemctl list-timers --all</div>
+  <p class="small" style="margin-top:8px;">Alternativa: <code>cron</code> com <code>*/5 * * * * /usr/local/bin/healthcheck-nexatech.sh</code>. O timer integra melhor com <code>journalctl -u</code>.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Automação Windows</span>
+  <h2>PowerShell, Task Scheduler e Event Viewer</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Testes rápidos no DC01</h3>
+      <div class="code-box"><span class="comment"># conectividade e serviços</span><br>Test-NetConnection 192.168.10.20 -Port 80<br>Get-Service DNS, DHCPServer | Format-Table<br><br><span class="comment"># eventos recentes do DNS</span><br>Get-WinEvent -LogName "DNS Server" -MaxEvents 20</div>
+    </div>
+    <div class="card">
+      <h3>Agendamento</h3>
+      <ul>
+        <li>Crie o script em <code>C:\Scripts\healthcheck.ps1</code>.</li>
+        <li>Abra o <strong>Task Scheduler</strong> e crie uma tarefa básica.</li>
+        <li>Dispare a cada 5 minutos e registre a saída em arquivo.</li>
+        <li>Use uma conta de serviço com privilégio mínimo.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Event Viewer</h3>
+      <p>Os logs de <strong>System</strong>, <strong>Application</strong>, <strong>DNS Server</strong> e <strong>DHCP Server</strong> mostram erros, reinícios e falhas de concessão. Filtre por nível <em>Error</em> e <em>Warning</em>.</p>
+    </div>
+    <div class="card">
+      <h3>Por que automatizar</h3>
+      <p>Rotinas repetitivas (teste de porta, coleta de eventos, limpeza de logs) liberam a equipe para analisar causa raiz em vez de repetir comandos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Método</span>
+  <h2>Como diagnosticar sem “chutar”</h2>
+  <p class="lead">Siga o caminho da requisição: DHCP entrega o IP, o DNS resolve o nome, o Apache responde e o banco entrega os dados.</p>
+  <div class="flow">
+    <div class="flow-step"><strong>1 · Sintoma</strong>O que o usuário vê?</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2 · Hipótese</strong>Qual camada pode falhar?</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3 · Teste</strong>Comando que confirma ou nega</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4 · Evidência</strong>Saída, print e horário</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5 · Solução</strong>Corrigir e validar</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>6 · Registro</strong>Documentar a causa</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Ordem recomendada</h3>
+      <ol>
+        <li>Endereço IP, gateway e máscara.</li>
+        <li>Resolução de nome no DNS.</li>
+        <li>Porta e resposta HTTP da aplicação.</li>
+        <li>Conexão com o banco e permissões.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Registro mínimo</h3>
+      <p>Data e hora, sintoma, hipótese, teste executado, saída obtida, causa e correção. Sem isso, o próximo plantonista recomeça do zero.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Troubleshooting</span>
+  <h2>Cenários de falha no ambiente NexaTech</h2>
+  <table class="layers-table">
+    <thead><tr><th>Sintoma</th><th>Hipótese</th><th>Teste</th><th>Correção</th></tr></thead>
+    <tbody>
+      <tr><td>Cliente com <code>169.254.x.x</code></td><td>DHCP indisponível</td><td><code>ipconfig /all</code> e escopo no DC01</td><td>Ativar escopo, autorizar DHCP e conferir a rede interna.</td></tr>
+      <tr><td><code>app.nexatech.local</code> não resolve</td><td>DNS errado</td><td><code>nslookup app.nexatech.local 192.168.10.2</code></td><td>Corrigir zona/registro e apontar o cliente para o DC01.</td></tr>
+      <tr><td>Site abre com erro 500</td><td>Falha no PHP ou no banco</td><td><code>tail -f /var/log/apache2/error.log</code></td><td>Corrigir código/conexão e reiniciar o Apache.</td></tr>
+      <tr><td>App não conecta ao banco</td><td>MariaDB parado ou firewall</td><td><code>nc -zv 192.168.10.30 3306</code></td><td>Subir o serviço e liberar a porta para o APP01.</td></tr>
+      <tr><td>Disco do APP01 cheio</td><td>Logs sem rotação</td><td><code>df -h</code> e <code>du -sh /var/log/*</code></td><td>Rotacionar/limpar logs e criar alerta preventivo.</td></tr>
+    </tbody>
+  </table>
+  <div class="code-box"><span class="comment"># checagens úteis no APP01</span><br>sudo systemctl status apache2 mariadb bind9<br>curl -H "Host: app.nexatech.local" http://192.168.10.20/health.php<br>journalctl -u apache2 --since "30 min ago"</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Boas práticas e fechamento</span>
+  <h2>Monitorar para decidir, não para acumular dados</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card highlight">
+      <h3>Operação</h3>
+      <ul>
+        <li>Monitore o que afeta o usuário e o negócio.</li>
+        <li>Defina limiares e janelas antes de criar alertas.</li>
+        <li>Teste o canal de notificação.</li>
+        <li>Revise alertas que nunca são atendidos.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Documentação</h3>
+      <ul>
+        <li>Registre IPs, nomes e caminhos usados.</li>
+        <li>Guarde saídas de comando e prints.</li>
+        <li>Mantenha o runbook de troubleshooting atualizado.</li>
+        <li>Inclua as evidências no projeto integrador.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Segurança</h3>
+      <p>Proteja a interface do monitoramento, use contas individuais e não exponha SNMP/agentes à internet.</p>
+    </div>
+    <div class="card">
+      <h3>Continuidade</h3>
+      <p>Monitoramento também precisa de backup e de plano para quando o próprio APP01 cair.</p>
+    </div>
+  </div>
+  <div class="next">
+    <span>Próxima aula</span>
+    <strong>Aula 31 — Governança de TI, segurança e certificações</strong>
+    <p>Catálogo de serviços, ITIL 4, COBIT, ISO/IEC 27001, LGPD e roadmap de certificações para sustentar o ambiente técnico.</p>
+  </div>
+</section>
+
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

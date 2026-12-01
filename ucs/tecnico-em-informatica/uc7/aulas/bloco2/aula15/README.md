@@ -59,6 +59,8 @@ GPOs aplicadas em OUs específicas e validadas em clientes.
 3. Aplicar configurações de firewall e atualizações
 4. Validar com gpresult e testar com usuários de OUs diferentes
 
+> **Prática mínima do laboratório:** política de senha, bloqueio de tela e mapeamento da unidade `Z:`. Firewall, atualizações e impressoras são complementos conceituais dos slides e podem ser aplicados como atividade extra.
+
 > Registre evidências: prints, saídas de comando, configurações e testes. Elas serão exigidas no projeto integrador.
 
 ---

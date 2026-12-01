@@ -108,6 +108,37 @@
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
   .code-box span.orange { color: var(--accent-3); }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
+  }
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
+  }
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
 
   /* Tabela de Comparação de Camadas */
   .layers-table {
@@ -170,53 +201,256 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 23</div>
-  <div id="counter">1 / 3</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
 <section class="slide active">
               <span class="kicker">UC7 · Bloco 4 · Aula 23</span>
-              <h1>SSH Seguro: Acesso Remoto por Chaves Criptográficas</h1>
-              <p class="lead">Aprenda a proteger o serviço SSH (porta 22) com criptografia assimétrica, eliminando ataques de força bruta contra senhas.</p>
+              <h1>SSH e administração remota</h1>
+              <p class="lead">Habilite e endureça o OpenSSH para administrar o APP01 sem ir ao console do VirtualBox, usando chaves em vez de senhas.</p>
               <div class="meta-row">
                 <span class="pill">Carga: 3 horas</span>
-                <span class="pill">SSH & Criptografia</span>
-                <span class="pill">Ed25519 / RSA</span>
+                <span class="pill">OpenSSH</span>
+                <span class="pill">Ed25519</span>
+                <span class="pill">fail2ban</span>
               </div>
               <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
             </section>
+
 <section class="slide">
-              <span class="kicker">Hardening de SSH</span>
-              <h2>Boas Práticas no <code>/etc/ssh/sshd_config</code></h2>
+              <span class="kicker">Contexto</span>
+              <h2>Por que chave é melhor que senha?</h2>
               <div class="grid cols-2" style="margin-top:14px;">
                 <div class="card danger">
-                  <h3>Parâmetros Críticos de Segurança</h3>
-                  <div class="code-box">
-                    <span class="comment"># Bloquear login direto com o usuário root:</span><br>
-                    PermitRootLogin no<br><br>
-                    <span class="comment"># Proibir autenticação por senha comum:</span><br>
-                    PasswordAuthentication no<br><br>
-                    <span class="comment"># Permitir apenas usuários específicos:</span><br>
-                    AllowUsers administrador
-                  </div>
+                  <h3>Autenticação por senha</h3>
+                  <p>Pode ser testada por força bruta, reutilizada entre serviços e exposta em vazamentos. Um robô tenta milhares de combinações por minuto.</p>
                 </div>
                 <div class="card highlight">
-                  <h3>Geração e Cópia de Chave</h3>
+                  <h3>Par de chaves</h3>
+                  <p>A chave privada fica na estação; a pública vai para o servidor. Sem a privada, a chave pública não autentica ninguém.</p>
+                </div>
+              </div>
+              <div class="note"><strong>Segredo:</strong> a chave privada nunca sai da estação de trabalho e deve ter passphrase. A pública pode ser copiada abertamente.</div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Serviço</span>
+              <h2>Instalar e habilitar o OpenSSH</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>No servidor APP01</h3>
                   <div class="code-box">
-                    <span class="comment"># Gerar chave elíptica ultra-segura na estação:</span><br>
-                    ssh-keygen -t ed25519<br><br>
-                    <span class="comment"># Copiar a chave pública para o servidor:</span><br>
-                    ssh-copy-id administrador@192.168.10.20
+                    sudo apt update<br>
+                    sudo apt install -y openssh-server<br><br>
+                    sudo systemctl status ssh<br>
+                    sudo systemctl enable --now ssh<br>
+                    ss -tlnp | grep :22
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>No cliente</h3>
+                  <div class="code-box">
+                    ssh -V<br>
+                    ssh usuario@192.168.10.20<br><br>
+                    <span class="comment"># Sair da sessão remota</span><br>
+                    exit
                   </div>
                 </div>
               </div>
+              <p class="small">A porta padrão é a <code>22/tcp</code>. Se o ufw estiver ativo, libere com <code>sudo ufw allow OpenSSH</code>.</p>
             </section>
+
+<section class="slide">
+              <span class="kicker">Hardening</span>
+              <h2>Parâmetros críticos do sshd_config</h2>
+              <table class="layers-table">
+                <thead>
+                  <tr><th>Diretiva</th><th>Valor seguro</th><th>Efeito</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>PermitRootLogin</code></td><td><code>no</code></td><td>Impede login direto como root</td></tr>
+                  <tr><td><code>PasswordAuthentication</code></td><td><code>no</code></td><td>Exige chave; bloqueia senha</td></tr>
+                  <tr><td><code>PubkeyAuthentication</code></td><td><code>yes</code></td><td>Permite autenticação por chave</td></tr>
+                  <tr><td><code>AllowUsers</code></td><td><code>administrador</code></td><td>Só os usuários listados entram</td></tr>
+                  <tr><td><code>MaxAuthTries</code></td><td><code>3</code></td><td>Limita tentativas por conexão</td></tr>
+                  <tr><td><code>X11Forwarding</code></td><td><code>no</code></td><td>Desnecessário em servidor</td></tr>
+                </tbody>
+              </table>
+              <div class="code-box">
+                sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak<br>
+                sudo nano /etc/ssh/sshd_config<br>
+                sudo sshd -t<br>
+                sudo systemctl restart ssh
+              </div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Chaves</span>
+              <h2>Gerar e copiar a chave</h2>
+              <div class="code-box">
+                <span class="comment"># Na estação de administração</span><br>
+                ssh-keygen -t ed25519 -C "admin@nexatech"<br><br>
+                <span class="comment"># Chave privada: ~/.ssh/id_ed25519 (nunca compartilhar)</span><br>
+                <span class="comment"># Chave pública: ~/.ssh/id_ed25519.pub</span><br><br>
+                <span class="comment"># Copiar a pública para o servidor</span><br>
+                ssh-copy-id administrador@192.168.10.20<br><br>
+                <span class="comment"># Testar sem senha</span><br>
+                ssh administrador@192.168.10.20
+              </div>
+              <div class="note"><strong>Permissões:</strong> no servidor, <code>~/.ssh</code> deve ser <code>700</code> e <code>authorized_keys</code> <code>600</code>, senão o sshd recusa a chave.</div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Operação remota</span>
+              <h2>Primeiro acesso e verificação</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>Confirmar onde você está</h3>
+                  <div class="code-box">
+                    hostname<br>
+                    whoami<br>
+                    ip -br address<br>
+                    who<br>
+                    last -n 5
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>Diagnóstico da conexão</h3>
+                  <div class="code-box">
+                    ssh -v administrador@192.168.10.20<br>
+                    ssh -o PreferredAuthentications=publickey \<br>
+                    &nbsp;&nbsp;administrador@192.168.10.20
+                  </div>
+                </div>
+              </div>
+              <p class="small">O <code>-v</code> mostra cada etapa da negociação: algoritmo, chave oferecida e motivo de recusa. É o melhor amigo do troubleshooting de SSH.</p>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Transferência</span>
+              <h2>scp e sftp no dia a dia</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>Copiar arquivos</h3>
+                  <div class="code-box">
+                    scp backup.tar.gz administrador@192.168.10.20:/home/administrador/<br><br>
+                    scp administrador@192.168.10.20:/var/log/syslog .<br><br>
+                    scp -r site/ administrador@192.168.10.20:/tmp/
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>Sessão persistente</h3>
+                  <div class="code-box">
+                    ssh administrador@192.168.10.20<br>
+                    tmux new -s operacao<br>
+                    <span class="comment"># Ctrl+b, depois d: desconectar</span><br>
+                    tmux attach -t operacao
+                  </div>
+                  <p class="small">Use tmux para tarefas longas: se a conexão cair, o trabalho continua no servidor.</p>
+                </div>
+              </div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Proteção adicional</span>
+              <h2>fail2ban e firewall</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>fail2ban</h3>
+                  <div class="code-box">
+                    sudo apt install -y fail2ban<br>
+                    sudo systemctl enable --now fail2ban<br><br>
+                    <span class="comment"># /etc/fail2ban/jail.local</span><br>
+                    [sshd]<br>
+                    enabled = true<br>
+                    maxretry = 3<br>
+                    bantime = 1h
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>ufw</h3>
+                  <div class="code-box">
+                    sudo ufw allow OpenSSH<br>
+                    sudo ufw enable<br>
+                    sudo ufw status verbose<br><br>
+                    <span class="comment"># Bloqueios aplicados</span><br>
+                    sudo fail2ban-client status sshd
+                  </div>
+                </div>
+              </div>
+              <p class="small">Com chaves e <code>PasswordAuthentication no</code>, o fail2ban protege principalmente contra tentativas de usuários válidos e varreduras.</p>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Laboratório</span>
+              <h2>Sequência prática da aula</h2>
+              <div class="flow">
+                <div class="flow-step"><strong>Etapa 1</strong>Instalar openssh-server</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 2</strong>Bloquear root e senhas vazias</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 3</strong>Gerar e copiar a chave</div>
+              </div>
+              <div class="flow">
+                <div class="flow-step"><strong>Etapa 4</strong>Testar login por chave</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 5</strong>Testar acesso negado</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 6</strong>Registrar configuração final</div>
+              </div>
+              <div class="code-box">
+                <span class="comment"># Antes de desabilitar a senha, garanta que a chave funciona!</span><br>
+                ssh administrador@192.168.10.20<br>
+                sudo sshd -t<br>
+                sudo systemctl restart ssh
+              </div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Validação</span>
+              <h2>Testes que comprovam o endurecimento</h2>
+              <div class="code-box">
+                <span class="comment"># 1. Chave funciona</span><br>
+                ssh -o BatchMode=yes administrador@192.168.10.20 hostname<br><br>
+                <span class="comment"># 2. Root é recusado</span><br>
+                ssh root@192.168.10.20<br>
+                <span class="comment"># Esperado: Permission denied (publickey)</span><br><br>
+                <span class="comment"># 3. Senha é recusada</span><br>
+                ssh -o PreferredAuthentications=password administrador@192.168.10.20<br><br>
+                <span class="comment"># 4. Serviço e política</span><br>
+                sudo sshd -T | grep -E "permitrootlogin|passwordauthentication"
+              </div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Troubleshooting</span>
+              <h2>SSH não conecta: por onde começar</h2>
+              <table class="layers-table">
+                <thead>
+                  <tr><th>Sintoma</th><th>Causa provável</th><th>Solução</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>Connection refused</code></td><td>Serviço parado ou porta fechada</td><td><code>systemctl status ssh</code> e liberar no ufw</td></tr>
+                  <tr><td><code>Permission denied (publickey)</code></td><td>Chave não copiada ou permissões erradas</td><td>Conferir <code>authorized_keys</code> com modo 600</td></tr>
+                  <tr><td>Senha não é aceita</td><td><code>PasswordAuthentication no</code></td><td>Esperado: usar chave ou reverter temporariamente</td></tr>
+                  <tr><td>Host key changed</td><td>VM recriada ou IP reutilizado</td><td>Remover a linha antiga com <code>ssh-keygen -R</code></td></tr>
+                  <tr><td>Timeout</td><td>Rede interna ou IP incorreto</td><td>Testar <code>ping 192.168.10.20</code> e conferir adaptadores</td></tr>
+                </tbody>
+              </table>
+            </section>
+
 <section class="slide">
               <span class="kicker">Fechamento</span>
-              <h2>Conclusão da Aula 23</h2>
+              <h2>Boas práticas e próxima aula</h2>
+              <div class="grid cols-3" style="margin-top:10px;">
+                <div class="card"><span class="card-num">01</span><h3>Chave com passphrase</h3><p>Proteja a chave privada e nunca a copie para o servidor.</p></div>
+                <div class="card"><span class="card-num">02</span><h3>Menos exposição</h3><p>Root bloqueado, senha desabilitada e apenas usuários necessários.</p></div>
+                <div class="card"><span class="card-num">03</span><h3>Teste antes</h3><p>Valide a chave em outra sessão antes de reiniciar o sshd.</p></div>
+              </div>
               <div class="next">
                 <span>Próxima Aula</span>
                 <strong>Aula 24 - DHCP no Linux</strong>
-                <p>Configuração do servidor DHCP ISC/Kea no Ubuntu Server e arquivos de concessão.</p>
+                <p>isc-dhcp-server no APP01: escopo 192.168.10.0/24, reservas e convivência com o DHCP do DC01.</p>
               </div>
             </section>
 </main>

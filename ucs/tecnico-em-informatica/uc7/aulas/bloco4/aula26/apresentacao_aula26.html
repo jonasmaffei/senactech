@@ -104,6 +104,7 @@
     background: #060913; border: 1px solid var(--border);
     border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
     font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
+    white-space: pre-wrap; line-height: 1.55;
   }
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
@@ -144,6 +145,42 @@
     font-family: monospace; color: var(--accent-2); flex: 1;
   }
 
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .card ul, .card ol {
+    margin: 6px 0 0; padding-left: 18px; color: var(--muted);
+    font-size: .9rem; line-height: 1.5;
+  }
+  .card li { margin-bottom: 4px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
+  }
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
+  }
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
+  .layers-table td code { white-space: nowrap; }
+
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
   }
@@ -170,38 +207,265 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 26</div>
-  <div id="counter">1 / 3</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
 <section class="slide active">
-              <span class="kicker">UC7 · Bloco 4 · Aula 26</span>
-              <h1>Servidor Web Apache + PHP</h1>
-              <p class="lead">Aprenda a subir servidores HTTP de produção, configurar Virtual Hosts e integrar o interpretador PHP.</p>
-              <div class="meta-row"><span class="pill">Carga: 3 horas</span><span class="pill">Apache2 & PHP</span><span class="pill">Deploy da Aplicação</span></div>
-              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-            </section>
+  <span class="kicker">UC7 · Bloco 4 · Aula 26</span>
+  <h1>Servidor Web Apache + PHP</h1>
+  <p class="lead">Publique a aplicação da intranet no APP01 com Apache2, PHP e Virtual Host, testando o acesso a partir dos clientes Windows.</p>
+  <div class="meta-row">
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">APP01 · 192.168.10.20</span>
+    <span class="pill">app.nexatech.local</span>
+    <span class="pill">/var/www/nexatech/public</span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight"><span class="card-num">01</span><h3>Servir HTTP</h3><p>O Apache responde na porta 80 e entrega as páginas da intranet.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Executar PHP</h3><p>O módulo PHP processa o código no servidor antes de enviar o HTML.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Publicar por nome</h3><p>O Virtual Host separa sites pelo cabeçalho <code>Host:</code> da requisição.</p></div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Virtual Hosts</span>
-              <h2>Hospedando Múltiplos Sites com Apache</h2>
-              <p class="lead">O Apache utiliza a diretiva <code>VirtualHost</code> para direcionar requisições para a pasta correta baseando-se no cabeçalho <code>Host:</code> do HTTP:</p>
-              <div class="code-box">
-                &lt;VirtualHost *:80&gt;<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;ServerName app.nexatech.local<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;DocumentRoot /var/www/nexatech/public<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;ErrorLog ${APACHE_LOG_DIR}/nexatech_error.log<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;CustomLog ${APACHE_LOG_DIR}/nexatech_access.log combined<br>
-                &lt;/VirtualHost&gt;
-              </div>
-            </section>
+  <span class="kicker">Fundamentos</span>
+  <h2>A pilha LAMP e o papel de cada camada</h2>
+  <p class="lead">LAMP é o conjunto Linux + Apache + MariaDB + PHP. Nesta aula trabalhamos as camadas web e de linguagem; o banco entra na Aula 27.</p>
+  <div class="grid cols-4" style="margin-top:12px;">
+    <div class="card"><span class="card-num">01</span><h3>Linux</h3><p>Ubuntu Server 24.04 no APP01, com IP fixo <code>192.168.10.20</code>.</p></div>
+    <div class="card"><span class="card-num">02</span><h3>Apache2</h3><p>Servidor HTTP que escuta na porta 80 e aplica as regras do site.</p></div>
+    <div class="card"><span class="card-num">03</span><h3>PHP</h3><p>Interpretador que gera HTML dinâmico e conversa com o banco.</p></div>
+    <div class="card"><span class="card-num">04</span><h3>MariaDB</h3><p>Banco de dados no DB01, configurado na próxima aula.</p></div>
+  </div>
+  <div class="note"><strong>Separação de responsabilidades:</strong> web e banco ficam em VMs diferentes. Se o banco cair, o Apache continua no ar; se o site crescer, cada camada pode ser dimensionada separadamente.</div>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fechamento</span>
-              <h2>Conclusão da Aula 26</h2>
-              <div class="next">
-                <span>Próxima Aula</span>
-                <strong>Aula 27 - Banco de Dados MariaDB e Integração</strong>
-                <p>Instalação do SGBD MariaDB no DB01, criação de usuários com restrição de IP e conexão com o PHP.</p>
-              </div>
-            </section>
+  <span class="kicker">Funcionamento</span>
+  <h2>O caminho de uma requisição HTTP</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1 · Cliente</strong>CLI01 acessa <code>http://app.nexatech.local</code>.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2 · Nome</strong>O nome é resolvido para <code>192.168.10.20</code>.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3 · Apache</strong>Recebe a conexão TCP na porta 80.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4 · VirtualHost</strong>Escolhe o site pelo cabeçalho <code>Host:</code>.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5 · PHP</strong>Processa o arquivo e devolve HTML.</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:10px;">
+    <div class="card">
+      <h3>Resolução do nome</h3>
+      <p>No laboratório, os clientes usam uma entrada no arquivo <code>hosts</code> do Windows apontando <code>app.nexatech.local</code> para <code>192.168.10.20</code>.</p>
+    </div>
+    <div class="card">
+      <h3>Arquivos estáticos x PHP</h3>
+      <p>HTML, CSS e imagens são entregues diretamente. Arquivos <code>.php</code> passam pelo interpretador antes de chegar ao navegador.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Virtual Host</span>
+  <h2>Um servidor, vários sites</h2>
+  <p>O Virtual Host permite que o mesmo Apache atenda vários nomes. A escolha acontece pelo cabeçalho <code>Host:</code> enviado pelo navegador.</p>
+  <div class="code-box">&lt;VirtualHost *:80&gt;
+    ServerName app.nexatech.local
+    ServerAlias portal.nexatech.local
+    DocumentRoot /var/www/nexatech/public
+    ErrorLog ${APACHE_LOG_DIR}/nexatech_error.log
+    CustomLog ${APACHE_LOG_DIR}/nexatech_access.log combined
+&lt;/VirtualHost&gt;</div>
+  <table class="layers-table" style="margin-top:10px;">
+    <thead><tr><th>Diretiva</th><th>Função no laboratório</th></tr></thead>
+    <tbody>
+      <tr><td><code>ServerName</code></td><td>Nome principal do site: <code>app.nexatech.local</code>.</td></tr>
+      <tr><td><code>ServerAlias</code></td><td>Nome alternativo: <code>portal.nexatech.local</code>.</td></tr>
+      <tr><td><code>DocumentRoot</code></td><td>Pasta pública da aplicação: <code>/var/www/nexatech/public</code>.</td></tr>
+      <tr><td><code>ErrorLog</code> / <code>CustomLog</code></td><td>Registram erros e acessos específicos deste site.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <span class="kicker">Estrutura e permissões</span>
+  <h2>Preparar a pasta da aplicação</h2>
+  <div class="code-box">sudo mkdir -p /var/www/nexatech/public
+sudo chown -R www-data:www-data /var/www/nexatech
+sudo chmod -R 755 /var/www/nexatech</div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Por que <code>www-data</code>?</h3>
+      <p>O processo do Apache roda com esse usuário. Se os arquivos pertencem a outro usuário, o servidor pode receber <strong>403 Forbidden</strong> ao tentar lê-los.</p>
+    </div>
+    <div class="card warning">
+      <h3>Evite <code>chmod 777</code></h3>
+      <p>Permissão total para todos é falha de segurança. Diretórios com <code>755</code> e arquivos com <code>644</code> atendem a aplicação sem expor escrita indevida.</p>
+    </div>
+  </div>
+  <div class="note"><strong>No laboratório:</strong> a raiz pública é <code>/var/www/nexatech/public</code>. O <code>DocumentRoot</code> deve apontar exatamente para essa pasta, e não para o diretório pai.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Instalação</span>
+  <h2>Pacotes necessários no APP01</h2>
+  <div class="code-box">sudo apt update
+sudo apt install -y apache2 php libapache2-mod-php php-mysql
+
+sudo systemctl status apache2
+apache2ctl -M | grep php
+php -v</div>
+  <div class="grid cols-3" style="margin-top:12px;">
+    <div class="card"><h3><code>apache2</code></h3><p>Servidor web e ferramentas de configuração como <code>a2ensite</code>.</p></div>
+    <div class="card"><h3><code>libapache2-mod-php</code></h3><p>Integra o PHP ao Apache para executar <code>.php</code> diretamente.</p></div>
+    <div class="card"><h3><code>php-mysql</code></h3><p>Driver que permitirá a conexão com o MariaDB do DB01.</p></div>
+  </div>
+  <p class="small" style="margin-top:8px;">Se o teste de módulo não mostrar PHP, confira se o pacote foi instalado e reinicie o Apache com <code>sudo systemctl restart apache2</code>.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Página de teste</span>
+  <h2>Um <code>index.php</code> para validar o PHP</h2>
+  <p>Crie <code>/var/www/nexatech/public/index.php</code> com o conteúdo abaixo e salve:</p>
+  <div class="code-box">&lt;?php
+echo "&lt;h1&gt;Portal NexaTech - Servidor Web Operacional&lt;/h1&gt;";
+echo "&lt;p&gt;Hospedado no servidor: " . gethostname() . "&lt;/p&gt;";
+echo "&lt;p&gt;Data e Hora do Servidor: " . date("d/m/Y H:i:s") . "&lt;/p&gt;";
+?&gt;</div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>O que a página prova</h3>
+      <p>Que o Apache entregou o arquivo, que o PHP foi executado e que o hostname retornado é <code>app01</code>.</p>
+    </div>
+    <div class="card">
+      <h3>Se aparecer o código</h3>
+      <p>O PHP não está sendo processado. Verifique o módulo PHP, o pacote <code>libapache2-mod-php</code> e reinicie o Apache.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Prática guiada</span>
+  <h2>Passo a passo do laboratório</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1</strong>Instalar os pacotes</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2</strong>Criar a pasta e o index.php</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3</strong>Criar o VirtualHost</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4</strong>Habilitar o site</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5</strong>Testar no cliente</div>
+  </div>
+  <ol style="color:var(--muted); line-height:1.7; font-size:.94rem; margin-top:8px;">
+    <li>No <strong>APP01</strong>, instale <code>apache2</code>, <code>php</code>, <code>libapache2-mod-php</code> e <code>php-mysql</code>, e copie a pasta <code>aplicacao-teste/</code>.</li>
+    <li>Crie <code>/var/www/nexatech/public</code>, ajuste o dono para <code>www-data</code> e crie o <code>index.php</code> de teste.</li>
+    <li>Crie <code>/etc/apache2/sites-available/nexatech.conf</code> com o <code>DocumentRoot</code> apontando para a pasta pública.</li>
+    <li>Habilite o site, desabilite o padrão, valide a configuração e recarregue o Apache.</li>
+    <li>Acesse <code>http://app.nexatech.local</code> a partir do CLI01/CLI02 e registre as evidências.</li>
+  </ol>
+  <div class="note"><strong>Automação:</strong> o repositório também traz <code>deploy-app.sh</code>, que executa essas etapas, mas exige a variável <code>DB_PASS</code>. Como o banco só é criado na Aula 27, siga o roteiro manual nesta aula.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Habilitar o site</span>
+  <h2>Ativar o VirtualHost e recarregar o Apache</h2>
+  <div class="code-box">sudo a2ensite nexatech.conf
+sudo a2dissite 000-default.conf
+sudo apache2ctl configtest
+sudo systemctl reload apache2
+sudo systemctl status apache2</div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Ordem importa</h3>
+      <p>Rode <code>configtest</code> antes do reload. Se a sintaxe estiver errada, o Apache continua com a configuração antiga e o site novo não sobe.</p>
+    </div>
+    <div class="card">
+      <h3>Site padrão</h3>
+      <p>Desabilitar <code>000-default.conf</code> evita que o Apache entregue a página padrão quando o nome acessado não casar com o VirtualHost.</p>
+    </div>
+  </div>
+  <div class="code-box"><span class="comment"># Conferir quais sites estão habilitados</span><br>ls -l /etc/apache2/sites-enabled/</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Teste no cliente</span>
+  <h2>Validar o acesso pelo CLI01 e CLI02</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Apontar o nome no Windows</h3>
+      <p>Edite como administrador <code>C:\Windows\System32\drivers\etc\hosts</code> e adicione:</p>
+      <div class="code-box">192.168.10.20  app.nexatech.local</div>
+      <p class="small" style="margin-top:8px;">Depois acesse <code>http://app.nexatech.local</code> no navegador.</p>
+    </div>
+    <div class="card">
+      <h3>Testar pelo APP01</h3>
+      <div class="code-box">curl -H "Host: app.nexatech.local" \
+  http://127.0.0.1/health.php
+curl -I http://192.168.10.20/</div>
+      <p class="small" style="margin-top:8px;">O IP também funciona: <code>http://192.168.10.20</code>.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Resultado esperado:</strong> a página mostra o hostname <code>app01</code> e a data/hora do servidor. O <code>health.php</code> devolve JSON com o status do PHP e do banco.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Logs e troubleshooting</span>
+  <h2>Diagnosticar problemas do Apache e do PHP</h2>
+  <table class="layers-table">
+    <thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>
+    <tbody>
+      <tr><td><strong>403 Forbidden</strong></td><td>Permissões ou <code>DocumentRoot</code> errados</td><td>Conferir dono <code>www-data</code>, modo <code>755</code> e caminho do site</td></tr>
+      <tr><td><strong>404 Not Found</strong></td><td>Arquivo fora da pasta pública</td><td>Conferir <code>DocumentRoot</code> e o nome do arquivo</td></tr>
+      <tr><td><strong>500 Internal Server Error</strong></td><td>Erro de sintaxe no PHP</td><td>Ler <code>/var/log/apache2/nexatech_error.log</code></td></tr>
+      <tr><td>Conexão recusada</td><td>Apache parado ou firewall bloqueando</td><td><code>systemctl status apache2</code> e liberar porta 80</td></tr>
+      <tr><td>Aparece o site padrão</td><td>VirtualHost não habilitado ou nome não confere</td><td><code>a2ensite</code>, <code>configtest</code> e conferir <code>ServerName</code></td></tr>
+      <tr><td>Nome não resolve no cliente</td><td>Entrada ausente no <code>hosts</code> ou DNS incorreto</td><td>Adicionar a linha e testar com <code>ping app.nexatech.local</code></td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:8px;">Acompanhe em tempo real: <code>sudo tail -f /var/log/apache2/nexatech_error.log</code> e <code>sudo tail -f /var/log/apache2/nexatech_access.log</code>.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Boas práticas</span>
+  <h2>Publicação segura e sustentável</h2>
+  <div class="grid cols-2">
+    <div class="card highlight">
+      <h3>Configuração</h3>
+      <ul>
+        <li>Um VirtualHost por site, com logs próprios.</li>
+        <li>Desabilitar o site padrão em produção.</li>
+        <li>Permissões mínimas: <code>755</code> em pastas e <code>644</code> em arquivos.</li>
+        <li>Validar com <code>apache2ctl configtest</code> antes do reload.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Operação</h3>
+      <ul>
+        <li>Monitorar os logs de erro e acesso.</li>
+        <li>Manter PHP e Apache atualizados.</li>
+        <li>Não expor arquivos de configuração e credenciais.</li>
+        <li>Registrar versões e mudanças no projeto integrador.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Próximo passo</h3>
+      <p>Com o site no ar, falta armazenar dados. O banco será criado no DB01 e conectado ao PHP na Aula 27.</p>
+    </div>
+    <div class="card">
+      <h3>Evidências da aula</h3>
+      <p>Salve o VirtualHost, a página carregada no cliente, a saída do <code>curl</code> e os logs do Apache.</p>
+    </div>
+  </div>
+  <div class="next">
+    <span>Próxima aula</span>
+    <strong>Aula 27 - Banco de dados e integração da aplicação</strong>
+    <p>Configurar o MariaDB no DB01, criar banco e usuário restrito e conectar a aplicação PHP ao banco.</p>
+  </div>
+</section>
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

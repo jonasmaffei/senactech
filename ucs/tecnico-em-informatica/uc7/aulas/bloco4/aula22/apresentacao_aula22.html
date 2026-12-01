@@ -108,6 +108,37 @@
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
   .code-box span.orange { color: var(--accent-3); }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
+  }
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
+  }
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
 
   /* Tabela de Comparação de Camadas */
   .layers-table {
@@ -170,41 +201,237 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 22</div>
-  <div id="counter">1 / 3</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
 <section class="slide active">
               <span class="kicker">UC7 · Bloco 4 · Aula 22</span>
-              <h1>Segurança POSIX: Usuários, Grupos e Chmod</h1>
-              <p class="lead">Compreenda a matriz de permissões do Linux: leitura, gravação e execução, notação octal e concessão controlada de privilégios sudo.</p>
+              <h1>Usuários, grupos e permissões no Linux</h1>
+              <p class="lead">Separe contas, aplique permissões com o menor privilégio e controle o uso de <code>sudo</code> no Ubuntu Server.</p>
               <div class="meta-row">
                 <span class="pill">Carga: 3 horas</span>
-                <span class="pill">Permissões POSIX</span>
-                <span class="pill">Hardening</span>
+                <span class="pill">POSIX</span>
+                <span class="pill">chmod e chown</span>
+                <span class="pill">sudo</span>
               </div>
               <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
             </section>
+
 <section class="slide">
-              <span class="kicker">Mecânica Octal</span>
-              <h2>A Matemática do CHMOD (Notação Octal)</h2>
-              <p class="lead">Cada dígito da permissão é a soma de três valores binários:</p>
-              <div class="grid cols-3" style="margin-top:14px;">
-                <div class="card"><span class="card-num">4</span><h3>Read (r)</h3><p>Permissão de ler o arquivo ou listar o diretório.</p></div>
-                <div class="card"><span class="card-num">2</span><h3>Write (w)</h3><p>Permissão de editar o arquivo ou criar/apagar itens na pasta.</p></div>
-                <div class="card"><span class="card-num">1</span><h3>Execute (x)</h3><p>Permissão de rodar o script ou entrar na pasta (cd).</p></div>
+              <span class="kicker">Contexto</span>
+              <h2>Por que separar contas?</h2>
+              <p class="lead">O APP01 vai hospedar web, DNS e DHCP. Se todos usarem a mesma conta administrativa, um erro ou invasão afeta todos os serviços.</p>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card danger"><h3>Conta única para tudo</h3><p>Sem rastreabilidade, privilégios demais e um único segredo para comprometer o servidor inteiro.</p></div>
+                <div class="card highlight"><h3>Contas por função</h3><p>Cada pessoa ou serviço tem sua conta, seu grupo e apenas as permissões necessárias.</p></div>
               </div>
-              <div class="card highlight" style="margin-top:12px;">
-                <strong>Exemplo Clássico: <code>chmod 750 /pasta</code></strong><br>
-                <strong>7</strong> (4+2+1) = Dono tem Controle Total | <strong>5</strong> (4+0+1) = Grupo tem Leitura e Execução | <strong>0</strong> (0+0+0) = Outros bloqueados completamente.
+              <div class="note"><strong>Menor privilégio:</strong> conceda o mínimo necessário para a tarefa. <code>sudo</code> total deve ser exceção, não regra.</div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Contas</span>
+              <h2>Criando o grupo dev e os usuários</h2>
+              <div class="code-box">
+                <span class="comment"># Grupo da equipe de desenvolvimento</span><br>
+                sudo groupadd dev<br><br>
+                <span class="comment"># Usuários com home própria e shell bash</span><br>
+                sudo useradd -m -s /bin/bash -G dev devfrontend<br>
+                sudo useradd -m -s /bin/bash -G dev devbackend<br><br>
+                <span class="comment"># Definir as senhas iniciais</span><br>
+                sudo passwd devfrontend<br>
+                sudo passwd devbackend<br><br>
+                <span class="comment"># Conferir</span><br>
+                id devfrontend<br>
+                getent group dev
+              </div>
+              <p class="small">No Ubuntu, <code>adduser</code> é interativo e cria o home automaticamente; <code>useradd</code> exige a opção <code>-m</code>.</p>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Bancos de contas</span>
+              <h2>Onde o Linux guarda tudo</h2>
+              <table class="layers-table">
+                <thead>
+                  <tr><th>Arquivo</th><th>Conteúdo</th><th>Cuidado</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>/etc/passwd</code></td><td>Usuário, UID, GID, home e shell</td><td>Legível por todos; nunca guarda senha</td></tr>
+                  <tr><td><code>/etc/group</code></td><td>Grupos e membros secundários</td><td>O grupo primário vem do <code>/etc/passwd</code></td></tr>
+                  <tr><td><code>/etc/shadow</code></td><td>Hashes de senha e validade</td><td>Somente root; use <code>passwd</code></td></tr>
+                  <tr><td><code>/etc/sudoers</code></td><td>Quem pode executar o quê</td><td>Edite sempre com <code>visudo</code></td></tr>
+                </tbody>
+              </table>
+              <div class="code-box">
+                getent passwd devfrontend<br>
+                getent group dev<br>
+                sudo getent shadow devfrontend
               </div>
             </section>
+
+<section class="slide">
+              <span class="kicker">Permissões simbólicas</span>
+              <h2>chmod com letras</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>Anatomia</h3>
+                  <p><code>u</code> dono · <code>g</code> grupo · <code>o</code> outros · <code>a</code> todos</p>
+                  <p><code>+</code> adiciona · <code>-</code> remove · <code>=</code> define exatamente</p>
+                  <div class="code-box">
+                    chmod u+x script.sh<br>
+                    chmod g-w arquivo.txt<br>
+                    chmod o=r arquivo.txt<br>
+                    chmod a+r leitura.txt
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>No diretório da aplicação</h3>
+                  <div class="code-box">
+                    <span class="comment"># Dono e grupo da pasta web</span><br>
+                    sudo chown -R root:dev /var/www/html<br><br>
+                    <span class="comment"># Dono rw, grupo r, outros nada</span><br>
+                    sudo chmod 640 /var/www/html/index.php<br><br>
+                    <span class="comment"># Pasta: dono rwx, grupo r-x</span><br>
+                    sudo chmod 750 /var/www/html
+                  </div>
+                </div>
+              </div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Permissões octais</span>
+              <h2>A matemática do chmod</h2>
+              <p class="lead">Cada dígito é a soma de três valores:</p>
+              <div class="grid cols-3" style="margin-top:12px;">
+                <div class="card"><span class="card-num">4</span><h3>Read (r)</h3><p>Ler o arquivo ou listar o diretório.</p></div>
+                <div class="card"><span class="card-num">2</span><h3>Write (w)</h3><p>Editar o arquivo ou criar/apagar itens na pasta.</p></div>
+                <div class="card"><span class="card-num">1</span><h3>Execute (x)</h3><p>Rodar o script ou entrar na pasta com <code>cd</code>.</p></div>
+              </div>
+              <table class="layers-table">
+                <thead>
+                  <tr><th>Octal</th><th>Dono</th><th>Grupo</th><th>Outros</th><th>Uso típico</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>644</code></td><td>rw-</td><td>r--</td><td>r--</td><td>Arquivos comuns</td></tr>
+                  <tr><td><code>755</code></td><td>rwx</td><td>r-x</td><td>r-x</td><td>Diretórios e scripts</td></tr>
+                  <tr><td><code>640</code></td><td>rw-</td><td>r--</td><td>---</td><td>Configuração sensível</td></tr>
+                  <tr><td><code>750</code></td><td>rwx</td><td>r-x</td><td>---</td><td>Pasta compartilhada com o grupo dev</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Dono e máscara</span>
+              <h2>chown, chgrp e umask</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>Dono e grupo</h3>
+                  <div class="code-box">
+                    sudo chown devfrontend arquivo.txt<br>
+                    sudo chown devfrontend:dev arquivo.txt<br>
+                    sudo chgrp dev /var/www/html<br>
+                    sudo chown -R root:dev /var/www/html<br>
+                    sudo chmod 750 /home/devfrontend
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>umask</h3>
+                  <div class="code-box">
+                    umask<br>
+                    <span class="comment"># 022 → arquivos 644, pastas 755</span><br>
+                    umask 027<br>
+                    <span class="comment"># 027 → arquivos 640, pastas 750</span>
+                  </div>
+                  <p class="small">A máscara é aplicada na criação de novos arquivos e diretórios.</p>
+                </div>
+              </div>
+              <div class="note"><strong>Herança:</strong> o novo grupo só vale em sessões abertas após a mudança. Peça ao usuário sair e entrar de novo (ou use <code>newgrp dev</code>).</div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Privilégios</span>
+              <h2>sudo restrito com /etc/sudoers.d</h2>
+              <div class="code-box">
+                <span class="comment"># Criar regra específica para o grupo dev</span><br>
+                sudo visudo -f /etc/sudoers.d/dev<br><br>
+                <span class="comment"># Conteúdo: apenas reiniciar o Apache</span><br>
+                %dev ALL=(ALL) /usr/bin/systemctl restart apache2<br><br>
+                <span class="comment"># Validar sintaxe</span><br>
+                sudo visudo -c
+              </div>
+              <p class="small">Nunca edite <code>/etc/sudoers</code> diretamente. Uma regra ampla como <code>ALL=(ALL) ALL</code> anula o esforço de separação de contas.</p>
+              <div class="note"><strong>Teste o limite:</strong> <code>sudo -l</code> como <code>devfrontend</code> deve mostrar somente o comando permitido.</div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Laboratório</span>
+              <h2>Sequência prática da aula</h2>
+              <div class="flow">
+                <div class="flow-step"><strong>Etapa 1</strong>Criar grupo dev e usuários</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 2</strong>Ajustar home e /var/www/html</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 3</strong>Testar leitura e escrita</div>
+              </div>
+              <div class="flow">
+                <div class="flow-step"><strong>Etapa 4</strong>Configurar sudo restrito</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 5</strong>Documentar antes e depois</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 6</strong>Registrar evidências</div>
+              </div>
+              <div class="grid cols-2" style="margin-top:8px;">
+                <div class="card"><h3>Grupo</h3><p><code>dev</code></p></div>
+                <div class="card"><h3>Usuários</h3><p><code>devfrontend</code> e <code>devbackend</code></p></div>
+              </div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Validação</span>
+              <h2>Provar que cada um pode só o que deve</h2>
+              <div class="code-box">
+                <span class="comment"># Identidade e grupos</span><br>
+                id devfrontend<br>
+                groups devfrontend<br><br>
+                <span class="comment"># Permissões aplicadas</span><br>
+                ls -ld /var/www/html<br>
+                ls -l /var/www/html/index.php<br><br>
+                <span class="comment"># Teste real de escrita</span><br>
+                sudo -u devfrontend touch /var/www/html/teste-frontend.txt<br>
+                sudo -u devbackend touch /var/www/html/teste-backend.txt<br><br>
+                <span class="comment"># Limite do sudo</span><br>
+                sudo -u devfrontend sudo -l
+              </div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Troubleshooting</span>
+              <h2>Permissão negada não é mistério</h2>
+              <table class="layers-table">
+                <thead>
+                  <tr><th>Sintoma</th><th>Causa provável</th><th>Solução</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>Permission denied</code></td><td>Usuário fora do grupo ou modo sem escrita</td><td>Conferir <code>id</code> e <code>ls -l</code>; ajustar <code>chmod</code>/<code>chown</code></td></tr>
+                  <tr><td>Grupo recém-adicionado não vale</td><td>Sessão antiga mantém os grupos anteriores</td><td>Sair e entrar novamente ou usar <code>newgrp</code></td></tr>
+                  <tr><td><code>visudo</code> acusa erro</td><td>Regra mal formatada</td><td>Corrigir e validar com <code>visudo -c</code></td></tr>
+                  <tr><td>Dono não consegue entrar na pasta</td><td>Falta o bit <code>x</code> no diretório</td><td><code>chmod u+x</code> ou modo <code>750</code></td></tr>
+                  <tr><td>Arquivo novo nasce aberto demais</td><td><code>umask</code> permissiva</td><td>Ajustar <code>umask</code> para 027 no perfil</td></tr>
+                </tbody>
+              </table>
+            </section>
+
 <section class="slide">
               <span class="kicker">Fechamento</span>
-              <h2>Conclusão da Aula 22</h2>
+              <h2>Boas práticas e próxima aula</h2>
+              <div class="grid cols-3" style="margin-top:10px;">
+                <div class="card"><span class="card-num">01</span><h3>Menor privilégio</h3><p>Grupos por função e sudo apenas para o comando necessário.</p></div>
+                <div class="card"><span class="card-num">02</span><h3>Rastreabilidade</h3><p>Cada pessoa usa a própria conta; ações ficam registradas.</p></div>
+                <div class="card"><span class="card-num">03</span><h3>Documente</h3><p>Registre o antes e o depois das permissões e os testes.</p></div>
+              </div>
               <div class="next">
                 <span>Próxima Aula</span>
-                <strong>Aula 23 - SSH e Administração Remota</strong>
-                <p>Autenticação segura via par de chaves públicas/privadas (Ed25519) e desabilitação do login root.</p>
+                <strong>Aula 23 - SSH e administração remota</strong>
+                <p>Chaves Ed25519, endurecimento do <code>sshd_config</code>, bloqueio de root e fail2ban.</p>
               </div>
             </section>
 </main>

@@ -62,9 +62,9 @@
   h1 { font-size: clamp(1.8rem, 3.8vw, 2.9rem); line-height: 1.1; margin: 0 0 14px; font-weight: 700; }
   h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); margin: 0 0 14px; line-height: 1.15; }
   h3 { font-size: 1.05rem; margin: 0 0 6px; color: var(--text); }
-  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 75ch; }
+  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 78ch; }
   p strong, li strong { color: var(--text); }
-  .lead { font-size: 1.12rem; color: var(--text); max-width: 75ch; }
+  .lead { font-size: 1.12rem; color: var(--text); max-width: 78ch; }
   .muted { color: var(--muted); font-weight: 400; }
   .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .pill {
@@ -84,6 +84,8 @@
   }
   .card h3 { line-height: 1.3; }
   .card p { font-size: .92rem; margin: 0; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .card li { margin-bottom: 4px; }
   .card-num {
     display: inline-block; font-size: .7rem; letter-spacing: .12em;
     color: var(--accent-2); font-weight: 700; margin-bottom: 4px;
@@ -100,49 +102,56 @@
     border-color: rgba(239,68,68,.5);
     background: linear-gradient(180deg, rgba(239,68,68,.12), var(--panel-2));
   }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
   .code-box {
     background: #060913; border: 1px solid var(--border);
     border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
     font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
+    line-height: 1.6;
   }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
   .code-box span.orange { color: var(--accent-3); }
 
-  /* Tabela de Comparação de Camadas */
   .layers-table {
-    width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: 8px;
+    width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: 8px;
   }
   .layers-table th, .layers-table td {
-    padding: 8px 12px; border: 1px solid var(--border); text-align: left;
+    padding: 7px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top;
   }
-  .layers-table th {
-    background: var(--panel-2); color: var(--text); font-weight: 600;
-  }
+  .layers-table th { background: var(--panel-2); color: var(--text); font-weight: 600; }
   .layers-table tr:nth-child(even) { background: rgba(255,255,255,.02); }
-  .badge {
-    display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: .75rem; font-weight: bold;
-  }
-  .b-app { background: #3b82f6; color: white; }
-  .b-trans { background: #8b5cf6; color: white; }
-  .b-net { background: #10b981; color: white; }
-  .b-link { background: #f59e0b; color: #1e1e1e; }
-  .b-phy { background: #64748b; color: white; }
+  .layers-table td code { white-space: nowrap; }
 
-  /* Diagrama de Encapsulamento */
-  .encap-flow {
-    display: flex; flex-direction: column; gap: 8px; margin: 10px 0;
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
   }
-  .encap-step {
-    display: flex; align-items: center; gap: 10px; font-size: .88rem;
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
   }
-  .encap-layer {
-    width: 140px; padding: 6px 10px; border-radius: 6px; font-weight: bold; text-align: center;
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
   }
-  .encap-pdu {
-    padding: 6px 12px; background: #060913; border: 1px dashed var(--border); border-radius: 6px;
-    font-family: monospace; color: var(--accent-2); flex: 1;
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
   }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
 
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
@@ -170,46 +179,286 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 17</div>
-  <div id="counter">1 / 3</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
+
 <section class="slide active">
-              <span class="kicker">UC7 · Bloco 3 · Aula 17</span>
-              <h1>pfSense: O Firewall e Roteador de Borda</h1>
-              <p class="lead">Aprenda a instalar e colocar em operação o pfSense, um dos firewalls open-source mais respeitados do mercado de TI.</p>
-              <div class="meta-row">
-                <span class="pill">Carga: 3 horas</span>
-                <span class="pill">Segurança de Borda</span>
-                <span class="pill">FreeBSD & pfSense</span>
-              </div>
-              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-            </section>
+  <span class="kicker">UC7 · Bloco 3 · Aula 17</span>
+  <h1>pfSense: instalação e configuração inicial</h1>
+  <p class="lead">Coloque em operação um firewall dedicado entre a LAN e a internet, com duas interfaces, IP fixo na LAN e administração pela interface web.</p>
+  <div class="meta-row">
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">Firewall de borda</span>
+    <span class="pill">FreeBSD</span>
+    <span class="pill">VM FW01-PFSENSE</span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight"><span class="card-num">01</span><h3>Montar</h3><p>VM com 2 adaptadores: WAN em NAT e LAN na <code>rede-nexatech</code>.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Instalar</h3><p>ISO do pfSense, particionamento e atribuição das interfaces.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Administrar</h3><p>IP <code>192.168.10.1/24</code> e acesso web a partir do cliente.</p></div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Arquitetura de Interfaces</span>
-              <h2>WAN vs. LAN no Firewall</h2>
-              <div class="grid cols-2" style="margin-top:14px;">
-                <div class="card warning">
-                  <h3>Interface WAN (Conexão Externa)</h3>
-                  <p>No laboratório VirtualBox, conectada como <strong>Placa NAT</strong>.</p>
-                  <p>Recebe IP dinâmico da rede externa e atua como a porta de saída para a Internet.</p>
-                </div>
-                <div class="card highlight">
-                  <h3>Interface LAN (Rede Local NexaTech)</h3>
-                  <p>Conectada como <strong>Rede Interna (rede-nexatech)</strong>.</p>
-                  <p>Configurada com IP fixo: <code>192.168.10.1/24</code>.</p>
-                  <p>Atua como o <strong>Default Gateway</strong> de todos os servidores e clientes.</p>
-                </div>
-              </div>
-            </section>
+  <span class="kicker">Situação de aprendizagem</span>
+  <h2>Por que um firewall dedicado?</h2>
+  <p class="lead">A NexaTech quer regras claras, administração centralizada e auditoria do tráfego entre a LAN e a internet.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card danger">
+      <h3>Sem firewall dedicado</h3>
+      <ul>
+        <li>Rede interna exposta e sem política explícita.</li>
+        <li>Regras espalhadas em roteadores e servidores.</li>
+        <li>Difícil provar o que foi liberado ou bloqueado.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Com pfSense</h3>
+      <ul>
+        <li>Ponto único de filtro e NAT.</li>
+        <li>Logs e diagnóstico centralizados.</li>
+        <li>Base para VPN, DHCP e aliases.</li>
+        <li>Interface web de administração.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Pergunta da aula:</strong> por que o firewall precisa de duas interfaces e de uma política padrão explícita?</div>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fechamento</span>
-              <h2>Conclusão da Aula 17</h2>
-              <div class="next">
-                <span>Próxima Aula</span>
-                <strong>Aula 18 - pfSense: Firewall, Regras e NAT</strong>
-                <p>Criação de regras de firewall na interface LAN e WAN, bloqueios por porta e liberação controlada de internet.</p>
-              </div>
-            </section>
+  <span class="kicker">Fundamentos</span>
+  <h2>O que é o pfSense</h2>
+  <p class="lead">É uma distribuição de firewall e roteador baseada em <strong>FreeBSD</strong>, instalada em hardware ou máquina virtual.</p>
+  <div class="grid cols-3" style="margin-top:12px;">
+    <div class="card">
+      <h3>Firewall stateful</h3>
+      <p>Inspeciona conexões e mantém uma tabela de estados. O tráfego de retorno é liberado automaticamente.</p>
+    </div>
+    <div class="card">
+      <h3>Roteador</h3>
+      <p>Encaminha pacotes entre WAN e LAN e aplica NAT de saída.</p>
+    </div>
+    <div class="card">
+      <h3>Serviços</h3>
+      <p>Pode oferecer DHCP, DNS resolver, VPN e portal cativo, entre outros.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:10px;">A administração é feita pelo console textual (instalação e interfaces) e pela interface web <em>webConfigurator</em>.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Arquitetura</span>
+  <h2>WAN e LAN no VirtualBox</h2>
+  <table class="layers-table">
+    <thead><tr><th>Adaptador</th><th>Modo no VirtualBox</th><th>Papel</th><th>Endereçamento</th></tr></thead>
+    <tbody>
+      <tr><td>Adaptador 1</td><td><strong>NAT</strong></td><td>WAN / saída para a internet</td><td>Dinâmico, fornecido pelo VirtualBox</td></tr>
+      <tr><td>Adaptador 2</td><td><strong>Rede Interna</strong> <code>rede-nexatech</code></td><td>LAN / rede da NexaTech</td><td>Fixo <code>192.168.10.1/24</code></td></tr>
+    </tbody>
+  </table>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card warning">
+      <h3>WAN</h3>
+      <p>É a periferia. Não deve aceitar administração vinda da internet sem regra explícita.</p>
+    </div>
+    <div class="card highlight">
+      <h3>LAN</h3>
+      <p>É o gateway padrão dos clientes e servidores. No laboratório, <code>192.168.10.1</code>.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Cuidado:</strong> trocar os adaptadores de posição faz o pfSense tratar WAN e LAN ao contrário.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Preparação da VM</span>
+  <h2>Criando a VM <code>FW01-PFSENSE</code></h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Especificações do laboratório</h3>
+      <ul>
+        <li><strong>Nome:</strong> <code>FW01-PFSENSE</code></li>
+        <li><strong>Tipo:</strong> BSD · <strong>Versão:</strong> FreeBSD (64-bit)</li>
+        <li><strong>RAM:</strong> 1024 MB</li>
+        <li><strong>Disco:</strong> 20 GB, alocado dinamicamente</li>
+        <li><strong>ISO:</strong> anexada em Armazenamento</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Sequência</h3>
+      <div class="flow" style="flex-direction:column; align-items:stretch;">
+        <div class="flow-step"><strong>1</strong>Novo &rarr; BSD / FreeBSD 64-bit</div>
+        <div class="flow-step"><strong>2</strong>RAM 1024 MB e disco 20 GB</div>
+        <div class="flow-step"><strong>3</strong>Adaptador 1 = NAT</div>
+        <div class="flow-step"><strong>4</strong>Adaptador 2 = Rede Interna <code>rede-nexatech</code></div>
+        <div class="flow-step"><strong>5</strong>Anexar a ISO e iniciar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Instalação</span>
+  <h2>Instalando o pfSense no disco virtual</h2>
+  <ol style="color:var(--muted); line-height:1.75; font-size:.94rem;">
+    <li>Inicie a VM e pressione <strong>Enter</strong> para aceitar o Copyright.</li>
+    <li>Selecione <strong>Install pfSense</strong>.</li>
+    <li>Mantenha o teclado padrão: <strong>Continue with default keymap</strong>.</li>
+    <li>No particionamento, escolha <strong>Auto (ZFS)</strong> ou <strong>Auto (UFS)</strong>.</li>
+    <li>Ao final, responda <strong>No</strong> para não abrir o shell manual.</li>
+    <li>Selecione <strong>Reboot</strong> e remova a ISO para não reinstalar.</li>
+  </ol>
+  <div class="note"><strong>Evidência:</strong> registre a tela final da instalação e o menu textual após o reboot.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Console do pfSense</span>
+  <h2>Atribuindo as interfaces (Menu 1)</h2>
+  <p class="lead">No primeiro boot, o assistente pergunta quais interfaces serão WAN e LAN.</p>
+  <div class="code-box">
+    Should VLANs be set up now [y|n]? <span class="green">n</span><br>
+    Enter the WAN interface name: <span class="green">vtnet0</span> <span class="comment">(ou em0)</span><br>
+    Enter the LAN interface name: <span class="green">vtnet1</span> <span class="comment">(ou em1)</span><br>
+    <span class="comment"># Confirme com Enter</span>
+  </div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3><code>vtnet</code> ou <code>em</code>?</h3>
+      <p><code>vtnet</code> aparece em VMs com VirtIO; <code>em</code> é comum em adaptadores Intel emulados. Use o que o console listar.</p>
+    </div>
+    <div class="card warning">
+      <h3>Ordem importa</h3>
+      <p>O adaptador 1 (NAT) deve ser a WAN; o adaptador 2 (<code>rede-nexatech</code>) deve ser a LAN.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Endereçamento</span>
+  <h2>Configurando o IP da LAN (Menu 2)</h2>
+  <div class="code-box">
+    <span class="comment"># Opção 2 - Set interface(s) IP address</span><br>
+    Interface: <span class="green">2 (LAN)</span><br>
+    New LAN IPv4 address: <span class="green">192.168.10.1</span><br>
+    Subnet bit count: <span class="green">24</span><br>
+    Gateway IPv4: <span class="green">Enter (nenhum)</span><br>
+    IPv6: <span class="green">Enter (nenhum)</span><br>
+    Enable DHCP server on LAN? <span class="green">n</span><br>
+    Revert to HTTP? <span class="green">y</span><br><br>
+    <span class="comment"># Console confirma:</span> LAN -&gt; 192.168.10.1
+  </div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Por que DHCP <code>n</code>?</h3>
+      <p>O DHCP oficial do domínio já roda no Windows Server. Evita dois servidores DHCP disputando a LAN.</p>
+    </div>
+    <div class="card">
+      <h3>Por que HTTP <code>y</code>?</h3>
+      <p>Permite o primeiro acesso em <code>http://192.168.10.1</code>. Depois o certificado e o HTTPS podem ser ajustados.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Primeiro acesso</span>
+  <h2>Abrindo o webConfigurator</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>No cliente Windows</h3>
+      <ol style="color:var(--muted); line-height:1.65; font-size:.9rem; margin:6px 0 0; padding-left:18px;">
+        <li>Ligue a VM <code>CLI-FIN</code> na <code>rede-nexatech</code>.</li>
+        <li>Abra o Edge ou Chrome.</li>
+        <li>Acesse <code>http://192.168.10.1</code>.</li>
+        <li>Entre com <code>admin</code> / <code>pfsense</code>.</li>
+      </ol>
+    </div>
+    <div class="card highlight">
+      <h3>Assistente inicial</h3>
+      <ul>
+        <li><strong>Hostname:</strong> <code>fw01</code></li>
+        <li><strong>Domínio:</strong> <code>nexatech.local</code></li>
+        <li>Defina uma senha forte para o <code>admin</code>.</li>
+        <li>Revise fuso horário e WAN.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Troque a senha padrão imediatamente.</strong> <code>admin/pfsense</code> é de fábrica e não pode permanecer em produção.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Testes e validação</span>
+  <h2>Confirmando que o firewall está no ar</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>No cliente</h3>
+      <div class="code-box">
+        ipconfig /all<br>
+        ping 192.168.10.1<br>
+        <span class="comment"># Navegador</span><br>
+        http://192.168.10.1
+      </div>
+    </div>
+    <div class="card">
+      <h3>O que conferir</h3>
+      <ul>
+        <li>Cliente na rede <code>192.168.10.0/24</code>.</li>
+        <li>Gateway = <code>192.168.10.1</code>.</li>
+        <li>Ping ao pfSense responde.</li>
+        <li>Login web funciona.</li>
+        <li>WAN recebeu IP do VirtualBox.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top:8px;">Se o cliente ainda usa DHCP do Windows Server, confirme que o gateway entregue é o pfSense, não o roteador antigo.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Troubleshooting</span>
+  <h2>Problemas comuns na instalação</h2>
+  <table class="layers-table">
+    <thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>
+    <tbody>
+      <tr><td>Volta para o instalador</td><td>ISO ainda conectada</td><td>Remover a ISO e reiniciar</td></tr>
+      <tr><td>Console não lista interface</td><td>Adaptador desabilitado na VM</td><td>Habilitar os 2 adaptadores nas configurações</td></tr>
+      <tr><td>WAN e LAN invertidas</td><td>Ordem dos adaptadores trocada</td><td>Reatribuir no Menu 1</td></tr>
+      <tr><td>Não abre <code>192.168.10.1</code></td><td>Cliente em rede errada ou IP não aplicado</td><td>Conferir <code>rede-nexatech</code> e o console (Menu 2)</td></tr>
+      <tr><td>Login recusado</td><td>Senha padrão já alterada</td><td>Usar a senha definida ou resetar pelo console</td></tr>
+      <tr><td>Sem internet no pfSense</td><td>Adaptador WAN não está em NAT</td><td>Ajustar o modo do adaptador 1</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <span class="kicker">Boas práticas e fechamento</span>
+  <h2>Firewall pronto para evoluir</h2>
+  <div class="grid cols-2">
+    <div class="card highlight">
+      <h3>Segurança</h3>
+      <ul>
+        <li>Trocar a senha padrão do <code>admin</code>.</li>
+        <li>Não expor a administração na WAN.</li>
+        <li>Manter o pfSense atualizado.</li>
+        <li>Documentar interfaces, IPs e acessos.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Operação</h3>
+      <ul>
+        <li>Tirar snapshot após validar o acesso web.</li>
+        <li>Registrar hostname <code>fw01</code> e domínio.</li>
+        <li>Anotar o IP da WAN e o gateway.</li>
+        <li>Planejar backup da configuração.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="next">
+    <span>Próxima aula</span>
+    <strong>Aula 18 - pfSense: firewall, NAT e liberação de internet</strong>
+    <p>Aliases, regras de bloqueio e liberação, NAT de saída, DHCP <code>192.168.10.100-200</code> e logs.</p>
+  </div>
+</section>
+
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

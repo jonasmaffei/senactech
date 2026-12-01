@@ -71,3 +71,13 @@
 5. Abra a aba **Versões Anteriores (Previous Versions)**.
 6. Selecione a versão registrada minutos atrás &rarr; Clique em **Abrir (Open)**.
 7. Veja o arquivo deletado presente! Copie-o de volta para a pasta de trabalho.
+
+### Teste 3: Validação da Cota Rígida
+1. No cliente, abra o CMD como Administrador e crie um arquivo de teste com 600 MB:
+   ```cmd
+   mkdir C:\Temp
+   fsutil file createnew C:\Temp\grande.bin 629145600
+   ```
+2. Copie o arquivo para `\\DC01\Financeiro`.
+3. *Resultado esperado:* a cópia é interrompida quando a pasta atinge os 500 MB, com aviso de espaço insuficiente.
+4. Confira no FSRM o evento de cota excedida em **Quota Management → Quotas**.

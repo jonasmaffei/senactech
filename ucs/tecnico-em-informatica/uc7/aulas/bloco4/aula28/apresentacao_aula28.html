@@ -104,6 +104,7 @@
     background: #060913; border: 1px solid var(--border);
     border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
     font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
+    white-space: pre-wrap; line-height: 1.55;
   }
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
@@ -144,6 +145,42 @@
     font-family: monospace; color: var(--accent-2); flex: 1;
   }
 
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .card ul, .card ol {
+    margin: 6px 0 0; padding-left: 18px; color: var(--muted);
+    font-size: .9rem; line-height: 1.5;
+  }
+  .card li { margin-bottom: 4px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
+  }
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
+  }
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
+  .layers-table td code { white-space: nowrap; }
+
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
   }
@@ -170,25 +207,277 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 28</div>
-  <div id="counter">1 / 2</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
 <section class="slide active">
-              <span class="kicker">UC7 · Bloco 4 · Aula 28</span>
-              <h1>Hardening e Segurança em Servidores Linux</h1>
-              <p class="lead">Blindagem de sistemas operacionais: fechamento de portas com UFW, proteção com Fail2ban e auditoria com Lynis.</p>
-              <div class="meta-row"><span class="pill">Carga: 3 horas</span><span class="pill">Hardening</span><span class="pill">UFW & Fail2ban</span></div>
-              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-            </section>
+  <span class="kicker">UC7 · Bloco 4 · Aula 28</span>
+  <h1>Hardening em Servidores Linux</h1>
+  <p class="lead">Após tentativas de acesso SSH, a NexaTech precisa provar que o APP01 e o DB01 estão protegidos. Vamos endurecer SSH, firewall, contas e serviços.</p>
+  <div class="meta-row">
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">APP01 · 192.168.10.20</span>
+    <span class="pill">DB01 · 192.168.10.30</span>
+    <span class="pill">SSH · UFW · Fail2ban</span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight"><span class="card-num">01</span><h3>Reduzir a superfície</h3><p>Fechar portas, remover serviços e desabilitar acessos que não são necessários.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Provar o antes e o depois</h3><p>Registrar evidências da auditoria e comparar com o estado inicial.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Responder a incidentes</h3><p>Entender logs, bloqueios e como reverter sem perder o acesso.</p></div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fechamento</span>
-              <h2>Conclusão da Aula 28</h2>
-              <div class="next">
-                <span>Próxima Aula</span>
-                <strong>Aula 29 - Backup, Continuidade e Recuperação de Desastres</strong>
-                <p>Estratégia 3-2-1, automação com rsync e tar, systemd timers e cálculo de RPO e RTO.</p>
-              </div>
-            </section>
+  <span class="kicker">Conceitos</span>
+  <h2>O que é hardening e por que importa</h2>
+  <p class="lead">Hardening é reduzir riscos por meio de configuração segura, atualizações, menor privilégio e monitoramento. Não é instalar uma ferramenta: é mudar o padrão do sistema.</p>
+  <div class="grid cols-4" style="margin-top:12px;">
+    <div class="card"><span class="card-num">01</span><h3>Prevenir</h3><p>Remover serviços e contas desnecessárias antes que virem porta de entrada.</p></div>
+    <div class="card"><span class="card-num">02</span><h3>Detectar</h3><p>Usar logs, auditoria e alertas para identificar tentativas de acesso.</p></div>
+    <div class="card"><span class="card-num">03</span><h3>Conter</h3><p>Firewall e fail2ban limitam o alcance de um ataque.</p></div>
+    <div class="card"><span class="card-num">04</span><h3>Recuperar</h3><p>Snapshots e backups permitem voltar a um estado conhecido.</p></div>
+  </div>
+  <div class="note"><strong>Defesa em profundidade:</strong> nenhum controle isolado é suficiente. SSH forte, firewall, atualizações e auditoria se complementam.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Baseline</span>
+  <h2>Registrar o estado antes de mudar</h2>
+  <p>Antes de aplicar qualquer controle, colete evidências do estado atual. Isso permite comparar o antes e o depois no relatório de auditoria.</p>
+  <div class="code-box"><span class="comment"># Estado inicial do servidor</span>
+hostnamectl
+who
+last -a | head
+getent passwd
+sudo ss -tlnp
+sudo ufw status verbose
+systemctl list-unit-files --state=enabled
+sudo lynis audit system</div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>O que registrar</h3>
+      <ul>
+        <li>Usuários e grupos existentes.</li>
+        <li>Serviços habilitados e portas abertas.</li>
+        <li>Regras de firewall e estado do SSH.</li>
+        <li>Versão do sistema e atualizações pendentes.</li>
+      </ul>
+    </div>
+    <div class="card warning">
+      <h3>Snapshot primeiro</h3>
+      <p>Use <code>VBoxManage snapshot "APP01" take "antes-hardening"</code>. Se perder o acesso remoto, restaure a VM pelo console do VirtualBox.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Atualizações e serviços</span>
+  <h2>Reduzir a superfície de ataque</h2>
+  <div class="code-box">sudo apt update
+sudo apt upgrade -y
+sudo apt autoremove -y
+
+<span class="comment"># Ver o que escuta na rede</span>
+sudo ss -tlnp
+
+<span class="comment"># Desabilitar um serviço desnecessário</span>
+sudo systemctl disable --now nome-do-servico</div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Atualizações</h3>
+      <p>Corrigir vulnerabilidades conhecidas é o controle com maior retorno. Agende janelas de manutenção e teste antes de atualizar produção.</p>
+    </div>
+    <div class="card">
+      <h3>Serviços mínimos</h3>
+      <p>No laboratório, APP01 precisa de Apache/PHP e SSH; DB01 precisa de MariaDB e SSH. Todo o resto deve ser justificado ou removido.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Cuidado:</strong> não desabilite serviços sem saber quem depende deles. Registre o que foi removido e por quê.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Contas e privilégios</span>
+  <h2>Usuários, sudo e menor privilégio</h2>
+  <div class="code-box">getent passwd
+sudo passwd -S root
+sudo usermod -L usuario-antigo
+sudo usermod -s /usr/sbin/nologin usuario-de-servico
+sudo visudo
+sudo groups usuario</div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Contas de serviço</h3>
+      <p>Contas que só executam um serviço não precisam de shell interativo. Use <code>/usr/sbin/nologin</code> e senha bloqueada.</p>
+    </div>
+    <div class="card">
+      <h3>sudo com critério</h3>
+      <p>Conceda comandos específicos em <code>/etc/sudoers.d/</code> em vez de liberar <code>ALL</code> para todos. Revise o grupo <code>sudo</code> periodicamente.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:8px;">Evite contas compartilhadas: a auditoria precisa saber quem fez cada ação. Cada administrador deve ter a própria conta nominal.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">SSH seguro</span>
+  <h2>Endurecer o acesso remoto</h2>
+  <p>Crie um arquivo em <code>/etc/ssh/sshd_config.d/99-hardening.conf</code> para não misturar com a configuração padrão:</p>
+  <div class="code-box">PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+MaxAuthTries 3
+LoginGraceTime 30
+AllowUsers admin
+X11Forwarding no</div>
+  <div class="code-box">sudo sshd -t
+sudo systemctl reload ssh
+sudo ssh -i ~/.ssh/id_ed25519 admin@192.168.10.20</div>
+  <div class="note"><strong>Não feche a sessão atual:</strong> abra outro terminal e teste a chave antes de encerrar. Se o SSH falhar, o console do VirtualBox ainda permite corrigir.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Firewall</span>
+  <h2>Liberar apenas o necessário com UFW</h2>
+  <div class="code-box">sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+<span class="comment"># No APP01: SSH e HTTP para a rede interna</span>
+sudo ufw allow from 192.168.10.0/24 to any port 22 proto tcp
+sudo ufw allow from 192.168.10.0/24 to any port 80 proto tcp
+
+<span class="comment"># No DB01: SSH para a rede e MariaDB somente do APP01</span>
+sudo ufw allow from 192.168.10.0/24 to any port 22 proto tcp
+sudo ufw allow from 192.168.10.20 to any port 3306 proto tcp
+
+sudo ufw enable
+sudo ufw status numbered</div>
+  <table class="layers-table" style="margin-top:10px;">
+    <thead><tr><th>Servidor</th><th>Porta liberada</th><th>Origem permitida</th></tr></thead>
+    <tbody>
+      <tr><td>APP01</td><td>22/tcp (SSH)</td><td>Rede <code>192.168.10.0/24</code></td></tr>
+      <tr><td>APP01</td><td>80/tcp (HTTP)</td><td>Rede <code>192.168.10.0/24</code></td></tr>
+      <tr><td>DB01</td><td>22/tcp (SSH)</td><td>Rede <code>192.168.10.0/24</code></td></tr>
+      <tr><td>DB01</td><td>3306/tcp (MariaDB)</td><td>Somente <code>192.168.10.20</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <span class="kicker">Fail2ban</span>
+  <h2>Bloquear tentativas repetidas de login</h2>
+  <div class="code-box">sudo apt install -y fail2ban
+sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
+sudo nano /etc/fail2ban/jail.local</div>
+  <div class="code-box">[sshd]
+enabled = true
+port = ssh
+maxretry = 3
+findtime = 10m
+bantime = 1h</div>
+  <div class="code-box">sudo systemctl restart fail2ban
+sudo fail2ban-client status sshd
+sudo fail2ban-client set sshd unbanip 192.168.10.100</div>
+  <div class="note"><strong>Teste com cuidado:</strong> valide o bloqueio a partir de um cliente e desfaça o banimento pelo console. Um IP banido não consegue nem abrir nova sessão SSH.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Auditoria</span>
+  <h2>AppArmor, auditd e análise de logs</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Controle de aplicações</h3>
+      <p>O Ubuntu usa <strong>AppArmor</strong> para restringir o que cada programa pode acessar. Verifique com <code>sudo aa-status</code>.</p>
+      <p class="small" style="margin-top:8px;">Em distribuições com SELinux, o comando é <code>getenforce</code> e os logs ficam no <code>auditd</code>.</p>
+    </div>
+    <div class="card">
+      <h3>Logs e auditoria</h3>
+      <div class="code-box" style="margin-top:4px;">sudo journalctl -u ssh -f
+sudo lastb
+sudo ausearch -m avc -ts recent
+sudo grep "Failed password" /var/log/auth.log</div>
+    </div>
+  </div>
+  <div class="note"><strong>Lynis:</strong> rode <code>sudo lynis audit system</code> antes e depois. O relatório aponta controles ausentes e serve como evidência objetiva da melhoria.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Prática guiada</span>
+  <h2>Passo a passo do laboratório</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1</strong>Snapshot e baseline</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2</strong>SSH no APP01/DB01</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3</strong>Firewall e fail2ban</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4</strong>Auditar contas e serviços</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5</strong>Comparar antes/depois</div>
+  </div>
+  <ol style="color:var(--muted); line-height:1.7; font-size:.94rem; margin-top:8px;">
+    <li>Confirme a rede <code>rede-nexatech</code> e tire o snapshot <code>antes-hardening</code>.</li>
+    <li>No <strong>APP01</strong> e no <strong>DB01</strong>, endureça o SSH com chave e sem login de root.</li>
+    <li>Configure o UFW liberando apenas SSH, HTTP e a conexão do APP01 ao banco.</li>
+    <li>Instale e ajuste o fail2ban para o jail <code>sshd</code>.</li>
+    <li>Audite usuários, permissões e serviços ativos e registre as evidências.</li>
+    <li>Compare o antes e o depois e justifique cada controle no relatório.</li>
+  </ol>
+</section>
+
+<section class="slide">
+  <span class="kicker">Validação e troubleshooting</span>
+  <h2>Testar sem perder o acesso</h2>
+  <table class="layers-table">
+    <thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>
+    <tbody>
+      <tr><td>SSH recusa a chave</td><td>Chave pública ausente ou permissões erradas</td><td>Conferir <code>~/.ssh/authorized_keys</code> e modo <code>600</code></td></tr>
+      <tr><td>SSH não inicia</td><td>Erro de sintaxe no <code>sshd_config</code></td><td>Rodar <code>sshd -t</code> antes do reload</td></tr>
+      <tr><td>Perdeu o acesso remoto</td><td>Regra de firewall ou SSH bloqueado</td><td>Usar o console do VirtualBox e corrigir a regra</td></tr>
+      <tr><td>Site ou banco inacessível</td><td>Porta bloqueada no UFW</td><td>Revisar <code>ufw status numbered</code> e a origem permitida</td></tr>
+      <tr><td>Próprio IP banido</td><td>Fail2ban após tentativas falhas</td><td><code>fail2ban-client set sshd unbanip IP</code></td></tr>
+      <tr><td>Serviço continua escutando</td><td><code>disable</code> sem <code>--now</code></td><td>Parar também com <code>systemctl stop</code></td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:8px;">Valide com <code>ss -tlnp</code>, <code>ufw status verbose</code>, <code>fail2ban-client status sshd</code> e novas tentativas de conexão a partir dos clientes.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Boas práticas</span>
+  <h2>Hardening como rotina, não como evento</h2>
+  <div class="grid cols-2">
+    <div class="card highlight">
+      <h3>Prevenção</h3>
+      <ul>
+        <li>Atualizações regulares e remoção de serviços ociosos.</li>
+        <li>SSH por chave, sem root e sem senha.</li>
+        <li>Firewall com política padrão de negar entrada.</li>
+        <li>Menor privilégio para pessoas e serviços.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Detecção e resposta</h3>
+      <ul>
+        <li>Fail2ban e alertas para tentativas repetidas.</li>
+        <li>Centralizar e revisar logs.</li>
+        <li>Ter um plano de reversão testado.</li>
+        <li>Registrar antes, depois e justificativas.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Erros que custam caro</h3>
+      <p>Liberar <code>0.0.0.0/0</code> no banco, permitir root por SSH, usar senhas fracas ou desativar o firewall “só para testar” e esquecer de reativar.</p>
+    </div>
+    <div class="card">
+      <h3>Evidências da aula</h3>
+      <p>Salve o relatório do Lynis, as regras do UFW, o status do fail2ban, os logs de tentativas e as capturas do antes e depois.</p>
+    </div>
+  </div>
+  <div class="next">
+    <span>Próxima aula</span>
+    <strong>Aula 29 - Backup, continuidade e recuperação de dados</strong>
+    <p>Definir a rotina de backup, testar a restauração e documentar RPO, RTO e retenção.</p>
+  </div>
+</section>
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

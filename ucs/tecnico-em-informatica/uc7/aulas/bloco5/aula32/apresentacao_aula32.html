@@ -108,6 +108,38 @@
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
   .code-box span.orange { color: var(--accent-3); }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .card ul, .card ol { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .card li { margin-bottom: 4px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
+  }
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
+  }
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
 
   /* Tabela de Comparação de Camadas */
   .layers-table {
@@ -170,26 +202,359 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 32</div>
-  <div id="counter">1 / 2</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
+
 <section class="slide active">
-              <span class="kicker">UC7 · Bloco 5 · Aula 32</span>
-              <h1>Apresentação e Defesa da Infraestrutura NexaTech</h1>
-              <p class="lead">O grande marco final da UC7: demonstração prática de todos os servidores interconectados, serviços validados e documentação entregue.</p>
-              <div class="meta-row"><span class="pill">Carga: 3 horas</span><span class="pill">Banca Final</span><span class="pill">Demonstração Prática</span></div>
-              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-            </section>
+  <span class="kicker">UC7 · Bloco 5 · Aula 32</span>
+  <h1>Projeto integrador: apresentação e defesa</h1>
+  <p class="lead">É o dia da entrega final: consolidar o trabalho desenvolvido ao longo do módulo, explicar as decisões e defender o projeto conforme as orientações da DreamShaper.</p>
+  <div class="meta-row">
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">DreamShaper</span>
+    <span class="pill">10 a 15 minutos</span>
+    <span class="pill">Defesa oral</span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight"><span class="card-num">01</span><h3>Consolidar</h3><p>Reunir pesquisa, dados, fontes e materiais produzidos no módulo.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Demonstrar</h3><p>Mostrar o trabalho escolhido: pesquisa, orçamento, desenho de infraestrutura ou outro formato.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Defender</h3><p>Justificar decisões, reconhecer limites e responder à arguição da banca.</p></div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Roteiro de Validação</span>
-              <h2>O que a banca avaliará ao vivo</h2>
-              <ul class="check" style="margin-top:14px;">
-                <li><strong>Rede e Borda:</strong> pfSense distribuindo rotas, NAT ativo e firewall bloqueando tráfego não autorizado.</li>
-                <li><strong>Active Directory & Windows:</strong> DC01 operando, estação cliente ingressada no domínio com GPO aplicada.</li>
-                <li><strong>Linux & Web:</strong> APP01 hospedando a aplicação com Apache/PHP e conectando-se ao banco MariaDB no DB01.</li>
-                <li><strong>Segurança & Continuidade:</strong> SSH sem root por chaves, backups documentados e testes de restauração.</li>
-              </ul>
-            </section>
+  <span class="kicker">Contexto</span>
+  <h2>O que está em jogo na entrega final</h2>
+  <p class="lead">A banca avalia se o trabalho atende ao tema escolhido e às orientações da DreamShaper. Sem uma entrega organizada e com fontes, o projeto não comprova a aprendizagem.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card danger">
+      <h3>Riscos de última hora</h3>
+      <ul>
+        <li>Documento sem referências ou com dados desatualizados.</li>
+        <li>Apresentação que estoura o tempo.</li>
+        <li>Integrante que não sabe explicar sua parte.</li>
+        <li>Arquivo que não abre ou tela compartilhada errada.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Entrega de qualidade</h3>
+      <ul>
+        <li>Escopo claro e aderente ao tema.</li>
+        <li>Fontes confiáveis e justificativas.</li>
+        <li>Materiais de apoio consistentes.</li>
+        <li>Ensaio e plano B para a apresentação.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Formato:</strong> trabalho em grupo, com 3 grupos na turma. A apresentação deve ser feita pelo grupo, com divisão equilibrada das falas.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Critérios</span>
+  <h2>O que a banca observa</h2>
+  <table class="layers-table">
+    <thead><tr><th>Dimensão</th><th>Pergunta que a banca faz</th><th>Onde comprovar</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Tema e problema</strong></td><td>O trabalho responde ao tema proposto?</td><td>Introdução, objetivos e escopo.</td></tr>
+      <tr><td><strong>Pesquisa</strong></td><td>As fontes são confiáveis e atuais?</td><td>Referências e justificativas.</td></tr>
+      <tr><td><strong>Desenvolvimento</strong></td><td>Há método e profundidade?</td><td>Documento, planilhas e diagramas.</td></tr>
+      <tr><td><strong>Resultados</strong></td><td>As conclusões são sustentadas pelos dados?</td><td>Análise, comparação e limitações.</td></tr>
+      <tr><td><strong>Comunicação</strong></td><td>O grupo explica com clareza e domínio?</td><td>Apresentação e arguição.</td></tr>
+      <tr><td><strong>Documentação</strong></td><td>A entrega segue a DreamShaper?</td><td>Arquivos finais e autoavaliação.</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:8px;">Confirme na DreamShaper o formato exato, os critérios publicados e os prazos antes de fechar a versão final.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Roteiro</span>
+  <h2>Uma apresentação de 10 a 15 minutos</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1 · 1 min</strong>Abertura e equipe</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2 · 2 min</strong>Tema e problema</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3 · 3 min</strong>Pesquisa e método</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4 · 4 min</strong>Desenvolvimento</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5 · 2 min</strong>Resultados e limites</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>6 · 1 min</strong>Conclusão</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Estrutura mínima</h3>
+      <ol>
+        <li>Quem somos e qual é o tema.</li>
+        <li>Qual problema ou necessidade motivou o trabalho.</li>
+        <li>Como pesquisamos e quais fontes usamos.</li>
+        <li>O que foi desenvolvido e por quê.</li>
+        <li>Quais resultados, riscos e limitações.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Regra de ouro</h3>
+      <p>Uma ideia por slide. Texto de apoio, não roteiro lido. Ensaiar com cronômetro é a forma mais simples de não estourar o tempo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Conteúdo</span>
+  <h2>Tema, problema e objetivos</h2>
+  <div class="grid cols-3" style="margin-top:12px;">
+    <div class="card">
+      <h3>Tema</h3>
+      <p>Delimite o assunto. “Infraestrutura” é amplo; “proposta de infraestrutura de rede para a NexaTech com orçamento” é verificável.</p>
+    </div>
+    <div class="card">
+      <h3>Problema</h3>
+      <p>Descreva a dor real: custo, indisponibilidade, falta de padronização, risco de segurança ou dificuldade de acesso.</p>
+    </div>
+    <div class="card">
+      <h3>Objetivos</h3>
+      <p>Um objetivo geral e objetivos específicos mensuráveis: comparar, dimensionar, propor, validar ou documentar.</p>
+    </div>
+  </div>
+  <table class="layers-table" style="margin-top:12px;">
+    <thead><tr><th>Pergunta</th><th>Resposta esperada</th></tr></thead>
+    <tbody>
+      <tr><td>Por que esse tema?</td><td>Relação com a NexaTech e com as UCs do módulo.</td></tr>
+      <tr><td>Qual o recorte?</td><td>O que está dentro e fora do escopo.</td></tr>
+      <tr><td>Como saber se deu certo?</td><td>Critérios e evidências definidos desde o início.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Cuidado:</strong> objetivo não é tarefa. “Instalar o Apache” é atividade; “disponibilizar a aplicação com disponibilidade e segurança” é objetivo.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Pesquisa</span>
+  <h2>Fontes, método e justificativas</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Fontes confiáveis</h3>
+      <ul>
+        <li>Documentação oficial (Microsoft Learn, Ubuntu, Apache, MariaDB).</li>
+        <li>Normas e órgãos reguladores (ISO, ANPD).</li>
+        <li>Livros, artigos e materiais acadêmicos.</li>
+        <li>Dados da própria NexaTech e do laboratório.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Método</h3>
+      <ul>
+        <li>Levantamento de requisitos.</li>
+        <li>Comparação de alternativas com critérios.</li>
+        <li>Prototipação ou simulação no laboratório.</li>
+        <li>Validação e registro dos resultados.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card warning">
+      <h3>Fonte fraca</h3>
+      <p>Blog sem autor, vídeo sem referência ou “achismo”. Não sustenta uma decisão técnica nem uma resposta na arguição.</p>
+    </div>
+    <div class="card highlight">
+      <h3>Fonte forte</h3>
+      <p>Documentação oficial, norma vigente, artigo revisado ou evidência produzida no ambiente. Sempre registre autor, data e link.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Desenvolvimento</span>
+  <h2>Mostre o trabalho, não apenas o slide</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Materiais de apoio</h3>
+      <ul>
+        <li>Documento de pesquisa e referências.</li>
+        <li>Planilha de orçamento e comparação.</li>
+        <li>Diagramas da infraestrutura.</li>
+        <li>Prints e evidências do laboratório.</li>
+        <li>Apresentação final.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Se o tema for infraestrutura</h3>
+      <p>Use os diagramas das VMs <strong>FW01</strong>, <strong>DC01</strong>, <strong>APP01</strong> e <strong>DB01</strong>, a rede <code>rede-nexatech</code> e os serviços já validados como evidência de viabilidade.</p>
+    </div>
+  </div>
+  <table class="layers-table" style="margin-top:12px;">
+    <thead><tr><th>Formato do trabalho</th><th>O que demonstrar</th><th>Evidência principal</th></tr></thead>
+    <tbody>
+      <tr><td>Pesquisa</td><td>Problema, fontes e análise comparativa.</td><td>Documento com referências.</td></tr>
+      <tr><td>Orçamento</td><td>Escopo, quantidades, preços e premissas.</td><td>Planilha com memória de cálculo.</td></tr>
+      <tr><td>Infraestrutura</td><td>Desenho, endereçamento, serviços e riscos.</td><td>Diagramas e prints do laboratório.</td></tr>
+      <tr><td>Projeto de software</td><td>Requisitos, solução e testes.</td><td>Repositório, telas e casos de teste.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <span class="kicker">Resultados</span>
+  <h2>Conclusões, riscos e limitações</h2>
+  <div class="grid cols-3" style="margin-top:12px;">
+    <div class="card highlight">
+      <h3>Resultados</h3>
+      <p>O que foi entregue, comparado com o objetivo. Use números, evidências e critérios definidos.</p>
+    </div>
+    <div class="card warning">
+      <h3>Riscos</h3>
+      <p>O que pode dar errado na implantação: custo, fornecedor, prazo, segurança ou dependência técnica.</p>
+    </div>
+    <div class="card">
+      <h3>Limitações</h3>
+      <p>O que o trabalho não cobre. Reconhecer limites demonstra maturidade, não fraqueza.</p>
+    </div>
+  </div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Boas perguntas para fechar</h3>
+      <ul>
+        <li>O objetivo foi atingido? Com qual evidência?</li>
+        <li>Qual decisão foi mais difícil e por quê?</li>
+        <li>O que faria diferente hoje?</li>
+        <li>Qual o próximo passo do projeto?</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Erros a evitar</h3>
+      <ul>
+        <li>Concluir além do que os dados permitem.</li>
+        <li>Esconder limitações óbvias.</li>
+        <li>Apresentar números sem origem.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Comunicação</span>
+  <h2>Falar bem é parte da entrega técnica</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Na fala</h3>
+      <ul>
+        <li>Comece pelo problema, não pela ferramenta.</li>
+        <li>Explique siglas na primeira vez.</li>
+        <li>Use exemplos concretos da NexaTech.</li>
+        <li>Olhe para a banca e evite ler o slide.</li>
+        <li>Respeite o tempo combinado.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Nos slides</h3>
+      <ul>
+        <li>Uma mensagem por slide.</li>
+        <li>Texto curto e legível.</li>
+        <li>Diagramas com legendas.</li>
+        <li>Código e prints ampliados.</li>
+        <li>Referências no final.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Ensaio:</strong> cada integrante deve saber explicar o todo, não só a sua parte. A banca pode perguntar sobre qualquer decisão do grupo.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Preparação</span>
+  <h2>Checklist do dia da defesa</h2>
+  <table class="layers-table">
+    <thead><tr><th>Item</th><th>Verificação</th><th>Plano B</th></tr></thead>
+    <tbody>
+      <tr><td>Apresentação</td><td>Abre no computador da sala?</td><td>PDF e cópia em nuvem/pen drive.</td></tr>
+      <tr><td>Compartilhamento de tela</td><td>Testado antes da aula?</td><td>Arquivo local e cabo HDMI.</td></tr>
+      <tr><td>Documento final</td><td>Versão correta e revisada?</td><td>Cópia assinada ou exportada em PDF.</td></tr>
+      <tr><td>Materiais de apoio</td><td>Planilhas, diagramas e fontes organizados?</td><td>Pasta única com nomes claros.</td></tr>
+      <tr><td>Tempo</td><td>Ensaio dentro de 10 a 15 minutos?</td><td>Cortar detalhes, não a conclusão.</td></tr>
+    </tbody>
+  </table>
+  <div class="code-box"><span class="comment"># organização sugerida da pasta de entrega</span><br>nexatech-projeto/<br>&nbsp;&nbsp;documento-final.pdf<br>&nbsp;&nbsp;apresentacao.pdf<br>&nbsp;&nbsp;planilha-orcamento.xlsx<br>&nbsp;&nbsp;diagramas/<br>&nbsp;&nbsp;evidencias/<br>&nbsp;&nbsp;fontes.md</div>
+  <p class="small" style="margin-top:8px;">Confira na DreamShaper o formato exigido antes de converter ou renomear os arquivos.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Arguição</span>
+  <h2>Responder bem e autoavaliar</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Perguntas prováveis</h3>
+      <ul>
+        <li>Por que escolheram essa solução?</li>
+        <li>Quais alternativas foram descartadas e por quê?</li>
+        <li>Qual foi a maior dificuldade?</li>
+        <li>Como o trabalho se conecta às UCs do módulo?</li>
+        <li>O que fariam diferente com mais tempo?</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Como responder</h3>
+      <ul>
+        <li>Repita a pergunta em uma frase para ganhar tempo.</li>
+        <li>Responda direto e depois justifique.</li>
+        <li>Se não souber, diga e indique como descobriria.</li>
+        <li>Nunca invente dado ou fonte.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card highlight">
+      <h3>Autoavaliação</h3>
+      <p>Registre o que o grupo aprendeu, o que funcionou, o que falhou e quais competências precisam ser desenvolvidas.</p>
+    </div>
+    <div class="card">
+      <h3>Reflexão final</h3>
+      <p>Qual foi a decisão mais difícil do projeto e o que você faria diferente hoje? Essa resposta deve aparecer na defesa com honestidade técnica.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Encerramento da UC7</span>
+  <h2>Entrega final e próximos passos</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1</strong>Documentação final</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2</strong>Apresentação</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3</strong>Arguição</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4</strong>Autoavaliação</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5</strong>Fechamento</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card highlight">
+      <h3>O que fica pronto</h3>
+      <ul>
+        <li>Projeto documentado e defendido.</li>
+        <li>Fontes e justificativas registradas.</li>
+        <li>Evidências do laboratório no portfólio.</li>
+        <li>Plano de evolução do trabalho.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>O que continua</h3>
+      <ul>
+        <li>Aprofundar fontes e atualizar dados.</li>
+        <li>Evoluir o orçamento e o desenho da infraestrutura.</li>
+        <li>Manter as VMs e os snapshots documentados.</li>
+        <li>Transformar o aprendizado em prática profissional.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="next">
+    <span>Fim da UC7</span>
+    <strong>Obrigado pela jornada, NexaTech!</strong>
+    <p>Esta é a última aula da UC. O fechamento administrativo ocorre entre 04/02/2027 e 18/02/2027, conforme o calendário da unidade.</p>
+  </div>
+</section>
+
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

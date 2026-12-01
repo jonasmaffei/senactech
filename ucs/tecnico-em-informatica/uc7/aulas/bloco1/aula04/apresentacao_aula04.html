@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aula 04 - Criação de Máquina Virtual no VirtualBox | UC7</title>
+<title>Aula 04 - Protocolos e serviços de rede | UC7</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -62,9 +62,9 @@
   h1 { font-size: clamp(1.8rem, 3.8vw, 2.9rem); line-height: 1.1; margin: 0 0 14px; font-weight: 700; }
   h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); margin: 0 0 14px; line-height: 1.15; }
   h3 { font-size: 1.05rem; margin: 0 0 6px; color: var(--text); }
-  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 75ch; }
+  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 78ch; }
   p strong, li strong { color: var(--text); }
-  .lead { font-size: 1.12rem; color: var(--text); max-width: 75ch; }
+  .lead { font-size: 1.12rem; color: var(--text); max-width: 78ch; }
   .muted { color: var(--muted); font-weight: 400; }
   .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .pill {
@@ -84,6 +84,9 @@
   }
   .card h3 { line-height: 1.3; }
   .card p { font-size: .92rem; margin: 0; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .card li { margin-bottom: 4px; }
+  .card ol { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.55; }
   .card-num {
     display: inline-block; font-size: .7rem; letter-spacing: .12em;
     color: var(--accent-2); font-weight: 700; margin-bottom: 4px;
@@ -100,49 +103,55 @@
     border-color: rgba(239,68,68,.5);
     background: linear-gradient(180deg, rgba(239,68,68,.12), var(--panel-2));
   }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
   .code-box {
     background: #060913; border: 1px solid var(--border);
     border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
-    font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
+    font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px; line-height: 1.6;
   }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
   .code-box span.orange { color: var(--accent-3); }
 
-  /* Tabela de Comparação de Camadas */
   .layers-table {
-    width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: 8px;
+    width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: 8px;
   }
   .layers-table th, .layers-table td {
-    padding: 8px 12px; border: 1px solid var(--border); text-align: left;
+    padding: 7px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top;
   }
-  .layers-table th {
-    background: var(--panel-2); color: var(--text); font-weight: 600;
-  }
+  .layers-table th { background: var(--panel-2); color: var(--text); font-weight: 600; }
   .layers-table tr:nth-child(even) { background: rgba(255,255,255,.02); }
-  .badge {
-    display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: .75rem; font-weight: bold;
-  }
-  .b-app { background: #3b82f6; color: white; }
-  .b-trans { background: #8b5cf6; color: white; }
-  .b-net { background: #10b981; color: white; }
-  .b-link { background: #f59e0b; color: #1e1e1e; }
-  .b-phy { background: #64748b; color: white; }
+  .layers-table td code { white-space: nowrap; }
 
-  /* Diagrama de Encapsulamento */
-  .encap-flow {
-    display: flex; flex-direction: column; gap: 8px; margin: 10px 0;
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
   }
-  .encap-step {
-    display: flex; align-items: center; gap: 10px; font-size: .88rem;
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
   }
-  .encap-layer {
-    width: 140px; padding: 6px 10px; border-radius: 6px; font-weight: bold; text-align: center;
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
   }
-  .encap-pdu {
-    padding: 6px 12px; background: #060913; border: 1px dashed var(--border); border-radius: 6px;
-    font-family: monospace; color: var(--accent-2); flex: 1;
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
   }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
 
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
@@ -170,63 +179,287 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 04</div>
-  <div id="counter">1 / 4</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
+
 <section class="slide active">
-              <span class="kicker">UC7 · Aula 04</span>
-              <h1>Criação de Máquina Virtual no VirtualBox</h1>
-              <p class="lead">Aprenda a dimensionar e provisionar máquinas virtuais na prática, entendendo vCPUs, limites de memória e discos dinâmicos (Thin Provisioning).</p>
-              <div class="meta-row">
-                <span class="pill">Carga: 3 horas</span>
-                <span class="pill">Provisionamento de VMs</span>
-                <span class="pill">Prática VirtualBox</span>
-              </div>
-              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-            </section>
+  <span class="kicker">UC7 · Bloco 1 · Aula 04</span>
+  <h1>Protocolos e serviços de rede</h1>
+  <p class="lead">Dê nome e número aos serviços da topologia: portas, protocolos, DNS, DHCP e as ferramentas para provar que a rede funciona.</p>
+  <div class="meta-row">
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">TCP / UDP</span>
+    <span class="pill">Portas e serviços</span>
+    <span class="pill">ping · nslookup · Wireshark</span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight"><span class="card-num">01</span><h3>Mapear</h3><p>Relacionar cada serviço ao protocolo e à porta correspondente.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Diagnosticar</h3><p>Usar ping, tracert, Test-NetConnection, nslookup e netstat.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Comprovar</h3><p>Capturar tráfego e identificar as camadas de uma requisição HTTP.</p></div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Dimensionamento</span>
-              <h2>Capacity Planning: Quanto recurso dar para a VM?</h2>
-              <div class="grid cols-2" style="margin-top:14px;">
-                <div class="card warning">
-                  <h3>A Regra de Reserva do Host Físico</h3>
-                  <p>O computador físico precisa de no mínimo <strong>4 GB de RAM</strong> e <strong>2 núcleos de processador</strong> para continuar rodando o Windows real sem travar.</p>
-                </div>
-                <div class="card highlight">
-                  <h3>Dimensionamento Recomendado</h3>
-                  <ul class="clean" style="margin-top:4px;">
-                    <li><strong>Windows Server (GUI):</strong> 2 vCPUs, 3072 MB a 4096 MB de RAM.</li>
-                    <li><strong>Windows 10/11 Cliente:</strong> 1 a 2 vCPUs, 2048 MB de RAM.</li>
-                    <li><strong>Linux Server (sem GUI):</strong> 1 vCPU, 1024 MB a 1536 MB de RAM.</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
+  <span class="kicker">Motivação</span>
+  <h2>A matriz que evita quebrar serviços e abrir a rede demais</h2>
+  <p class="lead">A equipe precisa definir quais serviços rodarão nos servidores e quais portas serão liberadas no firewall. Um erro nessa matriz pode deixar a rede insegura ou derrubar serviços essenciais.</p>
+  <div class="grid cols-2" style="margin-top:14px;">
+    <div class="card danger">
+      <h3>Porta fechada por engano</h3>
+      <ul>
+        <li>DNS não resolve e o usuário “fica sem internet”.</li>
+        <li>SMB não acessa a pasta compartilhada.</li>
+        <li>RDP impede o suporte remoto.</li>
+        <li>O serviço parece fora, mas o firewall está bloqueando.</li>
+      </ul>
+    </div>
+    <div class="card warning">
+      <h3>Porta aberta sem critério</h3>
+      <ul>
+        <li>Superfície de ataque desnecessária.</li>
+        <li>Serviços legados expostos para toda a rede.</li>
+        <li>Dificuldade de auditoria e de resposta a incidentes.</li>
+        <li>Risco maior de movimento lateral após uma invasão.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Entrega da aula:</strong> matriz de serviços, protocolos, portas e riscos da NexaTech, com justificativa para cada liberação.</div>
+</section>
+
 <section class="slide">
-              <span class="kicker">Tipos de Disco Virtual</span>
-              <h2>Dinamicamente Alocado vs. Tamanho Fixo</h2>
-              <div class="grid cols-2" style="margin-top:14px;">
-                <div class="card highlight">
-                  <h3>Dinamicamente Alocado (Thin Provisioning)</h3>
-                  <p>Cria um disco de 40 GB, mas ele ocupa no SSD real apenas o tamanho que estiver gravado (ex: começa ocupando 2 MB e cresce com o uso).</p>
-                  <p><strong>Ideal para o nosso laboratório educacional.</strong></p>
-                </div>
-                <div class="card">
-                  <h3>Tamanho Fixo (Thick Provisioning)</h3>
-                  <p>Reserva os 40 GB inteiros imediatamente no SSD.</p>
-                  <p>Garante maior velocidade de I/O em servidores de produção real, mas consome espaço imediato.</p>
-                </div>
-              </div>
-            </section>
+  <span class="kicker">Modelos</span>
+  <h2>OSI versus pilha TCP/IP</h2>
+  <table class="layers-table">
+    <thead><tr><th>OSI</th><th>TCP/IP</th><th>Exemplos na UC7</th></tr></thead>
+    <tbody>
+      <tr><td>Aplicação, apresentação e sessão</td><td><strong>Aplicação</strong></td><td>HTTP, HTTPS, DNS, DHCP, SMB, SSH, LDAP.</td></tr>
+      <tr><td>Transporte</td><td><strong>Transporte</strong></td><td>TCP e UDP, com portas de origem e destino.</td></tr>
+      <tr><td>Rede</td><td><strong>Internet</strong></td><td>IPv4, IPv6, ICMP e roteamento.</td></tr>
+      <tr><td>Enlace e física</td><td><strong>Acesso à rede</strong></td><td>Ethernet, switch, cabo e endereço MAC.</td></tr>
+    </tbody>
+  </table>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card"><h3>Por que estudar as camadas?</h3><p>Elas ajudam a isolar o problema: cabo/switch, IP/rota, porta ou aplicação.</p></div>
+    <div class="card"><h3>Encapsulamento</h3><p>Cada camada adiciona seu cabeçalho. O Wireshark mostra exatamente essa pilha no pacote capturado.</p></div>
+  </div>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fechamento</span>
-              <h2>Próxima Aula</h2>
-              <div class="next">
-                <span>Próxima Aula</span>
-                <strong>Aula 05 - Redes dentro do VirtualBox e Comunicação entre VMs</strong>
-                <p>Modos de rede NAT, Host-Only, Bridge e Rede Interna, criando duas VMs e estabelecendo comunicação entre elas.</p>
-              </div>
-            </section>
+  <span class="kicker">Transporte</span>
+  <h2>TCP versus UDP</h2>
+  <div class="grid cols-2" style="margin-top:14px;">
+    <div class="card highlight">
+      <h3>TCP</h3>
+      <p>Orientado a conexão, com confirmação, ordenação e retransmissão.</p>
+      <ul>
+        <li>HTTP/HTTPS, SMB, SSH, RDP e LDAP.</li>
+        <li>Prioriza integridade e entrega confiável.</li>
+        <li>Custo maior de handshake e controle.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>UDP</h3>
+      <p>Sem conexão e sem confirmação. Mais leve e rápido.</p>
+      <ul>
+        <li>DNS, DHCP, NTP e SNMP.</li>
+        <li>Prioriza baixa latência e simplicidade.</li>
+        <li>A aplicação lida com perda e repetição quando necessário.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Cuidado:</strong> a mesma aplicação pode usar TCP e UDP. O DNS, por exemplo, usa UDP 53 para consultas comuns e TCP 53 para respostas grandes ou transferência de zona.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Portas essenciais</span>
+  <h2>O mapa de portas da infraestrutura</h2>
+  <table class="layers-table">
+    <thead><tr><th>Serviço</th><th>Porta</th><th>Transporte</th><th>Uso na NexaTech</th></tr></thead>
+    <tbody>
+      <tr><td><strong>DNS</strong></td><td><code>53</code></td><td>UDP/TCP</td><td>Resolução de nomes do domínio e da internet.</td></tr>
+      <tr><td><strong>DHCP</strong></td><td><code>67/68</code></td><td>UDP</td><td>Entrega automática de IP, gateway e DNS.</td></tr>
+      <tr><td><strong>HTTP</strong></td><td><code>80</code></td><td>TCP</td><td>Intranet e aplicações internas.</td></tr>
+      <tr><td><strong>HTTPS</strong></td><td><code>443</code></td><td>TCP</td><td>Acesso web seguro e painel do pfSense.</td></tr>
+      <tr><td><strong>SMB</strong></td><td><code>445</code></td><td>TCP</td><td>Compartilhamento de arquivos da FS01/DC01.</td></tr>
+      <tr><td><strong>SSH</strong></td><td><code>22</code></td><td>TCP</td><td>Administração remota do APP01 e DB01.</td></tr>
+      <tr><td><strong>RDP</strong></td><td><code>3389</code></td><td>TCP</td><td>Área de trabalho remota do Windows Server.</td></tr>
+      <tr><td><strong>LDAP</strong></td><td><code>389/636</code></td><td>TCP</td><td>Consulta e autenticação no Active Directory.</td></tr>
+      <tr><td><strong>NTP</strong></td><td><code>123</code></td><td>UDP</td><td>Sincronização de horário dos servidores.</td></tr>
+      <tr><td><strong>SNMP</strong></td><td><code>161/162</code></td><td>UDP</td><td>Monitoramento e traps de equipamentos.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <span class="kicker">DNS</span>
+  <h2>Como um nome vira endereço IP</h2>
+  <p class="lead">O DNS é uma hierarquia de servidores. O cliente pergunta; o resolver consulta a cadeia até encontrar a resposta e a mantém em cache.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Registros comuns</h3>
+      <ul>
+        <li><strong>A:</strong> nome para IPv4.</li>
+        <li><strong>AAAA:</strong> nome para IPv6.</li>
+        <li><strong>CNAME:</strong> apelido para outro nome.</li>
+        <li><strong>MX:</strong> servidor de e-mail do domínio.</li>
+        <li><strong>PTR:</strong> resolução reversa de IP para nome.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>No laboratório</h3>
+      <p>O DC01 em <code>192.168.10.2</code> será o DNS do domínio <code>nexatech.local</code>. Os clientes devem apontar para ele.</p>
+      <p>Um DNS errado no cliente quebra a resolução de nomes mesmo que o IP e o gateway estejam corretos.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Teste rápido:</strong> se o <code>ping</code> por IP funciona e por nome falha, o problema provavelmente está no DNS — não no cabeamento.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">DHCP</span>
+  <h2>DORA: as quatro mensagens da concessão</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>D — Discover</strong>Cliente procura um servidor DHCP.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>O — Offer</strong>Servidor oferece um IP livre.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>R — Request</strong>Cliente pede formalmente o IP.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>A — Acknowledge</strong>Servidor confirma a concessão.</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:8px;">
+    <div class="card">
+      <h3>Portas e broadcast</h3>
+      <p>O cliente usa <strong>UDP 68</strong>; o servidor usa <strong>UDP 67</strong>. Como o cliente ainda não tem IP, a descoberta usa broadcast.</p>
+    </div>
+    <div class="card">
+      <h3>Opções entregues</h3>
+      <p><strong>003:</strong> gateway <code>192.168.10.1</code>.<br>
+         <strong>006:</strong> DNS <code>192.168.10.2</code>.<br>
+         <strong>015:</strong> sufixo <code>nexatech.local</code>.</p>
+    </div>
+  </div>
+  <div class="note"><strong>No laboratório:</strong> a faixa DHCP planejada é <code>192.168.10.110</code> a <code>192.168.10.200</code>. Servidores e equipamentos fixos ficam fora dessa faixa.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Serviços</span>
+  <h2>HTTP, HTTPS, SMB, SSH, NTP e SNMP</h2>
+  <table class="layers-table">
+    <thead><tr><th>Serviço</th><th>Função</th><th>Risco se exposto sem controle</th></tr></thead>
+    <tbody>
+      <tr><td><strong>HTTP/HTTPS</strong></td><td>Publicação de sites e aplicações internas.</td><td>Conteúdo sem criptografia no HTTP; aplicação vulnerável no HTTPS.</td></tr>
+      <tr><td><strong>SMB</strong></td><td>Compartilhamento de arquivos e impressoras no Windows.</td><td>Ransomware e acesso indevido a pastas.</td></tr>
+      <tr><td><strong>SSH</strong></td><td>Administração remota segura de servidores Linux.</td><td>Força bruta e uso de senhas fracas.</td></tr>
+      <tr><td><strong>NTP</strong></td><td>Sincronização de relógio entre servidores e clientes.</td><td>Logs inconsistentes e falhas de autenticação.</td></tr>
+      <tr><td><strong>SNMP</strong></td><td>Monitoramento de switches, servidores e impressoras.</td><td>Leitura de informações sensíveis com community pública.</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:8px;">A matriz de portas deve registrar <strong>quem acessa</strong>, <strong>de onde</strong> e <strong>por quê</strong>. Liberar “any para any” não é configuração, é ausência de política.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Laboratório · diagnóstico</span>
+  <h2>Testar conectividade e portas entre CLI01 e CLI02</h2>
+  <p class="lead">Use as VMs da rede interna <code>rede-nexatech</code>. Se elas estiverem apenas na interna, faça os testes entre CLI01 e CLI02.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>No CLI01 e no CLI02</h3>
+      <div class="code-box"><span class="comment"># Conectividade básica</span><br>ping 192.168.10.101<br>tracert 192.168.10.101<br><br><span class="comment"># Teste de porta TCP (PowerShell)</span><br>Test-NetConnection 192.168.10.101 -Port 445</div>
+    </div>
+    <div class="card">
+      <h3>Portas abertas no host</h3>
+      <div class="code-box"><span class="comment"># Windows</span><br>netstat -ano<br><br><span class="comment"># Linux / WSL</span><br>ss -tulpn</div>
+      <p class="small" style="margin-top:8px;">Relacione a porta em <code>LISTENING</code> com o processo e o serviço correspondente.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Endereços reais:</strong> CLI01 <code>192.168.10.100</code>, CLI02 <code>192.168.10.101</code>, DC01 <code>192.168.10.2</code>, FW01 <code>192.168.10.1</code>.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Laboratório · DNS e captura</span>
+  <h2>Consultar nomes e observar o tráfego</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Consultas DNS</h3>
+      <div class="code-box"><span class="comment"># Windows</span><br>nslookup nexatech.local<br>nslookup dc01.nexatech.local 192.168.10.2<br><br><span class="comment"># Linux / WSL</span><br>dig nexatech.local<br>dig @192.168.10.2 dc01.nexatech.local</div>
+      <p class="small" style="margin-top:8px;">Para consultas externas, a VM precisa de um adaptador NAT.</p>
+    </div>
+    <div class="card highlight">
+      <h3>Captura no Wireshark</h3>
+      <ol>
+        <li>Adicione NAT à VM para acessar um site HTTP.</li>
+        <li>Selecione a interface correta no Wireshark.</li>
+        <li>Filtre por <code>http</code>.</li>
+        <li>Abra uma página sem HTTPS e localize a requisição GET.</li>
+        <li>Identifique Ethernet, IP, TCP e HTTP no pacote.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="note"><strong>Ética e segurança:</strong> capture apenas tráfego da sua própria VM e do laboratório. Não intercepte a rede de terceiros.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Validação</span>
+  <h2>Evidências e matriz de serviços</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>O que registrar</h3>
+      <ul>
+        <li>Saída de <code>ping</code> e <code>tracert</code> entre CLI01 e CLI02.</li>
+        <li>Resultado de <code>Test-NetConnection</code> para as portas testadas.</li>
+        <li>Saída de <code>nslookup</code> ou <code>dig</code>.</li>
+        <li>Print do <code>netstat -ano</code> ou <code>ss -tulpn</code>.</li>
+        <li>Captura do Wireshark com as camadas identificadas.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Colunas da matriz</h3>
+      <ul>
+        <li>Serviço e função na NexaTech.</li>
+        <li>Protocolo e porta.</li>
+        <li>Origem e destino permitidos.</li>
+        <li>Justificativa de negócio.</li>
+        <li>Risco e medida de mitigação.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top:10px;">A matriz precisa ser coerente com o plano de IPs da Aula 03 e com a topologia desenhada.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Fechamento</span>
+  <h2>Troubleshooting, boas práticas e próxima aula</h2>
+  <div class="grid cols-2" style="margin-top:10px;">
+    <div class="card warning">
+      <h3>Problemas comuns</h3>
+      <ul>
+        <li><strong>Ping por IP falha:</strong> rede interna diferente ou firewall.</li>
+        <li><strong>Ping funciona, nome não:</strong> DNS incorreto no cliente.</li>
+        <li><strong>Porta fechada:</strong> serviço parado ou regra de firewall.</li>
+        <li><strong>Sem consulta externa:</strong> falta de NAT ou DNS externo.</li>
+        <li><strong>Wireshark vazio:</strong> interface errada selecionada.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Boas práticas</h3>
+      <ul>
+        <li>Liberar somente portas necessárias e documentar cada uma.</li>
+        <li>Testar por IP e por nome para separar rede de DNS.</li>
+        <li>Usar HTTPS e SSH em vez de protocolos sem criptografia.</li>
+        <li>Registrar a matriz junto ao plano de IPs.</li>
+        <li>Capturar tráfego apenas no ambiente autorizado.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="next">
+    <span>Próxima aula</span>
+    <strong>Aula 05 - Hardware de servidor, armazenamento e RAID</strong>
+    <p>BIOS/UEFI, discos, arranjos RAID 0/1/5 e a especificação técnica de um servidor para a NexaTech.</p>
+  </div>
+</section>
+
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

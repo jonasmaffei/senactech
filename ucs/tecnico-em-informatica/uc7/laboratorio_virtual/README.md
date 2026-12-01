@@ -39,7 +39,7 @@ VBoxManage --version
 
 | VM | Sistema | RAM | vCPU | Disco | IP interno |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| DC01 | Windows Server 2022/2025 | 4 GB | 2 | 60 GB | 192.168.10.10 |
+| DC01 | Windows Server 2022/2025 | 4 GB | 2 | 60 GB | 192.168.10.2 |
 | APP01 | Ubuntu Server 24.04 LTS | 2 GB | 2 | 50 GB | 192.168.10.20 |
 | DB01 | Ubuntu Server 24.04 LTS | 2 GB | 2 | 50 GB | 192.168.10.30 |
 | CLI01 | Windows 10 | 4 GB | 2 | 40 GB | 192.168.10.100 (ou DHCP) |
@@ -67,7 +67,7 @@ O **FW01 (pfSense)** usa:
 ### Endereçamento
 
 - `192.168.10.1` - FW01 (gateway/LAN)
-- `192.168.10.10` - DC01 (AD, DNS, DHCP)
+- `192.168.10.2` - DC01 (AD, DNS, DHCP)
 - `192.168.10.20` - APP01 (web Apache/PHP; práticas de DNS/DHCP; monitoramento)
 - `192.168.10.30` - DB01 (banco de dados e práticas de serviços)
 - `192.168.10.100` - CLI01

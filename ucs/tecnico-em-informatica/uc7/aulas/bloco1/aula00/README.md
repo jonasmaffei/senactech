@@ -213,7 +213,7 @@ e as VMs são criadas **manualmente no VirtualBox**, sem Vagrant:
 
 | VM | Papel | IP interno |
 | :--- | :--- | :--- |
-| **DC01** | Windows Server: AD, DNS, DHCP, arquivos e GPOs | `192.168.10.10` |
+| **DC01** | Windows Server: AD, DNS, DHCP, arquivos e GPOs | `192.168.10.2` |
 | **APP01** | Ubuntu Server: Apache + PHP e práticas de DNS/DHCP | `192.168.10.20` |
 | **DB01** | Ubuntu Server: banco de dados e práticas de serviços | `192.168.10.30` |
 | **CLI01** | Windows 10: cliente para testes | `192.168.10.100` |

@@ -83,7 +83,7 @@ Você e sua dupla devem entregar:
 | **CLI01** | Windows 10 | Cliente do domínio | `192.168.10.100` | `192.168.10.2` |
 | **CLI02** | Windows 10 | Cliente do domínio | `192.168.10.101` | `192.168.10.2` |
 
-> **Ajuste ao laboratório:** se o seu DC01 usar outro IP (por exemplo, `192.168.10.10`), use o mesmo endereço em todas as etapas e registre a decisão. O ponto crítico é: **os clientes devem usar o DC01 como DNS**, nunca o roteador ou um DNS público.
+> **Ajuste ao laboratório:** se o seu DC01 usar outro IP (por exemplo, `192.168.10.3`), use o mesmo endereço em todas as etapas e registre a decisão. O ponto crítico é: **os clientes devem usar o DC01 como DNS**, nunca o roteador ou um DNS público.
 
 ### Estrutura organizacional esperada
 

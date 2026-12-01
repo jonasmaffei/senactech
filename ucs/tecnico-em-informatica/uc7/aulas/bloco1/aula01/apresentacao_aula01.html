@@ -297,7 +297,7 @@
         </div>
         <div class="encap-step">
           <div class="encap-layer b-net">3. Internet / Rede</div>
-          <div class="encap-pdu">[IP Origem: 192.168.10.100 | <strong>IP Destino: 192.168.10.10</strong>] + [Segmento TCP] <span style="color:#aaa;">(Gera o Pacote IP)</span></div>
+          <div class="encap-pdu">[IP Origem: 192.168.10.100 | <strong>IP Destino: 192.168.10.2</strong>] + [Segmento TCP] <span style="color:#aaa;">(Gera o Pacote IP)</span></div>
         </div>
         <div class="encap-step">
           <div class="encap-layer b-link">4. Enlace</div>
@@ -385,7 +385,7 @@
           <p>Um Socket é o par exato que identifica univocamente qualquer conexão na rede:</p>
           <div class="code-box">
             IP:Porta Origem &harr; IP:Porta Destino<br>
-            <span class="green">192.168.10.100:54201 &harr; 192.168.10.10:443</span>
+            <span class="green">192.168.10.100:54201 &harr; 192.168.10.2:443</span>
           </div>
         </div>
       </div>
@@ -408,19 +408,19 @@
           <span class="card-num">Passo 2</span>
           <h3>Offer</h3>
           <p><strong>Servidor &rarr; Cliente</strong></p>
-          <p><em>"Olá! Eu sou o servidor 192.168.10.10. Posso te emprestar o IP 192.168.10.101 com máscara /24."</em></p>
+          <p><em>"Olá! Eu sou o servidor 192.168.10.2. Posso te emprestar o IP 192.168.10.101 com máscara /24."</em></p>
         </div>
         <div class="card">
           <span class="card-num">Passo 3</span>
           <h3>Request</h3>
           <p><strong>Cliente &rarr; Broadcast</strong></p>
-          <p><em>"Aceito formalmente a oferta do servidor 192.168.10.10 para usar o IP 192.168.10.101."</em></p>
+          <p><em>"Aceito formalmente a oferta do servidor 192.168.10.2 para usar o IP 192.168.10.101."</em></p>
         </div>
         <div class="card highlight">
           <span class="card-num">Passo 4</span>
           <h3>Acknowledge (ACK)</h3>
           <p><strong>Servidor &rarr; Cliente</strong></p>
-          <p><em>"Confirmado! O IP 192.168.10.101 é seu por 8 dias, gateway 192.168.10.1 e DNS 192.168.10.10."</em></p>
+          <p><em>"Confirmado! O IP 192.168.10.101 é seu por 8 dias, gateway 192.168.10.1 e DNS 192.168.10.2."</em></p>
         </div>
       </div>
     </section>
@@ -446,7 +446,7 @@
           <h3>Hierarquia de Resolução</h3>
           <ol class="steps" style="font-size:.88rem;">
             <li>O cliente checa o seu cache DNS local e o arquivo <code>hosts</code>.</li>
-            <li>Consulta o servidor DNS local configurado (ex: DC01 em <code>192.168.10.10</code>).</li>
+            <li>Consulta o servidor DNS local configurado (ex: DC01 em <code>192.168.10.2</code>).</li>
             <li>Se o domínio for interno (<code>nexatech.local</code>), o DC01 responde autoritativamente.</li>
             <li>Se for externo (<code>google.com</code>), o DNS local faz encaminhamento (forwarding) para a internet.</li>
           </ol>
@@ -523,9 +523,9 @@
             <span class="comment"># Ver tabela de conexões ativas e portas em escuta:</span><br>
             netstat -ano | findstr :80<br><br>
             <span class="comment"># Testar se a porta TCP de um servidor está aberta:</span><br>
-            Test-NetConnection -ComputerName 192.168.10.10 -Port 445<br><br>
+            Test-NetConnection -ComputerName 192.168.10.2 -Port 445<br><br>
             <span class="comment"># Consultar resolução de nomes no servidor DNS local:</span><br>
-            nslookup app.nexatech.local 192.168.10.10
+            nslookup app.nexatech.local 192.168.10.2
           </div>
         </div>
         <div class="card">
@@ -534,9 +534,9 @@
             <span class="comment"># Inspecionar sockets TCP e UDP ouvindo (listening):</span><br>
             ss -tulpn<br><br>
             <span class="comment"># Testar handshake de porta via terminal:</span><br>
-            nc -zv 192.168.10.10 22<br><br>
+            nc -zv 192.168.10.2 22<br><br>
             <span class="comment"># Diagnosticar DNS detalhadamente com dig:</span><br>
-            dig @192.168.10.10 app.nexatech.local
+            dig @192.168.10.2 app.nexatech.local
           </div>
         </div>
       </div>
@@ -551,7 +551,7 @@
         <div class="code-box" style="font-size:.85rem; line-height:1.7;">
           &blacktriangleright; <strong>Frame 1:</strong> 454 bytes on wire (Camada 1: Física / Bits capturados)<br>
           &blacktriangleright; <strong>Ethernet II,</strong> Src: 08:00:27:12:34:56, Dst: 08:00:27:65:43:21 (Camada 2: Enlace / MAC Addresses)<br>
-          &blacktriangleright; <strong>Internet Protocol Version 4,</strong> Src: 192.168.10.100, Dst: 192.168.10.10 (Camada 3: Rede / IPs)<br>
+          &blacktriangleright; <strong>Internet Protocol Version 4,</strong> Src: 192.168.10.100, Dst: 192.168.10.2 (Camada 3: Rede / IPs)<br>
           &blacktriangleright; <strong>Transmission Control Protocol,</strong> Src Port: 51234, Dst Port: 80, Seq: 1, Ack: 1 (Camada 4: Transporte)<br>
           &blacktriangleright; <strong>Hypertext Transfer Protocol,</strong> GET /index.html HTTP/1.1\r\n (Camada 7: Aplicação / Payload)
         </div>

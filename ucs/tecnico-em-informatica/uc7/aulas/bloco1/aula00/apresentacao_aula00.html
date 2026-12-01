@@ -62,9 +62,9 @@
   h1 { font-size: clamp(1.8rem, 3.8vw, 2.9rem); line-height: 1.1; margin: 0 0 14px; font-weight: 700; }
   h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); margin: 0 0 14px; line-height: 1.15; }
   h3 { font-size: 1.05rem; margin: 0 0 6px; color: var(--text); }
-  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 75ch; }
+  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 78ch; }
   p strong, li strong { color: var(--text); }
-  .lead { font-size: 1.12rem; color: var(--text); max-width: 75ch; }
+  .lead { font-size: 1.12rem; color: var(--text); max-width: 78ch; }
   .muted { color: var(--muted); font-weight: 400; }
   .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .pill {
@@ -84,6 +84,9 @@
   }
   .card h3 { line-height: 1.3; }
   .card p { font-size: .92rem; margin: 0; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .card li { margin-bottom: 4px; }
+  .card ol { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.55; }
   .card-num {
     display: inline-block; font-size: .7rem; letter-spacing: .12em;
     color: var(--accent-2); font-weight: 700; margin-bottom: 4px;
@@ -100,49 +103,55 @@
     border-color: rgba(239,68,68,.5);
     background: linear-gradient(180deg, rgba(239,68,68,.12), var(--panel-2));
   }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
   .code-box {
     background: #060913; border: 1px solid var(--border);
     border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
-    font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
+    font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px; line-height: 1.6;
   }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
   .code-box span.orange { color: var(--accent-3); }
 
-  /* Tabela de Comparação de Camadas */
   .layers-table {
-    width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: 8px;
+    width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: 8px;
   }
   .layers-table th, .layers-table td {
-    padding: 8px 12px; border: 1px solid var(--border); text-align: left;
+    padding: 7px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top;
   }
-  .layers-table th {
-    background: var(--panel-2); color: var(--text); font-weight: 600;
-  }
+  .layers-table th { background: var(--panel-2); color: var(--text); font-weight: 600; }
   .layers-table tr:nth-child(even) { background: rgba(255,255,255,.02); }
-  .badge {
-    display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: .75rem; font-weight: bold;
-  }
-  .b-app { background: #3b82f6; color: white; }
-  .b-trans { background: #8b5cf6; color: white; }
-  .b-net { background: #10b981; color: white; }
-  .b-link { background: #f59e0b; color: #1e1e1e; }
-  .b-phy { background: #64748b; color: white; }
+  .layers-table td code { white-space: nowrap; }
 
-  /* Diagrama de Encapsulamento */
-  .encap-flow {
-    display: flex; flex-direction: column; gap: 8px; margin: 10px 0;
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
   }
-  .encap-step {
-    display: flex; align-items: center; gap: 10px; font-size: .88rem;
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
   }
-  .encap-layer {
-    width: 140px; padding: 6px 10px; border-radius: 6px; font-weight: bold; text-align: center;
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
   }
-  .encap-pdu {
-    padding: 6px 12px; background: #060913; border: 1px dashed var(--border); border-radius: 6px;
-    font-family: monospace; color: var(--accent-2); flex: 1;
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
   }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
 
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
@@ -170,93 +179,283 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 00</div>
-  <div id="counter">1 / 5</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
+
 <section class="slide active">
-              <span class="kicker">UC7 · Bloco 1 · Aula 00</span>
-              <h1>Quem sou eu, a UC7 e o VirtualBox</h1>
-              <p class="lead">Entenda os objetivos da unidade curricular, a metodologia por competências do Senac e como o VirtualBox viabiliza a infraestrutura de laboratório.</p>
-              <div class="meta-row">
-                <span class="pill">Fundamentos e Planejamento</span>
-                <span class="pill">Carga: 3 horas</span>
-                <span class="pill">Metodologia Prática</span>
-              </div>
-              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-            </section>
+  <span class="kicker">UC7 · Bloco 1 · Aula 00</span>
+  <h1>Quem sou eu, a UC7 e o VirtualBox</h1>
+  <p class="lead">Uma aula de abertura: a trajetória profissional em TI, a proposta da UC7 e o laboratório de virtualização que sustenta todas as práticas.</p>
+  <div class="meta-row">
+    <span class="pill">Abertura · não conta nas 32 aulas</span>
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">VirtualBox</span>
+    <span class="pill">Rede <code>rede-nexatech</code></span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight"><span class="card-num">01</span><h3>Contexto</h3><p>Quem conduz a UC e como a experiência de mercado se conecta ao conteúdo.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Competência</h3><p>Planejar, instalar, configurar e monitorar servidores em redes locais.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Laboratório</h3><p>Uma LAN corporativa completa em VMs, sem comprar vários servidores.</p></div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">O que é a UC7?</span>
-              <h2>Planejar, Instalar, Configurar e Monitorar Servidores</h2>
-              <p class="lead">A UC7 prepara o profissional de TI para ser o guardião da infraestrutura local de qualquer organização.</p>
-              <div class="grid cols-3" style="margin-top:14px;">
-                <div class="card">
-                  <span class="card-num">01</span>
-                  <h3>Windows Server 2022</h3>
-                  <p>Active Directory, DNS integrado, DHCP com autorização, Compartilhamento SMB, Permissões NTFS e GPOs corporativas.</p>
-                </div>
-                <div class="card">
-                  <span class="card-num">02</span>
-                  <h3>pfSense & Redes</h3>
-                  <p>Roteamento entre sub-redes, Firewall com regras de entrada/saída, NAT (PAT), VPN e proteção da borda.</p>
-                </div>
-                <div class="card">
-                  <span class="card-num">03</span>
-                  <h3>Ubuntu Server 24.04</h3>
-                  <p>Servidores LAMP (Linux, Apache, MariaDB, PHP), DNS BIND9, SSH seguro, automação e monitoramento.</p>
-                </div>
-              </div>
-            </section>
+  <span class="kicker">Quem sou eu</span>
+  <h2>De monitor de laboratório a SRE/DevOps</h2>
+  <p class="lead">Trabalho com TI desde 2009. A trajetória passa por suporte, administração de servidores, docência e operação de ambientes em nuvem.</p>
+  <div class="flow">
+    <div class="flow-step"><strong>2009</strong>Monitor de laboratório</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>Manutenção</strong>Estágio técnico</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>Sysadmin</strong>Escola Alcides Maya</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>Docência</strong>Curso técnico</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>Hoje</strong>SRE/DevOps há 6 anos</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:8px;">
+    <div class="card">
+      <h3>O que faço hoje</h3>
+      <ul>
+        <li>Administração de clusters EKS.</li>
+        <li>Gestão de contas e serviços AWS.</li>
+        <li>Migração de sistemas e automação.</li>
+        <li>FinOps e controle de custos.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Por que isso importa para você</h3>
+      <p>Os mesmos fundamentos usados em produção estão no laboratório: rede, servidores, autenticação, DNS, DHCP, arquivos, firewall e monitoramento.</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fundamentos Teóricos</span>
-              <h2>O que é Virtualização e por que usá-la?</h2>
-              <p class="lead">Virtualização é a técnica de particionar os recursos físicos de um hardware (CPU, RAM, Disco e Rede) em múltiplas máquinas virtuais isoladas.</p>
-              <div class="grid cols-2" style="margin-top:14px;">
-                <div class="card">
-                  <h3>Hypervisor Tipo 1 (Bare-Metal)</h3>
-                  <p>Roda diretamente sobre o hardware físico, sem sistema operacional intermediário.</p>
-                  <p><strong>Exemplos:</strong> VMware ESXi, Proxmox VE, Microsoft Hyper-V Server.</p>
-                  <p><strong>Uso:</strong> Datacenters e servidores corporativos de produção por entregar altíssimo desempenho.</p>
-                </div>
-                <div class="card highlight">
-                  <h3>Hypervisor Tipo 2 (Hosted)</h3>
-                  <p>Roda como um aplicativo dentro de um SO hospedeiro (Windows, macOS, Linux).</p>
-                  <p><strong>Exemplos:</strong> Oracle VirtualBox, VMware Workstation.</p>
-                  <p><strong>Uso:</strong> Laboratórios didáticos, testes, homologação e desenvolvimento sem risco de danificar a máquina host.</p>
-                </div>
-              </div>
-            </section>
+  <span class="kicker">A UC7</span>
+  <h2>Cenário NexaTech: 45 colaboradores e dois andares</h2>
+  <p class="lead">A NexaTech Soluções Digitais contratou a equipe para planejar, instalar, configurar e monitorar a nova infraestrutura de servidores.</p>
+  <table class="layers-table">
+    <thead><tr><th>Bloco</th><th>Foco</th><th>Entregas principais</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1</strong></td><td>Fundamentos e Planejamento</td><td>Redes, TCP/IP, hardware, RAID, virtualização e plano diretor.</td></tr>
+      <tr><td><strong>2</strong></td><td>Windows Server</td><td>AD, DNS, DHCP, compartilhamento, NTFS, quotas e GPOs.</td></tr>
+      <tr><td><strong>3</strong></td><td>Redes, Roteamento e Firewall</td><td>pfSense, NAT, VPN, IIS e acesso remoto.</td></tr>
+      <tr><td><strong>4</strong></td><td>Linux e Segurança</td><td>Ubuntu, SSH, DNS/DHCP, Apache/PHP, banco, hardening e backup.</td></tr>
+      <tr><td><strong>5</strong></td><td>Operação e Projeto</td><td>Monitoramento, automação, troubleshooting, governança e projeto integrador.</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:10px;">A UC tem <strong>32 aulas de 3 h</strong>. Esta Aula 00 é uma abertura e <strong>não substitui</strong> a Aula 01 nem conta na carga prevista.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Mecânica do VirtualBox</span>
-              <h2>Conceitos Vitais: Snapshots e Tipos de Rede</h2>
-              <div class="grid cols-2" style="margin-top:14px;">
-                <div class="card warning">
-                  <h3>Snapshots (Instantâneos)</h3>
-                  <p>Congela o estado exato da VM (disco e memória) em um ponto do tempo.</p>
-                  <ul class="clean" style="margin-top:8px;">
-                    <li><strong>Regra de Ouro:</strong> Crie um Snapshot antes de alterar serviços críticos (ex: antes de promover um DC ou alterar o Apache).</li>
-                    <li><strong>Rollback:</strong> Se a configuração falhar ou quebrar a VM, volte ao snapshot em 5 segundos.</li>
-                  </ul>
-                </div>
-                <div class="card">
-                  <h3>Modos de Rede no VirtualBox</h3>
-                  <ul class="clean" style="margin-top:4px;">
-                    <li><strong>NAT:</strong> A VM acessa a internet via IP compartilhado da máquina real, mas a rede externa não vê a VM.</li>
-                    <li><strong>Rede Interna (Internal Network):</strong> Cria um switch virtual isolado apenas entre VMs (usado na NexaTech para simular uma LAN corporativa real).</li>
-                    <li><strong>Placa em Modo Bridge:</strong> A VM se conecta diretamente ao roteador físico da sua casa/sala como um dispositivo real.</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
+  <span class="kicker">Redes em 1 minuto</span>
+  <h2>O vocabulário que será usado o semestre inteiro</h2>
+  <div class="grid cols-4" style="margin-top:14px;">
+    <div class="card"><span class="card-num">LAN</span><h3>Rede local</h3><p>Segmento limitado a um prédio ou andar. No laboratório: <code>192.168.10.0/24</code>.</p></div>
+    <div class="card"><span class="card-num">C/S</span><h3>Cliente/servidor</h3><p>O cliente pede; o servidor responde e centraliza o serviço.</p></div>
+    <div class="card"><span class="card-num">IP</span><h3>Endereço lógico</h3><p>Identifica cada máquina. Gateway e máscara definem a saída da rede.</p></div>
+    <div class="card"><span class="card-num">SVC</span><h3>Serviços</h3><p>DNS, DHCP, arquivos, autenticação, web, banco e monitoramento.</p></div>
+  </div>
+  <div class="note"><strong>Regra prática:</strong> sem endereçamento correto e sem serviço de nomes, o cliente não encontra o servidor. Por isso a UC começa por TCP/IP e termina em operação monitorada.</div>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fechamento</span>
-              <h2>Próximos Passos</h2>
-              <p class="lead">Com o VirtualBox dominado, começaremos na Aula 01 a estudar como os computadores conversam entre si usando TCP/IP e IPv4.</p>
-              <div class="next">
-                <span>Próxima Aula</span>
-                <strong>Aula 01 - TCP/IP e IPv4</strong>
-                <p>Estrutura de endereçamento de rede, máscaras, cálculo de sub-rede e testes práticos de conectividade entre VMs.</p>
-              </div>
-            </section>
+  <span class="kicker">Virtualização</span>
+  <h2>O que é um hypervisor?</h2>
+  <p class="lead">Virtualização particiona CPU, memória, disco e rede do hardware físico em máquinas virtuais isoladas, cada uma com seu próprio sistema operacional.</p>
+  <div class="grid cols-2" style="margin-top:14px;">
+    <div class="card">
+      <h3>Tipo 1 — Bare-metal</h3>
+      <p>Executa diretamente sobre o hardware, sem um sistema operacional hospedeiro.</p>
+      <p><strong>Exemplos:</strong> VMware ESXi, Proxmox VE, Hyper-V Server.</p>
+      <p><strong>Uso:</strong> datacenters e servidores de produção.</p>
+    </div>
+    <div class="card highlight">
+      <h3>Tipo 2 — Hosted</h3>
+      <p>É um aplicativo instalado dentro do Windows, macOS ou Linux do computador físico.</p>
+      <p><strong>Exemplos:</strong> Oracle VirtualBox e VMware Workstation.</p>
+      <p><strong>Uso:</strong> laboratório didático, testes e homologação.</p>
+    </div>
+  </div>
+  <div class="grid cols-3" style="margin-top:12px;">
+    <div class="card"><h3>Isolamento</h3><p>Uma VM quebrada não derruba o host nem as demais VMs.</p></div>
+    <div class="card"><h3>Custo</h3><p>Vários servidores simulados em um único computador.</p></div>
+    <div class="card"><h3>Segurança</h3><p>Práticas arriscadas ficam contidas no laboratório.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Instalação</span>
+  <h2>Requisitos e preparação do host</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Antes de instalar</h3>
+      <ul>
+        <li>Baixar o VirtualBox 7.0 ou superior no site oficial.</li>
+        <li>Instalar o <strong>Extension Pack</strong> para USB 2.0/3.0.</li>
+        <li>Habilitar <strong>VT-x/AMD-V</strong> na BIOS/UEFI.</li>
+        <li>Reservar RAM e disco suficientes no host.</li>
+        <li>Evitar conflito com Hyper-V/WSL2 quando o desempenho for crítico.</li>
+        <li>Manter host e VirtualBox atualizados.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Referência do laboratório</h3>
+      <p><strong>Host recomendado:</strong> 16 GB de RAM, 4 núcleos, 120 GB livres.</p>
+      <p><strong>Mínimo:</strong> 8 GB de RAM e virtualização habilitada.</p>
+      <div class="code-box"><span class="comment"># Confirmar a instalação no prompt do Windows</span><br>VBoxManage --version</div>
+    </div>
+  </div>
+  <div class="note"><strong>Atenção:</strong> sem VT-x/AMD-V a VM pode nem iniciar. O erro costuma aparecer como falha de virtualização no log da máquina.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Interface</span>
+  <h2>Conhecendo o gerenciador do VirtualBox</h2>
+  <div class="grid cols-3" style="margin-top:12px;">
+    <div class="card"><h3>Gerenciador</h3><p>Lista, cria, inicia e remove VMs. Mostra o estado de cada máquina.</p></div>
+    <div class="card"><h3>Configurações</h3><p>CPU, memória, vídeo, pastas compartilhadas, USB e adaptadores.</p></div>
+    <div class="card"><h3>Armazenamento</h3><p>Controladoras SATA/IDE e a ISO anexada para instalação.</p></div>
+    <div class="card"><h3>Rede</h3><p>Modo de cada adaptador: NAT, bridge, rede interna ou host-only.</p></div>
+    <div class="card"><h3>Snapshots</h3><p>Linha do tempo do estado da VM para rollback rápido.</p></div>
+    <div class="card"><h3>Logs</h3><p>Diagnóstico de erros de inicialização e de virtualização.</p></div>
+  </div>
+  <p class="small" style="margin-top:10px;">A interface gráfica é suficiente para o dia a dia; o <code>VBoxManage</code> permite automatizar criação, snapshot e configuração.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Prática</span>
+  <h2>Criando a primeira máquina virtual</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1</strong>Novo → nome e SO</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2</strong>Memória e vCPUs</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3</strong>Disco VDI dinâmico</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4</strong>Anexar ISO</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5</strong>Adaptadores de rede</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>6</strong>Instalar e atualizar</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>7</strong>Snapshot baseline</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:8px;">
+    <div class="card">
+      <h3>Ordem correta</h3>
+      <ol>
+        <li>Definir nome e versão do sistema.</li>
+        <li>Dimensionar memória e vCPUs conforme o papel.</li>
+        <li>Criar o disco virtual e anexar a ISO.</li>
+        <li>Configurar os adaptadores de rede.</li>
+        <li>Instalar o sistema, atualizar e desligar.</li>
+        <li>Criar o snapshot <code>baseline-uc7</code>.</li>
+      </ol>
+    </div>
+    <div class="card warning">
+      <h3>Erros comuns na primeira VM</h3>
+      <ul>
+        <li>Esquecer de anexar a ISO e iniciar sem mídia.</li>
+        <li>Dar mais RAM/vCPU do que o host suporta.</li>
+        <li>Deixar dois adaptadores no mesmo modo sem necessidade.</li>
+        <li>Não criar snapshot antes de instalar serviços.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Armazenamento</span>
+  <h2>Discos virtuais, snapshots e clones</h2>
+  <table class="layers-table">
+    <thead><tr><th>Recurso</th><th>O que é</th><th>Quando usar</th></tr></thead>
+    <tbody>
+      <tr><td><strong>VDI / VMDK / VHD</strong></td><td>Formatos de disco virtual.</td><td>VDI é o padrão do VirtualBox; VMDK facilita interoperabilidade.</td></tr>
+      <tr><td><strong>Alocação dinâmica</strong></td><td>O arquivo cresce conforme o uso.</td><td>Laboratório com espaço limitado no host.</td></tr>
+      <tr><td><strong>Alocação fixa</strong></td><td>Reserva todo o espaço na criação.</td><td>Quando se quer I/O mais previsível.</td></tr>
+      <tr><td><strong>Snapshot</strong></td><td>Foto do estado da VM em um instante.</td><td>Antes de mudanças arriscadas, com rollback rápido.</td></tr>
+      <tr><td><strong>Clone completo</strong></td><td>Cópia independente da VM.</td><td>Duplicar uma VM base para outra função.</td></tr>
+      <tr><td><strong>Clone vinculado</strong></td><td>Compartilha discos com a original.</td><td>Economizar espaço em testes descartáveis.</td></tr>
+    </tbody>
+  </table>
+  <div class="code-box"><span class="comment"># Snapshot pela linha de comando</span><br>VBoxManage snapshot "DC01" take "baseline-uc7"<br>VBoxManage snapshot "DC01" list<br>VBoxManage snapshot "DC01" restore "baseline-uc7"</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Redes virtuais</span>
+  <h2>NAT, bridge, rede interna e host-only</h2>
+  <table class="layers-table">
+    <thead><tr><th>Modo</th><th>Internet</th><th>Host acessa a VM</th><th>VMs se enxergam</th><th>IP</th></tr></thead>
+    <tbody>
+      <tr><td><strong>NAT</strong></td><td>Sim</td><td>Com port forwarding</td><td>Não, por padrão</td><td>DHCP do VirtualBox</td></tr>
+      <tr><td><strong>Bridge</strong></td><td>Sim</td><td>Sim</td><td>Sim</td><td>DHCP/IP da rede física</td></tr>
+      <tr><td><strong>Interna <code>rede-nexatech</code></strong></td><td>Não</td><td>Não</td><td>Sim</td><td>Manual</td></tr>
+      <tr><td><strong>Host-only</strong></td><td>Não</td><td>Sim</td><td>Sim</td><td>Manual/DHCP do host</td></tr>
+    </tbody>
+  </table>
+  <div class="grid cols-3" style="margin-top:12px;">
+    <div class="card"><h3>NAT</h3><p>Atualizações, downloads e instalação de pacotes.</p></div>
+    <div class="card"><h3>Bridge</h3><p>Acesso à VM a partir de outro computador da rede física.</p></div>
+    <div class="card highlight"><h3>Rede interna</h3><p>Simula a LAN isolada da NexaTech, sem depender da internet.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Aplicando na UC7</span>
+  <h2>O laboratório que será montado</h2>
+  <p class="lead">A rede interna chama-se <code>rede-nexatech</code> e usa <code>192.168.10.0/24</code>. Cada VM de servidor ou cliente tem <strong>NAT</strong> para internet e <strong>rede interna</strong> para o tráfego da UC.</p>
+  <table class="layers-table">
+    <thead><tr><th>VM</th><th>Papel</th><th>IP interno</th><th>Recursos</th></tr></thead>
+    <tbody>
+      <tr><td><strong>DC01</strong></td><td>Windows Server: AD, DNS, DHCP e arquivos</td><td><code>192.168.10.2</code></td><td>4 GB · 2 vCPU · 60 GB</td></tr>
+      <tr><td><strong>APP01</strong></td><td>Ubuntu Server: Apache/PHP, DNS/DHCP e monitoramento</td><td><code>192.168.10.20</code></td><td>2 GB · 2 vCPU · 50 GB</td></tr>
+      <tr><td><strong>DB01</strong></td><td>Ubuntu Server: banco de dados</td><td><code>192.168.10.30</code></td><td>2 GB · 2 vCPU · 50 GB</td></tr>
+      <tr><td><strong>CLI01</strong></td><td>Windows 10: cliente de testes</td><td><code>192.168.10.100</code></td><td>4 GB · 2 vCPU · 40 GB</td></tr>
+      <tr><td><strong>CLI02</strong></td><td>Windows 10: segundo cliente</td><td><code>192.168.10.101</code></td><td>4 GB · 2 vCPU · 40 GB</td></tr>
+      <tr><td><strong>FW01</strong></td><td>pfSense: firewall, NAT e DHCP da LAN</td><td><code>192.168.10.1</code></td><td>2 GB · 2 vCPU · 20 GB</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Adaptadores:</strong> nos servidores e clientes, Adaptador 1 = NAT e Adaptador 2 = Rede Interna <code>rede-nexatech</code>. No FW01, NAT é a WAN e a rede interna é a LAN.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Fechamento</span>
+  <h2>Problemas comuns, boas práticas e próxima aula</h2>
+  <div class="grid cols-2" style="margin-top:10px;">
+    <div class="card warning">
+      <h3>Se algo não funcionar</h3>
+      <ul>
+        <li><strong>VM não inicia:</strong> habilitar VT-x/AMD-V na BIOS/UEFI.</li>
+        <li><strong>VM lenta:</strong> reduzir RAM/vCPU ou fechar programas do host.</li>
+        <li><strong>Sem internet:</strong> conferir o adaptador NAT.</li>
+        <li><strong>VMs não se enxergam:</strong> usar exatamente <code>rede-nexatech</code> em todas.</li>
+        <li><strong>Conflito de IP:</strong> revisar o plano de endereçamento.</li>
+        <li><strong>Snapshot não restaura:</strong> desligar a VM e respeitar a ordem dos snapshots.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Boas práticas desde o primeiro dia</h3>
+      <ul>
+        <li>Criar snapshot antes de qualquer mudança relevante.</li>
+        <li>Padronizar nomes: <code>DC01</code>, <code>APP01</code>, <code>DB01</code>, <code>CLI01</code>, <code>CLI02</code>, <code>FW01</code>.</li>
+        <li>Não exceder a soma de RAM e vCPU do host.</li>
+        <li>Documentar IPs, redes e versões.</li>
+        <li>Exportar OVA ao final de cada bloco.</li>
+        <li>Manter a rede interna isolada e usar NAT só para internet.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="next">
+    <span>Próxima aula</span>
+    <strong>Aula 01 - TCP/IP e IPv4</strong>
+    <p>Modelo OSI e pilha TCP/IP, endereçamento IPv4, máscaras, cálculo de sub-rede e testes de conectividade entre CLI01 e CLI02.</p>
+  </div>
+</section>
+
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

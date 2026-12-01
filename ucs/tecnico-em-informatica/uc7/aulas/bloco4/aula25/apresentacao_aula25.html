@@ -104,6 +104,7 @@
     background: #060913; border: 1px solid var(--border);
     border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
     font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
+    white-space: pre-wrap; line-height: 1.55;
   }
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
@@ -144,6 +145,42 @@
     font-family: monospace; color: var(--accent-2); flex: 1;
   }
 
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .card ul, .card ol {
+    margin: 6px 0 0; padding-left: 18px; color: var(--muted);
+    font-size: .9rem; line-height: 1.5;
+  }
+  .card li { margin-bottom: 4px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
+  }
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
+  }
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
+  .layers-table td code { white-space: nowrap; }
+
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
   }
@@ -170,25 +207,280 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 25</div>
-  <div id="counter">1 / 2</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
 <section class="slide active">
-              <span class="kicker">UC7 · Bloco 4 · Aula 25</span>
-              <h1>DNS no Linux com BIND9</h1>
-              <p class="lead">Aprenda a instalar e configurar o BIND9 (Berkeley Internet Name Domain), o servidor DNS mais utilizado no mundo.</p>
-              <div class="meta-row"><span class="pill">Carga: 3 horas</span><span class="pill">DNS BIND9</span></div>
-              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-            </section>
+  <span class="kicker">UC7 · Bloco 4 · Aula 25</span>
+  <h1>DNS no Linux com BIND9</h1>
+  <p class="lead">Instale e configure o BIND9 no APP01 para resolver os nomes da rede, com zona direta, zona reversa e encaminhamento para a internet.</p>
+  <div class="meta-row">
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">APP01 · 192.168.10.20</span>
+    <span class="pill">Domínio senactech.edu.br</span>
+    <span class="pill">BIND9 · porta 53</span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight"><span class="card-num">01</span><h3>Resolver nomes</h3><p>Transformar nomes como <code>app.senactech.edu.br</code> em endereços IP.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Zonas direta e reversa</h3><p>Responder pelo nome e também pelo IP, com registros A e PTR.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Comparar com o Windows</h3><p>Entender a mesma função de DNS em plataformas diferentes.</p></div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fechamento</span>
-              <h2>Conclusão da Aula 25</h2>
-              <div class="next">
-                <span>Próxima Aula</span>
-                <strong>Aula 26 - Servidor Web Apache + PHP</strong>
-                <p>Instalação do servidor Apache2, módulo PHP e Virtual Hosts para hospedar a aplicação NexaTech.</p>
-              </div>
-            </section>
+  <span class="kicker">Fundamentos</span>
+  <h2>O que é DNS e onde entra o BIND9</h2>
+  <p class="lead">O DNS é a agenda telefônica da rede: associa nomes legíveis a endereços IP. O BIND9 é a implementação de servidor DNS mais usada no Linux, executada pelo serviço <code>named</code>.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Servidor autoritativo</h3>
+      <p>É dono da zona <code>senactech.edu.br</code> e responde com certeza pelos registros configurados nela. No laboratório, esse papel é do APP01.</p>
+    </div>
+    <div class="card">
+      <h3>Resolvedor / recursivo</h3>
+      <p>Recebe a consulta do cliente e, se o nome não estiver na zona local, encaminha para os <strong>forwarders</strong> <code>8.8.8.8</code> e <code>8.8.4.4</code>.</p>
+    </div>
+  </div>
+  <div class="note"><strong>No laboratório:</strong> o DC01 continua sendo o DNS oficial do domínio <code>nexatech.local</code>. O BIND9 do APP01 serve para comparar as duas soluções e deve ser desativado ao final da prática para não conflitar com o DC01.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Funcionamento</span>
+  <h2>Como uma consulta DNS é respondida</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1 · Cliente</strong>CLI01 pergunta por <code>app.senactech.edu.br</code>.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2 · APP01</strong>O <code>named</code> recebe a consulta na porta 53.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3 · Zona local</strong>Se o nome está na zona, responde direto.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4 · Forwarder</strong>Se é externo, consulta <code>8.8.8.8</code>.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5 · Cache</strong>Guarda a resposta e devolve ao cliente.</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:10px;">
+    <div class="card">
+      <h3>Portas e transporte</h3>
+      <p>O DNS usa <strong>UDP 53</strong> para consultas comuns e <strong>TCP 53</strong> para respostas grandes e transferência de zona.</p>
+    </div>
+    <div class="card">
+      <h3>Ordem de consulta</h3>
+      <p>O cliente pergunta ao servidor DNS configurado. No Windows, confira com <code>ipconfig /all</code> qual servidor está sendo usado.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Estrutura do BIND9</span>
+  <h2>Arquivos que compõem a configuração</h2>
+  <table class="layers-table">
+    <thead><tr><th>Arquivo</th><th>Função</th></tr></thead>
+    <tbody>
+      <tr><td><code>/etc/bind/named.conf</code></td><td>Arquivo principal; inclui os demais arquivos de configuração.</td></tr>
+      <tr><td><code>/etc/bind/named.conf.options</code></td><td>Opções globais: interfaces, clientes permitidos e forwarders.</td></tr>
+      <tr><td><code>/etc/bind/named.conf.local</code></td><td>Declaração das zonas direta e reversa do laboratório.</td></tr>
+      <tr><td><code>/etc/bind/db.senactech.edu.br</code></td><td>Zona direta: nomes para IPs.</td></tr>
+      <tr><td><code>/etc/bind/db.192.168.10</code></td><td>Zona reversa: IPs para nomes (PTR).</td></tr>
+      <tr><td><code>/var/cache/bind</code></td><td>Diretório de trabalho e cache do serviço.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Cuidado:</strong> um ponto final no fim de um nome (<code>app.senactech.edu.br.</code>) indica nome absoluto. Esquecer o ponto é uma das causas mais comuns de erro em zonas DNS.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Zona direta</span>
+  <h2>Registros da zona <code>senactech.edu.br</code></h2>
+  <div class="code-box">$TTL 604800
+@   IN  SOA ns1.senactech.edu.br. admin.senactech.edu.br. (
+        2027012601 ; serial
+        3600       ; refresh
+        1800       ; retry
+        1209600    ; expire
+        604800 )   ; minimum
+@       IN  NS  ns1.senactech.edu.br.
+ns1     IN  A   192.168.10.20
+app     IN  A   192.168.10.20
+db      IN  A   192.168.10.30
+www     IN  CNAME app.senactech.edu.br.</div>
+  <div class="grid cols-2" style="margin-top:10px;">
+    <div class="card">
+      <h3>SOA e NS</h3>
+      <p>O <strong>SOA</strong> define o servidor responsável e os tempos de atualização. O <strong>NS</strong> aponta para o servidor de nomes da zona.</p>
+    </div>
+    <div class="card">
+      <h3>A e CNAME</h3>
+      <p><strong>A</strong> associa nome a IPv4. <strong>CNAME</strong> cria um apelido para outro nome, útil quando o IP pode mudar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Registros e serial</span>
+  <h2>Tipos de registro e o papel do serial</h2>
+  <table class="layers-table">
+    <thead><tr><th>Registro</th><th>Uso</th><th>Exemplo no laboratório</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A</strong></td><td>Nome para IPv4.</td><td><code>app</code> → <code>192.168.10.20</code></td></tr>
+      <tr><td><strong>AAAA</strong></td><td>Nome para IPv6.</td><td>Não usado nesta prática.</td></tr>
+      <tr><td><strong>CNAME</strong></td><td>Apelido para outro nome.</td><td><code>www</code> → <code>app.senactech.edu.br.</code></td></tr>
+      <tr><td><strong>MX</strong></td><td>Servidor de e-mail da zona.</td><td>Opcional; não faz parte da entrega.</td></tr>
+      <tr><td><strong>NS</strong></td><td>Servidor de nomes autoritativo.</td><td><code>ns1.senactech.edu.br.</code></td></tr>
+      <tr><td><strong>PTR</strong></td><td>IP para nome (zona reversa).</td><td><code>20</code> → <code>app.senactech.edu.br.</code></td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Serial:</strong> aumente o número a cada alteração da zona, no formato <code>AAAAMMDDNN</code>. Se o serial não mudar, outros servidores podem continuar usando a versão antiga.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Zona reversa</span>
+  <h2>Resolvendo IP para nome com PTR</h2>
+  <p class="lead">A zona reversa da rede <code>192.168.10.0/24</code> chama-se <code>10.168.192.in-addr.arpa</code>. Os octetos ficam invertidos e cada registro PTR usa apenas o último octeto do IP.</p>
+  <div class="code-box">$TTL 604800
+@   IN  SOA ns1.senactech.edu.br. admin.senactech.edu.br. (
+        2027012601 ; serial
+        3600       ; refresh
+        1800       ; retry
+        1209600    ; expire
+        604800 )   ; minimum
+@   IN  NS  ns1.senactech.edu.br.
+20  IN  PTR app.senactech.edu.br.
+30  IN  PTR db.senactech.edu.br.</div>
+  <div class="grid cols-2" style="margin-top:10px;">
+    <div class="card">
+      <h3>Declaração no BIND</h3>
+      <div class="code-box" style="margin-top:4px;">zone "10.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.192.168.10";
+};</div>
+    </div>
+    <div class="card">
+      <h3>Por que usar</h3>
+      <p>Ferramentas de inventário, logs e alguns serviços consultam o nome a partir do IP. A reversa facilita o diagnóstico e a auditoria da rede.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Configuração</span>
+  <h2>Instalar o BIND9 e ajustar as opções globais</h2>
+  <div class="code-box">sudo apt update
+sudo apt install -y bind9 bind9utils bind9-doc
+sudo systemctl status bind9
+sudo named-checkconf</div>
+  <p style="margin-top:12px;">Edite <code>/etc/bind/named.conf.options</code> e deixe o bloco <code>options</code> assim:</p>
+  <div class="code-box">options {
+    directory "/var/cache/bind";
+    listen-on { 127.0.0.1; 192.168.10.20; };
+    allow-query { 192.168.10.0/24; };
+    recursion yes;
+    forwarders { 8.8.8.8; 8.8.4.4; };
+};</div>
+  <div class="note"><strong>Boa prática:</strong> restrinja <code>allow-query</code> à rede interna. Um DNS aberto para a internet pode ser usado em ataques de amplificação.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Prática guiada</span>
+  <h2>Passo a passo do laboratório</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1</strong>Instalar o BIND9</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2</strong>Declarar as zonas</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3</strong>Criar os arquivos</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4</strong>Definir forwarders</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5</strong>Validar e testar</div>
+  </div>
+  <ol style="color:var(--muted); line-height:1.7; font-size:.94rem; margin-top:8px;">
+    <li>No <strong>APP01</strong>, instale <code>bind9</code> e os utilitários.</li>
+    <li>Em <code>named.conf.local</code>, declare as zonas direta <code>senactech.edu.br</code> e reversa <code>10.168.192.in-addr.arpa</code>.</li>
+    <li>Crie <code>db.senactech.edu.br</code> e <code>db.192.168.10</code> em <code>/etc/bind/</code>.</li>
+    <li>Em <code>named.conf.options</code>, configure <code>forwarders { 8.8.8.8; 8.8.4.4; };</code>.</li>
+    <li>Rode <code>named-checkconf</code>, <code>named-checkzone</code>, reinicie o serviço e teste com <code>dig</code>.</li>
+  </ol>
+  <div class="note"><strong>Antes de editar:</strong> tire um snapshot da VM e copie os arquivos originais. Em caso de erro, restaure o snapshot em vez de tentar adivinhar a configuração.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Testes e validação</span>
+  <h2>Validar a configuração e a resolução</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Validar arquivos</h3>
+      <div class="code-box">sudo named-checkconf
+sudo named-checkzone senactech.edu.br \
+  /etc/bind/db.senactech.edu.br
+sudo named-checkzone 10.168.192.in-addr.arpa \
+  /etc/bind/db.192.168.10
+sudo systemctl restart bind9</div>
+    </div>
+    <div class="card">
+      <h3>Consultar respostas</h3>
+      <div class="code-box">dig @192.168.10.20 app.senactech.edu.br A
+dig @192.168.10.20 -x 192.168.10.20
+dig @192.168.10.20 www.senactech.edu.br
+nslookup app.senactech.edu.br 192.168.10.20</div>
+    </div>
+  </div>
+  <div class="note"><strong>Resultado esperado:</strong> a consulta A retorna <code>192.168.10.20</code> com status <code>NOERROR</code>; a consulta reversa retorna <code>app.senactech.edu.br.</code>. Teste também a partir do CLI01/CLI02, sem alterar o DNS oficial do domínio.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Troubleshooting</span>
+  <h2>Problemas comuns no BIND9</h2>
+  <table class="layers-table">
+    <thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>
+    <tbody>
+      <tr><td>O serviço não inicia</td><td>Erro de sintaxe no <code>named.conf</code></td><td>Rodar <code>named-checkconf</code> e ver <code>journalctl -u bind9</code></td></tr>
+      <tr><td><code>SERVFAIL</code> na consulta</td><td>Zona ausente, arquivo errado ou serial inválido</td><td>Conferir <code>named.conf.local</code> e usar <code>named-checkzone</code></td></tr>
+      <tr><td>Nome externo não resolve</td><td>Forwarders ausentes ou sem saída para a internet</td><td>Revisar <code>forwarders</code> e o NAT do VirtualBox/pfSense</td></tr>
+      <tr><td>Cliente não usa o APP01</td><td>DNS do cliente aponta para o DC01 ou para o roteador</td><td>Testar com <code>nslookup nome 192.168.10.20</code></td></tr>
+      <tr><td>Consulta local funciona, externa não</td><td>Recursão desabilitada ou firewall bloqueando saída</td><td>Conferir <code>recursion yes</code> e regras de firewall</td></tr>
+      <tr><td>Zona alterada não aparece</td><td>Serial não foi incrementado ou serviço não recarregado</td><td>Aumentar o serial e reiniciar o BIND9</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:8px;">Logs: <code>journalctl -u bind9 -f</code> e <code>/var/log/syslog</code>.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Boas práticas</span>
+  <h2>DNS seguro e convivência com o Windows</h2>
+  <div class="grid cols-2">
+    <div class="card highlight">
+      <h3>Configuração</h3>
+      <ul>
+        <li>Restringir <code>allow-query</code> à rede interna.</li>
+        <li>Manter o serial sempre atualizado.</li>
+        <li>Validar com <code>named-checkconf</code> antes de reiniciar.</li>
+        <li>Documentar zonas, registros e forwarders.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Operação</h3>
+      <ul>
+        <li>Fazer backup de <code>/etc/bind</code>.</li>
+        <li>Monitorar o serviço e os logs.</li>
+        <li>Não expor a porta 53 para fora da rede interna.</li>
+        <li>Desativar o DNS Linux ao final da comparação.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Convivência com o DC01</h3>
+      <p>O domínio <code>nexatech.local</code> continua dependendo do DNS do DC01. Use o BIND9 apenas para estudo e testes, evitando dois servidores autoritativos para a mesma zona.</p>
+    </div>
+    <div class="card">
+      <h3>Evidências da aula</h3>
+      <p>Guarde as saídas de <code>named-checkzone</code>, <code>dig</code> direto e reverso e os arquivos de zona configurados.</p>
+    </div>
+  </div>
+  <div class="next">
+    <span>Próxima aula</span>
+    <strong>Aula 26 - Servidor Web Apache + PHP</strong>
+    <p>Publicar a aplicação da intranet no APP01 com Virtual Host, permissões e testes a partir dos clientes.</p>
+  </div>
+</section>
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

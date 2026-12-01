@@ -108,6 +108,38 @@
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
   .code-box span.orange { color: var(--accent-3); }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .card ul, .card ol { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .card li { margin-bottom: 4px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
+  }
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
+  }
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
 
   /* Tabela de Comparação de Camadas */
   .layers-table {
@@ -170,25 +202,355 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 31</div>
-  <div id="counter">1 / 2</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
+
 <section class="slide active">
-              <span class="kicker">UC7 · Bloco 5 · Aula 31</span>
-              <h1>Governança de TI, ITIL 4 e LGPD</h1>
-              <p class="lead">A infraestrutura técnica a serviço do negócio: catálogos de serviços, gestão de incidentes, SLA e proteção de dados pessoais.</p>
-              <div class="meta-row"><span class="pill">Carga: 3 horas</span><span class="pill">Governança ITIL</span><span class="pill">SLA & LGPD</span></div>
-              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-            </section>
+  <span class="kicker">UC7 · Bloco 5 · Aula 31</span>
+  <h1>Governança de TI, segurança e certificações</h1>
+  <p class="lead">A infraestrutura técnica a serviço do negócio: processos, riscos, conformidade e um plano de desenvolvimento profissional para a equipe.</p>
+  <div class="meta-row">
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">ITIL 4 · COBIT</span>
+    <span class="pill">ISO/IEC 27001</span>
+    <span class="pill">LGPD</span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight"><span class="card-num">01</span><h3>Processos claros</h3><p>Catálogo de serviços, incidentes, problemas e mudanças com responsáveis.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Risco controlado</h3><p>Ativos inventariados, acessos mínimos e evidências para auditoria.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Pessoas preparadas</h3><p>Trilhas de certificação alinhadas às necessidades da NexaTech.</p></div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fechamento</span>
-              <h2>Conclusão da Aula 31</h2>
-              <div class="next">
-                <span>Próxima Aula</span>
-                <strong>Aula 32 - Apresentação e Defesa do Projeto Integrador</strong>
-                <p>Demonstração ao vivo da infraestrutura completa da NexaTech em funcionamento.</p>
-              </div>
-            </section>
+  <span class="kicker">Situação de aprendizagem</span>
+  <h2>A NexaTech vai passar por uma auditoria</h2>
+  <p class="lead">A empresa quer demonstrar controle sobre ativos, mudanças, incidentes e acessos. Sem processos e evidências, a auditoria aponta falhas de governança e conformidade.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card danger">
+      <h3>O que falta hoje</h3>
+      <ul>
+        <li>Serviços sem catálogo e sem dono definido.</li>
+        <li>Mudanças feitas “na hora”, sem registro.</li>
+        <li>Incidentes resolvidos, mas não documentados.</li>
+        <li>Acessos acumulados e sem revisão.</li>
+        <li>Dados pessoais sem tratamento formal.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>O que a auditoria espera</h3>
+      <ul>
+        <li>Escopo e catálogo de serviços.</li>
+        <li>Registros de incidentes e mudanças.</li>
+        <li>Matriz de riscos com controles.</li>
+        <li>Política de acesso e de fornecedores.</li>
+        <li>Evidências de conformidade com a LGPD.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Governança não é burocracia:</strong> é a forma de provar que o ambiente técnico é operado de maneira previsível, segura e alinhada ao negócio.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">ITIL 4</span>
+  <h2>Serviços, valor e práticas</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Serviço</h3>
+      <p>Forma de entregar valor ao cliente sem que ele precise gerenciar custos e riscos específicos. Exemplos na NexaTech: acesso à rede, e-mail, sistema web e compartilhamento de arquivos.</p>
+    </div>
+    <div class="card">
+      <h3>Catálogo de serviços</h3>
+      <p>Lista oficial do que a TI oferece, com descrição, dono, clientes, horário de atendimento e nível de serviço esperado.</p>
+    </div>
+    <div class="card">
+      <h3>Cadeia de valor</h3>
+      <p>Atividades que transformam demanda em valor: engajar, planejar, projetar, obter/construir, entregar e suportar, melhorando continuamente.</p>
+    </div>
+    <div class="card">
+      <h3>Práticas</h3>
+      <p>Conjuntos de recursos organizacionais. As mais usadas na operação: gestão de incidentes, problemas, mudanças, serviços e níveis de serviço.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:8px;">O catálogo vira a base do dossiê: cada serviço precisa de dono, criticidade e evidência de funcionamento.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">ITIL 4 · Operação</span>
+  <h2>Incidente, problema e mudança</h2>
+  <table class="layers-table">
+    <thead><tr><th>Prática</th><th>Pergunta central</th><th>Exemplo na NexaTech</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Incidente</strong></td><td>Como restaurar o serviço agora?</td><td>Site fora do ar ou cliente sem IP.</td><td>Serviço restabelecido e registrado.</td></tr>
+      <tr><td><strong>Problema</strong></td><td>Por que isso aconteceu?</td><td>Quedas recorrentes do Apache por disco cheio.</td><td>Causa raiz eliminada.</td></tr>
+      <tr><td><strong>Mudança</strong></td><td>Como alterar com segurança?</td><td>Atualizar o DB01 ou aplicar nova GPO.</td><td>Alteração autorizada, testada e reversível.</td></tr>
+      <tr><td><strong>Requisição</strong></td><td>Como atender um pedido padrão?</td><td>Criar usuário ou liberar acesso a uma pasta.</td><td>Entrega dentro do prazo acordado.</td></tr>
+    </tbody>
+  </table>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card warning">
+      <h3>Erro comum</h3>
+      <p>Fechar o incidente sem registrar a causa. O problema volta e a equipe repete o mesmo diagnóstico.</p>
+    </div>
+    <div class="card highlight">
+      <h3>Boa prática</h3>
+      <p>Todo incidente relevante gera registro com sintoma, impacto, causa provável, solução e vínculo com o problema.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">SLA e fluxo</span>
+  <h2>Do chamado à melhoria contínua</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1</strong>Registrar</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2</strong>Classificar impacto</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3</strong>Priorizar</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4</strong>Diagnosticar</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5</strong>Resolver</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>6</strong>Registrar e melhorar</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:10px;">
+    <div class="card">
+      <h3>SLA, OLA e UC</h3>
+      <ul>
+        <li><strong>SLA</strong> — acordo com o cliente: prazo e disponibilidade.</li>
+        <li><strong>OLA</strong> — acordo interno entre equipes de TI.</li>
+        <li><strong>UC</strong> — contrato com fornecedor externo.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Prioridade</h3>
+      <p>Combina <strong>impacto</strong> (quantos usuários/serviços afetados) e <strong>urgência</strong> (quanto pode esperar). Um site fora do ar no horário comercial é prioridade máxima.</p>
+    </div>
+  </div>
+  <table class="layers-table" style="margin-top:12px;">
+    <thead><tr><th>Prioridade</th><th>Exemplo</th><th>Meta sugerida</th></tr></thead>
+    <tbody>
+      <tr><td>Crítica</td><td>Rede ou site totalmente indisponível</td><td>Resposta imediata; solução em até 1 h.</td></tr>
+      <tr><td>Alta</td><td>Setor inteiro sem acesso a arquivos</td><td>Solução em até 4 h.</td></tr>
+      <tr><td>Média</td><td>Usuário sem acesso a uma pasta</td><td>Solução em até 1 dia útil.</td></tr>
+      <tr><td>Baixa</td><td>Dúvida ou pedido de melhoria</td><td>Agendar conforme fila.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <span class="kicker">COBIT</span>
+  <h2>Alinhar TI ao negócio e controlar riscos</h2>
+  <p class="lead">COBIT é um framework de governança de TI: define objetivos, processos e métricas para que a tecnologia gere valor e mantenha riscos sob controle.</p>
+  <div class="grid cols-3" style="margin-top:12px;">
+    <div class="card">
+      <h3>Alinhamento</h3>
+      <p>A TI precisa conhecer as metas da NexaTech e priorizar o que sustenta a operação.</p>
+    </div>
+    <div class="card">
+      <h3>Valor</h3>
+      <p>Investimento em tecnologia deve trazer benefício mensurável e custo justificável.</p>
+    </div>
+    <div class="card">
+      <h3>Risco</h3>
+      <p>Identificar, avaliar e tratar riscos de segurança, continuidade e fornecedores.</p>
+    </div>
+  </div>
+  <table class="layers-table" style="margin-top:12px;">
+    <thead><tr><th>Domínio</th><th>Pergunta de governança</th><th>Evidência na NexaTech</th></tr></thead>
+    <tbody>
+      <tr><td>Avaliar, dirigir e monitorar</td><td>A TI está alinhada ao negócio?</td><td>Plano de TI e indicadores revisados.</td></tr>
+      <tr><td>Alinhar, planejar e organizar</td><td>O orçamento e os serviços estão definidos?</td><td>Catálogo, orçamento e roadmap.</td></tr>
+      <tr><td>Construir, adquirir e implementar</td><td>As mudanças são controladas?</td><td>Registro de mudanças e testes.</td></tr>
+      <tr><td>Entregar, servir e suportar</td><td>Os serviços são operados com qualidade?</td><td>SLAs, incidentes e monitoramento.</td></tr>
+      <tr><td>Monitorar, avaliar e medir</td><td>Os controles funcionam?</td><td>Auditoria, métricas e planos de ação.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <span class="kicker">ISO/IEC 27001</span>
+  <h2>Gestão de riscos de segurança da informação</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>SGSI</h3>
+      <p>Sistema de Gestão da Segurança da Informação: política, papéis, inventário de ativos, avaliação de riscos, controles, auditoria interna e melhoria contínua (PDCA).</p>
+    </div>
+    <div class="card">
+      <h3>Tríade CIA</h3>
+      <ul>
+        <li><strong>Confidencialidade</strong> — só quem deve acessa.</li>
+        <li><strong>Integridade</strong> — o dado não é alterado indevidamente.</li>
+        <li><strong>Disponibilidade</strong> — o serviço está acessível quando necessário.</li>
+      </ul>
+    </div>
+  </div>
+  <table class="layers-table" style="margin-top:12px;">
+    <thead><tr><th>Risco</th><th>Probabilidade</th><th>Impacto</th><th>Nível</th><th>Controle</th></tr></thead>
+    <tbody>
+      <tr><td>Queda do DC01</td><td>Média</td><td>Alto</td><td>Alto</td><td>Backup testado e plano de recuperação.</td></tr>
+      <tr><td>Disco cheio no APP01</td><td>Alta</td><td>Médio</td><td>Alto</td><td>Monitoramento e alerta preventivo.</td></tr>
+      <tr><td>Vazamento de dados de clientes</td><td>Baixa</td><td>Alto</td><td>Alto</td><td>Menor privilégio, criptografia e LGPD.</td></tr>
+      <tr><td>Phishing em usuários</td><td>Alta</td><td>Alto</td><td>Crítico</td><td>Treinamento, filtro de e-mail e MFA.</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:8px;">A matriz prioriza o tratamento: evitar, reduzir, transferir (seguro/contrato) ou aceitar o risco com justificativa.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">LGPD</span>
+  <h2>Privacidade e proteção de dados pessoais</h2>
+  <p class="lead">A LGPD (Lei 13.709/2018) regula o tratamento de dados pessoais e exige finalidade, transparência, segurança e prestação de contas.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Conceitos essenciais</h3>
+      <ul>
+        <li><strong>Dado pessoal</strong> — informação sobre pessoa identificada ou identificável.</li>
+        <li><strong>Titular</strong> — pessoa a quem o dado se refere.</li>
+        <li><strong>Controlador</strong> — decide o tratamento.</li>
+        <li><strong>Operador</strong> — executa o tratamento em nome do controlador.</li>
+        <li><strong>ANPD</strong> — autoridade nacional de proteção de dados.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Princípios que viram controle</h3>
+      <ul>
+        <li>Finalidade e necessidade: coletar o mínimo.</li>
+        <li>Segurança: acesso restrito e registro.</li>
+        <li>Transparência: informar o uso dos dados.</li>
+        <li>Prestação de contas: manter evidências.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Na prática:</strong> pastas de RH e contratos não podem ficar abertas a todos. Aplique permissões por grupo, registre acessos e defina prazo de retenção. Em caso de incidente, siga o plano de resposta e comunique conforme a lei.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Controles e auditoria</span>
+  <h2>Ativos, acessos, fornecedores e evidências</h2>
+  <table class="layers-table">
+    <thead><tr><th>Frente</th><th>O que controlar</th><th>Evidência para a auditoria</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Ativos</strong></td><td>Inventário de VMs, servidores, licenças e responsáveis.</td><td>Planilha atualizada com DC01, APP01, DB01, FW01 e clientes.</td></tr>
+      <tr><td><strong>Acessos</strong></td><td>Menor privilégio, contas individuais, MFA e revisão periódica.</td><td>Lista de grupos, permissões e registro de revogação.</td></tr>
+      <tr><td><strong>Fornecedores</strong></td><td>Contrato, SLA, cláusulas de segurança e plano de saída.</td><td>Contratos, avaliações e contatos de escalonamento.</td></tr>
+      <tr><td><strong>Mudanças</strong></td><td>Autorização, teste, janela e rollback.</td><td>Chamado de mudança, print do teste e aprovação.</td></tr>
+      <tr><td><strong>Backup</strong></td><td>Rotina, retenção e teste de restauração.</td><td>Log do backup e evidência de restauração bem-sucedida.</td></tr>
+    </tbody>
+  </table>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card warning">
+      <h3>Conta compartilhada</h3>
+      <p>Impede atribuir responsabilidade. Use contas individuais e eleve privilégio apenas quando necessário.</p>
+    </div>
+    <div class="card highlight">
+      <h3>Evidência vence discurso</h3>
+      <p>Print, log, saída de comando e documento assinado comprovam o controle. “Sempre fizemos assim” não comprova nada.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Certificações</span>
+  <h2>Trilhas para a equipe da NexaTech</h2>
+  <table class="layers-table">
+    <thead><tr><th>Trilha</th><th>Certificações de entrada</th><th>Foco</th><th>Aplicação na NexaTech</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Microsoft</strong></td><td>AZ-900, MS-900, SC-900</td><td>Azure, Microsoft 365 e segurança.</td><td>AD, identidade, nuvem e conformidade.</td></tr>
+      <tr><td><strong>Linux</strong></td><td>LPIC-1 / Linux Essentials</td><td>Administração de servidores.</td><td>APP01, DB01, Apache, MariaDB e shell.</td></tr>
+      <tr><td><strong>Cisco</strong></td><td>CCNA</td><td>Redes, roteamento e switching.</td><td>LAN, VLANs, pfSense e diagnóstico.</td></tr>
+      <tr><td><strong>Governança</strong></td><td>ITIL 4 Foundation</td><td>Serviços, incidentes e mudanças.</td><td>Catálogo, SLA e melhoria contínua.</td></tr>
+      <tr><td><strong>Segurança</strong></td><td>CompTIA Security+</td><td>Fundamentos de segurança.</td><td>Hardening, riscos e resposta a incidentes.</td></tr>
+    </tbody>
+  </table>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Como escolher</h3>
+      <p>Parta da lacuna real: se a dor é rede, priorize CCNA; se é servidor Linux, LPIC-1; se é auditoria, ITIL e ISO 27001.</p>
+    </div>
+    <div class="card">
+      <h3>Plano de estudo</h3>
+      <p>Defina objetivo, carga semanal, laboratório de prática, simulados e data-alvo. Certificação sem prática não resolve o problema da empresa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Laboratório e entrega</span>
+  <h2>Montar o dossiê de governança</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1</strong>Catálogo de serviços</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2</strong>Matriz de riscos</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3</strong>Controles e evidências</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4</strong>Trilhas de certificação</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5</strong>Plano de melhoria</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>O que documentar</h3>
+      <ul>
+        <li>Serviço, dono, clientes e criticidade.</li>
+        <li>Risco, probabilidade, impacto e controle.</li>
+        <li>Evidência de que o controle existe.</li>
+        <li>Certificação escolhida e justificativa.</li>
+        <li>Ações de melhoria com prazo e responsável.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Snapshots antes de demonstrar</h3>
+      <div class="code-box">VBoxManage list vms<br>VBoxManage snapshot "DC01" take "baseline-aula31"<br>VBoxManage snapshot "DC01" restore "baseline-aula31"</div>
+      <p style="margin-top:6px;">Não é obrigatório subir VMs. Se demonstrar, use DC01 e APP01 e registre prints.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Entrega:</strong> dossiê com catálogo, riscos e roadmap de certificações, mais as evidências das decisões e dificuldades encontradas.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Boas práticas e fechamento</span>
+  <h2>Governança que protege a operação</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card highlight">
+      <h3>Processo</h3>
+      <ul>
+        <li>Todo serviço tem dono e criticidade.</li>
+        <li>Toda mudança tem autorização e rollback.</li>
+        <li>Todo incidente relevante gera registro.</li>
+        <li>Todo controle tem evidência.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Pessoas e cultura</h3>
+      <ul>
+        <li>Treinamento contínuo e trilha de certificação.</li>
+        <li>Menor privilégio e contas individuais.</li>
+        <li>Canal claro para reportar incidentes.</li>
+        <li>Revisão periódica de riscos e acessos.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>LGPD</h3>
+      <p>Privacidade desde a concepção: coletar o necessário, restringir acesso e saber onde os dados estão.</p>
+    </div>
+    <div class="card">
+      <h3>Melhoria contínua</h3>
+      <p>Auditoria não é o fim: o plano de ação deve corrigir causas e evitar reincidência.</p>
+    </div>
+  </div>
+  <div class="next">
+    <span>Próxima aula</span>
+    <strong>Aula 32 — Projeto integrador: apresentação e defesa</strong>
+    <p>Consolidar o trabalho desenvolvido ao longo do módulo e defendê-lo conforme as orientações da DreamShaper.</p>
+  </div>
+</section>
+
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

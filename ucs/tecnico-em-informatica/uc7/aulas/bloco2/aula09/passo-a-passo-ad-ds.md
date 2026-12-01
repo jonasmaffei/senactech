@@ -14,7 +14,7 @@ Este guia cobre, na ordem:
 5. validação do domínio.
 
 > **Padrão de rede desta prática:** o DC01 usa `192.168.10.2/24`, com DNS `127.0.0.1`.  
-> Se algum material antigo da UC citar `192.168.10.10`, prevaleça o padrão definido pelo professor para a turma e mantenha o mesmo IP em todas as aulas.
+> Se algum material antigo da UC citar outro IP para o DC01, prevaleça o padrão atual: `192.168.10.2`.
 
 ---
 

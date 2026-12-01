@@ -54,8 +54,8 @@ DHCP Console, PowerShell, ipconfig
 
 Criação do escopo DHCP da LAN da NexaTech.
 
-1. Criar o escopo 192.168.10.100-200
-2. Definir gateway e DNS nas opções
+1. Criar o escopo `192.168.10.1`–`192.168.10.254`, com exclusão de `192.168.10.1`–`192.168.10.50`
+2. Definir gateway `192.168.10.1` e DNS `192.168.10.2` nas opções
 3. Reservar IPs para servidores e impressoras
 4. Autorizar e ativar o escopo
 5. Testar a concessão em um cliente

@@ -104,6 +104,7 @@
     background: #060913; border: 1px solid var(--border);
     border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
     font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
+    white-space: pre-wrap; line-height: 1.55;
   }
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
@@ -144,6 +145,42 @@
     font-family: monospace; color: var(--accent-2); flex: 1;
   }
 
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .card ul, .card ol {
+    margin: 6px 0 0; padding-left: 18px; color: var(--muted);
+    font-size: .9rem; line-height: 1.5;
+  }
+  .card li { margin-bottom: 4px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
+  }
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
+  }
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
+  .layers-table td code { white-space: nowrap; }
+
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
   }
@@ -170,25 +207,259 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 29</div>
-  <div id="counter">1 / 2</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
 <section class="slide active">
-              <span class="kicker">UC7 · Bloco 4 · Aula 29</span>
-              <h1>Backup Corporativo e Continuidade de Negócio</h1>
-              <p class="lead">Aprenda a aplicar a Regra 3-2-1 de backups, automações com rsync e a calcular métricas vitais de desastre: RPO e RTO.</p>
-              <div class="meta-row"><span class="pill">Carga: 3 horas</span><span class="pill">Estratégia 3-2-1</span><span class="pill">Disaster Recovery</span></div>
-              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-            </section>
+  <span class="kicker">UC7 · Bloco 4 · Aula 29</span>
+  <h1>Backup, Continuidade e Recuperação</h1>
+  <p class="lead">Garanta que os arquivos compartilhados no DC01 e os dados do Linux sobrevivam a exclusões, falhas e desastres — com restauração testada.</p>
+  <div class="meta-row">
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">DC01 · APP01 · DB01</span>
+    <span class="pill">rsync · tar · mysqldump</span>
+    <span class="pill">RPO e RTO</span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight"><span class="card-num">01</span><h3>Copiar com método</h3><p>Aplicar a regra 3-2-1 e definir retenção, destino e frequência.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Automatizar</h3><p>Agendar a rotina com systemd timer e registrar a execução.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Restaurar de verdade</h3><p>Simular uma perda e provar que o arquivo e o banco voltam.</p></div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fechamento do Bloco 4</span>
-              <h2>Transição para o Bloco 5: Operação e Monitoramento</h2>
-              <div class="next">
-                <span>Próximo Bloco: Aula 30</span>
-                <strong>Aula 30 - Monitoramento, Métricas e Troubleshooting</strong>
-                <p>Monitoramento proativo com SNMP, agentes e alertas para prevenir indisponibilidade.</p>
-              </div>
-            </section>
+  <span class="kicker">Escopo</span>
+  <h2>O que precisa sobreviver na NexaTech</h2>
+  <p class="lead">Backup não é copiar uma pasta qualquer: é proteger os dados que param o negócio. No laboratório, o escopo cobre Windows e Linux.</p>
+  <table class="layers-table">
+    <thead><tr><th>Origem</th><th>O que proteger</th><th>Por quê</th></tr></thead>
+    <tbody>
+      <tr><td><strong>DC01</strong></td><td>Pastas compartilhadas por setor</td><td>Contratos, documentos fiscais e arquivos de trabalho.</td></tr>
+      <tr><td><strong>APP01</strong></td><td><code>/var/www/nexatech</code> e <code>/etc/apache2</code></td><td>Código da aplicação, VirtualHost e configurações.</td></tr>
+      <tr><td><strong>DB01</strong></td><td>Banco <code>nexatech_app</code></td><td>Dados dos chamados e registros da aplicação.</td></tr>
+      <tr><td><strong>Configurações</strong></td><td><code>/etc</code> relevante e credenciais protegidas</td><td>Permitir reconstruir o servidor sem adivinhar ajustes.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Escopo explícito:</strong> documente o que entra e o que não entra no backup. “Fazer backup de tudo” costuma significar “não sei o que estou protegendo”.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Estratégia</span>
+  <h2>A regra 3-2-1</h2>
+  <div class="grid cols-3" style="margin-top:14px;">
+    <div class="card highlight"><span class="card-num">3</span><h3>Três cópias</h3><p>O original e mais duas cópias dos dados. Uma única cópia não é backup; é esperança.</p></div>
+    <div class="card highlight"><span class="card-num">2</span><h3>Dois meios</h3><p>Guardar em mídias ou sistemas diferentes, como disco local e armazenamento externo.</p></div>
+    <div class="card highlight"><span class="card-num">1</span><h3>Uma fora</h3><p>Pelo menos uma cópia fora do local principal, para sobreviver a incêndio, roubo ou ransomware.</p></div>
+  </div>
+  <div class="flow">
+    <div class="flow-step"><strong>Original</strong>DC01 / APP01 / DB01</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>Cópia local</strong>Disco de backup no laboratório</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>Cópia externa</strong>Pendrive, NAS ou nuvem</div>
+  </div>
+  <div class="note"><strong>No laboratório:</strong> simule as duas cópias com pastas distintas e registre no plano qual seria o destino externo em produção.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Tipos de backup</span>
+  <h2>Completo, incremental e diferencial</h2>
+  <table class="layers-table">
+    <thead><tr><th>Tipo</th><th>Como funciona</th><th>Vantagem</th><th>Cuidado</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Completo</strong></td><td>Copia todos os dados selecionados.</td><td>Restauração simples e rápida.</td><td>Ocupa mais espaço e demora mais.</td></tr>
+      <tr><td><strong>Incremental</strong></td><td>Copia o que mudou desde o último backup, de qualquer tipo.</td><td>Economiza espaço e tempo.</td><td>Restaurar exige o completo e toda a cadeia.</td></tr>
+      <tr><td><strong>Diferencial</strong></td><td>Copia o que mudou desde o último completo.</td><td>Restauração mais simples que a incremental.</td><td>Cresce a cada dia até o próximo completo.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Estratégia comum:</strong> um backup completo por semana e incrementais diários, com retenção definida. Teste a restauração de uma cadeia completa, não apenas do último arquivo.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Métricas</span>
+  <h2>RPO e RTO: quanto posso perder e quanto posso esperar?</h2>
+  <div class="grid cols-2" style="margin-top:14px;">
+    <div class="card highlight">
+      <h3>RPO — Recovery Point Objective</h3>
+      <p>Quanto de dados a empresa aceita perder, medido em tempo. Se o backup roda a cada 24 horas, o RPO é de até 24 horas.</p>
+      <p class="small" style="margin-top:8px;">Pergunta: “qual a última versão aceitável dos dados?”</p>
+    </div>
+    <div class="card highlight">
+      <h3>RTO — Recovery Time Objective</h3>
+      <p>Quanto tempo o serviço pode ficar indisponível até ser restaurado. Um RTO de 4 horas exige um processo de recuperação testado.</p>
+      <p class="small" style="margin-top:8px;">Pergunta: “em quanto tempo precisamos voltar a operar?”</p>
+    </div>
+  </div>
+  <div class="note"><strong>Exemplo do laboratório:</strong> backup diário às 02:00 define RPO de até 24 h. Se a restauração testada leva 40 minutos, esse é o RTO medido — e ele precisa ser aceito pelo negócio.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Cópia de arquivos</span>
+  <h2>Rotina com <code>rsync</code></h2>
+  <div class="code-box">sudo mkdir -p /backup/nexatech /backup/diario
+
+<span class="comment"># Simular primeiro, sem alterar nada</span>
+sudo rsync -avn /var/www/nexatech/ /backup/nexatech/
+
+<span class="comment"># Copiar de verdade, preservando permissões</span>
+sudo rsync -av /var/www/nexatech/ /backup/nexatech/
+
+<span class="comment"># Cópia remota por SSH</span>
+sudo rsync -av -e ssh /var/www/nexatech/ \
+  admin@192.168.10.30:/backup/app01/</div>
+  <div class="grid cols-2" style="margin-top:10px;">
+    <div class="card">
+      <h3>A barra no final importa</h3>
+      <p><code>/origem/</code> copia o conteúdo; <code>/origem</code> copia a pasta. Um detalhe que já causou muitos backups vazios.</p>
+    </div>
+    <div class="card warning">
+      <h3><code>--delete</code> com cuidado</h3>
+      <p>O parâmetro remove no destino o que não existe na origem. Use com <code>-n</code> antes e só em rotinas bem entendidas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Backup do banco</span>
+  <h2>Dump consistente do MariaDB</h2>
+  <p>Copiar os arquivos do banco com <code>rsync</code> pode gerar um backup inconsistente. Para o MariaDB, use <code>mysqldump</code>:</p>
+  <div class="code-box">sudo mkdir -p /root/backups
+sudo mysqldump -u root nexatech_app \
+  &gt; /root/backups/nexatech_app_$(date +%F).sql
+
+<span class="comment"># Conferir o arquivo gerado</span>
+ls -lh /root/backups/
+head -20 /root/backups/nexatech_app_*.sql</div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Restauração</h3>
+      <div class="code-box" style="margin-top:4px;">sudo mysql -u root nexatech_app \
+  &lt; /root/backups/nexatech_app_2027-02-01.sql</div>
+    </div>
+    <div class="card">
+      <h3>Por que funciona</h3>
+      <p>O dump gera comandos SQL que reconstroem a estrutura e os dados. É portátil e pode ser versionado com segurança.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Automação</span>
+  <h2>Agendar com systemd timer</h2>
+  <div class="code-box"><span class="comment"># /etc/systemd/system/backup-nexatech.service</span>
+[Unit]
+Description=Backup NexaTech
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/backup-nexatech.sh</div>
+  <div class="code-box"><span class="comment"># /etc/systemd/system/backup-nexatech.timer</span>
+[Unit]
+Description=Executa o backup diariamente
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target</div>
+  <div class="code-box">sudo systemctl daemon-reload
+sudo systemctl enable --now backup-nexatech.timer
+systemctl list-timers backup-nexatech.timer</div>
+  <p class="small" style="margin-top:8px;">O script deve registrar data, origem, destino e resultado. <code>Persistent=true</code> executa o backup atrasado se a VM estava desligada no horário.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Teste de restauração</span>
+  <h2>Simular a perda e recuperar</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1</strong>Copiar um arquivo de teste</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2</strong>Apagar o original</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3</strong>Restaurar do backup</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4</strong>Comparar conteúdo</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5</strong>Registrar o tempo</div>
+  </div>
+  <div class="code-box">echo "teste de restauração" | sudo tee /var/www/nexatech/public/teste.txt
+sudo rm /var/www/nexatech/public/teste.txt
+sudo rsync -av /backup/nexatech/teste.txt /var/www/nexatech/public/
+cat /var/www/nexatech/public/teste.txt</div>
+  <div class="note"><strong>Regra de ouro:</strong> se o backup nunca foi restaurado, ele ainda não é um backup confiável. O teste de restauração é a evidência mais importante desta aula.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Prática guiada</span>
+  <h2>Passo a passo do laboratório</h2>
+  <ol style="color:var(--muted); line-height:1.7; font-size:.94rem; margin-top:8px;">
+    <li>Defina o que será copiado: compartilhamentos do <strong>DC01</strong>, <code>/var/www/nexatech</code> e o banco do <strong>DB01</strong>.</li>
+    <li>Crie a rotina com <code>rsync</code> e teste com <code>-n</code> antes de executar.</li>
+    <li>Inclua o dump do MariaDB com <code>mysqldump</code> no script de backup.</li>
+    <li>Agende a execução com um <strong>systemd timer</strong> diário.</li>
+    <li>Simule a exclusão de um arquivo e restaure a versão anterior.</li>
+    <li>Defina RPO/RTO e documente a retenção no plano de continuidade.</li>
+  </ol>
+  <div class="note"><strong>Antes de começar:</strong> confirme as VMs <strong>DC01</strong>, <strong>APP01</strong> e <strong>DB01</strong>, a rede <code>rede-nexatech</code> e o snapshot da aula anterior. Registre o estado inicial.</div>
+  <p class="small" style="margin-top:8px;">O compartilhamento oficial da empresa fica no Windows Server (DC01); a rotina Linux complementa a cópia dos serviços.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Validação e troubleshooting</span>
+  <h2>Conferir se o backup realmente funciona</h2>
+  <table class="layers-table">
+    <thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>
+    <tbody>
+      <tr><td>Backup vazio</td><td>Caminho errado ou barra final no <code>rsync</code></td><td>Conferir origem/destino e testar com <code>-n</code></td></tr>
+      <tr><td>Permissão negada</td><td>Usuário sem acesso ou chave SSH ausente</td><td>Executar com <code>sudo</code> e configurar chave</td></tr>
+      <tr><td>Dump do banco falha</td><td>Credenciais ou nome do banco incorretos</td><td>Testar <code>mysql</code> e conferir <code>SHOW DATABASES;</code></td></tr>
+      <tr><td>Timer não dispara</td><td>Serviço não habilitado ou unidade inválida</td><td><code>systemctl status</code>, <code>daemon-reload</code> e <code>list-timers</code></td></tr>
+      <tr><td>Restaura versão errada</td><td>Arquivo antigo ou cadeia incompleta</td><td>Conferir data e escolher o ponto correto</td></tr>
+      <tr><td>Disco cheio</td><td>Retenção mal definida</td><td>Definir política de retenção e monitorar espaço</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:8px;">Valide com <code>ls -lh</code>, <code>du -sh</code>, <code>systemctl list-timers</code>, <code>journalctl -u backup-nexatech</code> e, principalmente, uma restauração real.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Boas práticas</span>
+  <h2>Continuidade começa antes do desastre</h2>
+  <div class="grid cols-2">
+    <div class="card highlight">
+      <h3>Política</h3>
+      <ul>
+        <li>Definir escopo, frequência e retenção.</li>
+        <li>Documentar RPO e RTO aceitos pelo negócio.</li>
+        <li>Manter cópias fora do servidor original.</li>
+        <li>Proteger o backup contra ransomware e exclusão.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Operação</h3>
+      <ul>
+        <li>Monitorar o resultado de cada execução.</li>
+        <li>Testar restaurações periodicamente.</li>
+        <li>Registrar data, tamanho e tempo de recuperação.</li>
+        <li>Revisar a rotina quando o ambiente mudar.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Erros comuns</h3>
+      <p>Guardar o backup apenas no mesmo disco, nunca testar a restauração, não incluir o banco, esquecer a retenção ou deixar credenciais expostas no script.</p>
+    </div>
+    <div class="card">
+      <h3>Evidências da aula</h3>
+      <p>Salve o script, o timer, a listagem dos arquivos, o dump SQL, o teste de restauração e a planilha com RPO/RTO e retenção.</p>
+    </div>
+  </div>
+  <div class="next">
+    <span>Próxima aula</span>
+    <strong>Aula 30 - Monitoramento, automação e troubleshooting</strong>
+    <p>Monitorar servidores, automatizar rotinas e diagnosticar falhas no ambiente integrado do Bloco 5.</p>
+  </div>
+</section>
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

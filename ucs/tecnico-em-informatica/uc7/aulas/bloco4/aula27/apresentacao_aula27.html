@@ -104,6 +104,7 @@
     background: #060913; border: 1px solid var(--border);
     border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
     font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
+    white-space: pre-wrap; line-height: 1.55;
   }
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
@@ -144,6 +145,42 @@
     font-family: monospace; color: var(--accent-2); flex: 1;
   }
 
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .card ul, .card ol {
+    margin: 6px 0 0; padding-left: 18px; color: var(--muted);
+    font-size: .9rem; line-height: 1.5;
+  }
+  .card li { margin-bottom: 4px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
+  }
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
+  }
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
+  .layers-table td code { white-space: nowrap; }
+
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
   }
@@ -170,25 +207,288 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 27</div>
-  <div id="counter">1 / 2</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
 <section class="slide active">
-              <span class="kicker">UC7 · Bloco 4 · Aula 27</span>
-              <h1>Banco de Dados MariaDB / MySQL</h1>
-              <p class="lead">Instale e configure o servidor de banco de dados corporativo, criando usuários com menor privilégio restritos ao IP do APP01.</p>
-              <div class="meta-row"><span class="pill">Carga: 3 horas</span><span class="pill">Banco de Dados</span><span class="pill">DB01 & APP01</span></div>
-              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-            </section>
+  <span class="kicker">UC7 · Bloco 4 · Aula 27</span>
+  <h1>Banco de Dados MariaDB e Integração</h1>
+  <p class="lead">Configure o MariaDB no DB01, crie o banco da aplicação e conecte o PHP do APP01 ao banco de dados com usuário restrito por IP.</p>
+  <div class="meta-row">
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">DB01 · 192.168.10.30</span>
+    <span class="pill">APP01 · 192.168.10.20</span>
+    <span class="pill">nexatech_db</span>
+    <span class="pill">Porta 3306</span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight"><span class="card-num">01</span><h3>Persistir dados</h3><p>A aplicação deixa de ser apenas uma página e passa a registrar informações.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Menor privilégio</h3><p>O usuário da aplicação só se conecta a partir do APP01.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Fluxo completo</h3><p>Cliente → Apache/PHP → MariaDB, com evidências ponta a ponta.</p></div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fechamento</span>
-              <h2>Conclusão da Aula 27</h2>
-              <div class="next">
-                <span>Próxima Aula</span>
-                <strong>Aula 28 - Segurança e Hardening em Servidores Linux</strong>
-                <p>Checklists CIS Benchmark, configuração de UFW (Firewall) e proteção contra ataques de força bruta com Fail2ban.</p>
-              </div>
-            </section>
+  <span class="kicker">Arquitetura</span>
+  <h2>Separação entre aplicação e banco</h2>
+  <p class="lead">O APP01 executa a lógica e o Apache; o DB01 guarda os dados. A aplicação conversa com o banco pela rede interna <code>rede-nexatech</code>, na porta 3306.</p>
+  <div class="flow">
+    <div class="flow-step"><strong>1 · Cliente</strong>CLI01 acessa <code>http://app.nexatech.local</code>.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2 · APP01</strong>PHP executa a consulta SQL.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3 · DB01</strong>MariaDB recebe a conexão em <code>192.168.10.30:3306</code>.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4 · Resposta</strong>Os dados voltam e o PHP gera o HTML.</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:10px;">
+    <div class="card">
+      <h3>Por que separar</h3>
+      <p>Cada servidor tem uma responsabilidade. O banco pode ser protegido, copiado e escalado sem reinstalar o site.</p>
+    </div>
+    <div class="card">
+      <h3>Requisito de rede</h3>
+      <p>O APP01 precisa alcançar o DB01 na porta 3306. Firewall e <code>bind-address</code> precisam permitir essa conexão específica.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Conceitos</span>
+  <h2>Banco, tabela, usuário e privilégio</h2>
+  <table class="layers-table">
+    <thead><tr><th>Conceito</th><th>O que é</th><th>No laboratório</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Banco</strong></td><td>Conjunto de tabelas de uma aplicação.</td><td><code>nexatech_db</code></td></tr>
+      <tr><td><strong>Tabela</strong></td><td>Estrutura com colunas e linhas.</td><td><code>funcionarios</code></td></tr>
+      <tr><td><strong>Chave primária</strong></td><td>Identifica cada linha de forma única.</td><td><code>id INT AUTO_INCREMENT</code></td></tr>
+      <tr><td><strong>Usuário</strong></td><td>Credencial usada pela aplicação.</td><td><code>app_user</code></td></tr>
+      <tr><td><strong>Host do usuário</strong></td><td>Origem permitida para a conexão.</td><td><code>192.168.10.20</code> (APP01)</td></tr>
+      <tr><td><strong>Privilégio</strong></td><td>Operações autorizadas no banco.</td><td><code>GRANT</code> apenas no banco da aplicação</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Menor privilégio:</strong> o usuário da aplicação não precisa ser administrador do SGBD. Crie um usuário específico e conceda apenas o necessário no banco <code>nexatech_db</code>.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Instalação</span>
+  <h2>Instalar e endurecer o MariaDB no DB01</h2>
+  <div class="code-box">sudo apt update
+sudo apt install -y mariadb-server
+sudo mysql_secure_installation
+sudo systemctl status mariadb
+sudo systemctl enable mariadb</div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>O que o assistente faz</h3>
+      <ul>
+        <li>Remove usuários anônimos.</li>
+        <li>Bloqueia login remoto do <code>root</code>.</li>
+        <li>Remove o banco de teste.</li>
+        <li>Recarrega as tabelas de privilégios.</li>
+      </ul>
+    </div>
+    <div class="card warning">
+      <h3>Senha do root</h3>
+      <p>Defina uma senha forte e guarde-a no cofre de senhas do laboratório. Nunca grave credenciais no Git nem em arquivos públicos.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:8px;">Confirme a versão e o estado do serviço com <code>mariadb --version</code> e <code>systemctl is-active mariadb</code>.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Rede e segurança</span>
+  <h2>Configurar o <code>bind-address</code></h2>
+  <p>Por padrão, o MariaDB escuta apenas em <code>127.0.0.1</code>. Para o APP01 conectar, ajuste o arquivo <code>/etc/mysql/mariadb.conf.d/50-server.cnf</code>:</p>
+  <div class="code-box">sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf
+
+<span class="comment"># No laboratório, o roteiro utiliza:</span>
+bind-address = 0.0.0.0
+
+sudo systemctl restart mariadb
+ss -tlnp | grep 3306</div>
+  <div class="note"><strong>Atenção:</strong> <code>0.0.0.0</code> faz o banco escutar em todas as interfaces. Em produção, prefira <code>bind-address = 192.168.10.30</code> e restrinja a porta 3306 no firewall apenas ao IP do APP01.</div>
+  <div class="code-box"><span class="comment"># Liberar somente o APP01 no firewall do DB01</span><br>sudo ufw allow from 192.168.10.20 to any port 3306 proto tcp<br>sudo ufw status numbered</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Banco e permissões</span>
+  <h2>Criar o banco e o usuário da aplicação</h2>
+  <div class="code-box">sudo mysql -u root -p
+
+CREATE DATABASE nexatech_db;
+
+CREATE USER 'app_user'@'192.168.10.20'
+  IDENTIFIED BY 'BancoSenha@123';
+
+GRANT ALL PRIVILEGES ON nexatech_db.*
+  TO 'app_user'@'192.168.10.20';
+
+FLUSH PRIVILEGES;</div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>O que cada comando faz</h3>
+      <p><code>CREATE DATABASE</code> cria o banco; <code>CREATE USER</code> define a credencial; <code>GRANT</code> autoriza o acesso; <code>FLUSH</code> recarrega os privilégios.</p>
+    </div>
+    <div class="card warning">
+      <h3>Restrição por host</h3>
+      <p>O trecho <code>@'192.168.10.20'</code> impede o login desse usuário a partir de outras máquinas. Um usuário com <code>@'%'</code> abriria a conexão para qualquer origem.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Modelagem</span>
+  <h2>Criar a tabela e inserir dados de teste</h2>
+  <div class="code-box">USE nexatech_db;
+
+CREATE TABLE funcionarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cargo VARCHAR(50) NOT NULL
+);
+
+INSERT INTO funcionarios (nome, cargo) VALUES
+  ('João Silva', 'Analista Financeiro'),
+  ('Maria Souza', 'Gerente');
+
+EXIT;</div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Conferir a estrutura</h3>
+      <div class="code-box" style="margin-top:4px;">DESCRIBE funcionarios;
+SELECT * FROM funcionarios;</div>
+    </div>
+    <div class="card">
+      <h3>Boas escolhas</h3>
+      <p><code>NOT NULL</code> evita registros incompletos; a chave primária garante unicidade; <code>VARCHAR</code> limita o tamanho dos textos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Integração PHP</span>
+  <h2>Conectar o APP01 ao DB01</h2>
+  <p>No APP01, crie <code>/var/www/nexatech/public/dados.php</code> com a conexão apontando para o IP do DB01:</p>
+  <div class="code-box">&lt;?php
+$conn = new mysqli("192.168.10.30", "app_user", "BancoSenha@123", "nexatech_db");
+if ($conn-&gt;connect_error) {
+    die("Falha na conexão: " . $conn-&gt;connect_error);
+}
+echo "&lt;h2&gt;Conexão com o Banco DB01 realizada com Sucesso!&lt;/h2&gt;";
+$res = $conn-&gt;query("SELECT * FROM funcionarios");
+while ($row = $res-&gt;fetch_assoc()) {
+    echo "&lt;p&gt;ID: " . $row["id"] . " | Nome: " . $row["nome"] .
+         " | Cargo: " . $row["cargo"] . "&lt;/p&gt;";
+}
+?&gt;</div>
+  <p class="small" style="margin-top:8px;">Acesse no cliente: <code>http://app.nexatech.local/dados.php</code>. Em produção, as credenciais devem ficar em variável de ambiente ou arquivo protegido, não no código.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Prática guiada</span>
+  <h2>Passo a passo do laboratório</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1</strong>install-db.sh no DB01</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2</strong>check-db.sh</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3</strong>Senha para o APP01</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4</strong>deploy-app.sh</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5</strong>test-connection.sh</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>6</strong>Backup inicial</div>
+  </div>
+  <ol style="color:var(--muted); line-height:1.7; font-size:.94rem; margin-top:8px;">
+    <li>No <strong>DB01</strong>, execute <code>sudo ./scripts/install-db.sh</code>.</li>
+    <li>Valide banco, usuário e permissões com <code>sudo ./scripts/check-db.sh</code>.</li>
+    <li>Copie a senha gerada em <code>/root/nexatech-db-credentials.txt</code> para o APP01.</li>
+    <li>No <strong>APP01</strong>, execute <code>sudo DB_PASS='senha' ./scripts/deploy-app.sh</code>.</li>
+    <li>Rode <code>sudo ./scripts/test-connection.sh</code> e teste o fluxo nos clientes.</li>
+    <li>Registre o backup inicial e documente a arquitetura no projeto.</li>
+  </ol>
+</section>
+
+<section class="slide">
+  <span class="kicker">Testes e validação</span>
+  <h2>Provar que o fluxo completo funciona</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>No DB01</h3>
+      <div class="code-box">mysql -h 192.168.10.30 -u app_user -p \
+  -e "SELECT * FROM funcionarios;" nexatech_db
+sudo ss -tlnp | grep 3306</div>
+      <p class="small" style="margin-top:8px;">A consulta deve retornar João Silva e Maria Souza.</p>
+    </div>
+    <div class="card">
+      <h3>No APP01 e no cliente</h3>
+      <div class="code-box">curl -H "Host: app.nexatech.local" \
+  http://127.0.0.1/dados.php
+curl http://192.168.10.20/health.php</div>
+      <p class="small" style="margin-top:8px;">No navegador: <code>http://app.nexatech.local/dados.php</code>.</p>
+    </div>
+  </div>
+  <div class="code-box"><span class="comment"># Conferir os privilégios concedidos</span><br>SHOW GRANTS FOR 'app_user'@'192.168.10.20';</div>
+  <div class="note"><strong>Evidência esperada:</strong> página com a mensagem de sucesso e os registros da tabela, além da saída dos testes de conexão.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Troubleshooting</span>
+  <h2>Problemas comuns de conexão e dados</h2>
+  <table class="layers-table">
+    <thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Access denied</strong></td><td>Usuário, senha ou host incorretos</td><td>Conferir <code>'app_user'@'192.168.10.20'</code> e a senha</td></tr>
+      <tr><td><strong>Can't connect to server</strong></td><td>MariaDB parado, <code>bind-address</code> ou firewall</td><td><code>systemctl status mariadb</code>, revisar bind e liberar 3306</td></tr>
+      <tr><td><strong>Unknown database</strong></td><td>Banco com nome diferente</td><td>Conferir <code>SHOW DATABASES;</code> e o nome no PHP</td></tr>
+      <tr><td>Tabela não encontrada</td><td>Tabela criada em outro banco</td><td>Executar <code>USE nexatech_db;</code> antes de criar</td></tr>
+      <tr><td>Página em branco</td><td>Erro de PHP oculto</td><td>Ler <code>/var/log/php/nexatech-error.log</code></td></tr>
+      <tr><td>Site abre, mas sem dados</td><td>Falha na conexão com o banco</td><td>Testar primeiro o <code>health.php</code> e a conexão direta</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:8px;">Ordem de diagnóstico: serviço do MariaDB → <code>bind-address</code> → firewall → usuário/host → banco/tabela → código PHP.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Boas práticas</span>
+  <h2>Banco seguro, documentado e recuperável</h2>
+  <div class="grid cols-2">
+    <div class="card highlight">
+      <h3>Segurança</h3>
+      <ul>
+        <li>Usuário dedicado e restrito ao IP do APP01.</li>
+        <li>Conceder apenas os privilégios necessários.</li>
+        <li>Não expor a porta 3306 para a rede inteira.</li>
+        <li>Guardar credenciais fora do código e do Git.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Operação</h3>
+      <ul>
+        <li>Registrar a versão do MariaDB e o esquema do banco.</li>
+        <li>Fazer backup antes de alterações estruturais.</li>
+        <li>Monitorar espaço em disco e logs do SGBD.</li>
+        <li>Testar a restauração, não apenas o backup.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Desempenho</h3>
+      <p>Use índices nas colunas consultadas com frequência e evite <code>SELECT *</code> em tabelas grandes. Nesta prática, o volume é pequeno, mas o hábito começa cedo.</p>
+    </div>
+    <div class="card">
+      <h3>Evidências da aula</h3>
+      <p>Salve o SQL executado, o resultado do <code>check-db.sh</code>, a página <code>dados.php</code> no cliente e a saída do <code>test-connection.sh</code>.</p>
+    </div>
+  </div>
+  <div class="next">
+    <span>Próxima aula</span>
+    <strong>Aula 28 - Segurança em servidores Linux</strong>
+    <p>Hardening de SSH, firewall, fail2ban e auditoria dos serviços publicados nas aulas anteriores.</p>
+  </div>
+</section>
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

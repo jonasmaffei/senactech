@@ -144,6 +144,42 @@
     font-family: monospace; color: var(--accent-2); flex: 1;
   }
 
+  .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .card li { margin-bottom: 4px; }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
+  .layers-table td { vertical-align: top; }
+  .layers-table td code { white-space: nowrap; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
+  }
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
+  }
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
+
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
   }
@@ -170,66 +206,289 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 10</div>
-  <div id="counter">1 / 4</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
+
 <section class="slide active">
-              <span class="kicker">UC7 · Bloco 2 · Aula 10</span>
-              <h1>Ingresso de Clientes no Domínio (Domain Join)</h1>
-              <p class="lead">Aprenda a integrar estações Windows 10/11 ao domínio <code>nexatech.local</code> e entenda como as contas de computador funcionam.</p>
-              <div class="meta-row">
-                <span class="pill">Carga: 3 horas</span>
-                <span class="pill">Integração AD</span>
-                <span class="pill">Prática Cliente/Servidor</span>
-              </div>
-              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-            </section>
+  <span class="kicker">UC7 · Bloco 2 · Aula 10</span>
+  <h1>Controlador de Domínio e Ingresso de Clientes</h1>
+  <p class="lead">O domínio <code>nexatech.local</code> já existe no <strong>DC01</strong> (<code>192.168.10.2</code>). Agora as estações Windows 10/11 precisam apontar para o DNS correto, ingressar no domínio e autenticar com contas corporativas.</p>
+  <div class="meta-row">
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">Domain Join</span>
+    <span class="pill">DNS · Kerberos</span>
+    <span class="pill">CLI01 · 192.168.10.100</span>
+    <span class="pill">CLI02 · 192.168.10.101</span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight"><span class="card-num">01</span><h3>Apontar o DNS</h3><p>O cliente deve usar <code>192.168.10.2</code> como DNS preferencial.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Ingressar no domínio</h3><p>O Windows cria uma conta de computador no Active Directory.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Validar o logon</h3><p>Entrar como <code>NEXATECH\usuario</code> e conferir o ticket Kerberos.</p></div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Regra de Ouro</span>
-              <h2>O Papel Crucial do DNS no Ingresso ao Domínio</h2>
-              <p class="lead">Mais de 90% dos erros de 'Domínio não encontrado' ao tentar ingressar uma estação decorrem de configuração errada de DNS!</p>
-              <div class="grid cols-2" style="margin-top:14px;">
-                <div class="card danger">
-                  <h3>O Erro Comum</h3>
-                  <p>Deixar o DNS do cliente apontando para o roteador de internet (ex: <code>8.8.8.8</code> ou <code>192.168.10.1</code>).</p>
-                  <p>O Google não sabe quem é <code>nexatech.local</code> nem onde fica o DC01!</p>
-                </div>
-                <div class="card highlight">
-                  <h3>A Configuração Correta</h3>
-                  <p>O DNS primário do cliente <strong>DEVE ser o IP do DC01</strong>: <code>192.168.10.10</code>.</p>
-                  <p>O cliente consulta o registro SRV <code>_ldap._tcp.dc._msdcs.nexatech.local</code> e encontra o DC instantaneamente.</p>
-                </div>
-              </div>
-            </section>
+  <span class="kicker">Onde estamos</span>
+  <h2>Antes e depois do ingresso no domínio</h2>
+  <table class="layers-table" style="margin-top:12px;">
+    <thead>
+      <tr><th>Aspecto</th><th>Antes (conta local)</th><th>Depois (conta de domínio)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Base de autenticação</strong></td><td>SAM local da própria estação.</td><td><code>ntds.dit</code> no DC01, compartilhado com o domínio.</td></tr>
+      <tr><td><strong>Login</strong></td><td><code>CLI01\aluno</code></td><td><code>NEXATECH\ana.financeiro</code> ou UPN <code>ana.financeiro@nexatech.local</code>.</td></tr>
+      <tr><td><strong>Controle</strong></td><td>Usuário criado máquina por máquina.</td><td>Conta única válida em qualquer estação ingressada.</td></tr>
+      <tr><td><strong>Políticas</strong></td><td>Sem GPO corporativa.</td><td>Preparado para receber GPOs do domínio.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Pré-requisito:</strong> o DC01 precisa estar ligado, com o domínio <code>nexatech.local</code> ativo e o serviço DNS respondendo. O ingresso não funciona se o cliente não localizar o controlador.</div>
+</section>
+
 <section class="slide">
-              <span class="kicker">Mecânica do Logon</span>
-              <h2>Logon Local vs. Logon no Domínio</h2>
-              <div class="grid cols-2" style="margin-top:14px;">
-                <div class="card">
-                  <h3>Logon Local</h3>
-                  <p>Sintaxe: <code>CLI01\aluno</code></p>
-                  <p>Autentica contra a base SAM (Security Account Manager) armazenada no disco local daquela estação específica.</p>
-                </div>
-                <div class="card highlight">
-                  <h3>Logon de Domínio</h3>
-                  <p>Sintaxe: <code>NEXATECH\aluno</code> ou <code>aluno@nexatech.local</code> (UPN)</p>
-                  <p>O cliente envia a requisição para o DC01, recebe o Ticket Kerberos e cria o perfil de usuário na máquina.</p>
-                </div>
-              </div>
-            </section>
+  <span class="kicker">Regra de ouro</span>
+  <h2>Sem o DNS do DC01, o domínio não é encontrado</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card danger">
+      <h3>Configuração errada</h3>
+      <p>DNS preferencial apontando para o roteador (<code>192.168.10.1</code>), para <code>8.8.8.8</code> ou obtido por DHCP sem o DC01.</p>
+      <p style="margin-top:8px;">O cliente pergunta quem é <code>nexatech.local</code> e recebe “domínio não encontrado”, mesmo com usuário e senha corretos.</p>
+    </div>
+    <div class="card highlight">
+      <h3>Configuração correta</h3>
+      <p>DNS preferencial obrigatoriamente <code>192.168.10.2</code>.</p>
+      <p style="margin-top:8px;">O cliente consulta o registro SRV <code>_ldap._tcp.dc._msdcs.nexatech.local</code> e localiza o DC01.</p>
+    </div>
+  </div>
+  <div class="flow" style="margin-top:14px;">
+    <div class="flow-step"><strong>1 · Cliente</strong>Precisa do IP do DC01.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2 · DNS</strong>Consulta <code>nexatech.local</code>.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3 · DC01</strong>Responde com o registro SRV.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4 · Join</strong>Autentica e cria a conta do computador.</div>
+  </div>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fechamento</span>
-              <h2>Conclusão da Aula 10</h2>
-              <ul class="clean">
-                <li>CLI01 ingressada com sucesso no domínio corporativo.</li>
-                <li>Na Aula 11 organizaremos a estrutura da empresa com Unidades Organizacionais (OUs) e Grupos.</li>
-              </ul>
-              <div class="next">
-                <span>Próxima Aula</span>
-                <strong>Aula 11 - Unidades Organizacionais, Grupos e Usuários</strong>
-                <p>Estruturação de departamentos (TI, Financeiro, RH), delegação e melhores práticas de governança.</p>
-              </div>
-            </section>
+  <span class="kicker">Endereçamento</span>
+  <h2>Valores reais da bancada</h2>
+  <table class="layers-table" style="margin-top:12px;">
+    <thead>
+      <tr><th>Máquina</th><th>Papel</th><th>IP</th><th>DNS preferencial</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>DC01</strong></td><td>AD DS + DNS</td><td><code>192.168.10.2</code></td><td><code>192.168.10.2</code></td></tr>
+      <tr><td><strong>CLI01 / CLI-FIN</strong></td><td>Cliente financeiro</td><td><code>192.168.10.100</code></td><td><code>192.168.10.2</code></td></tr>
+      <tr><td><strong>CLI02 / CLI-GER</strong></td><td>Cliente gerência</td><td><code>192.168.10.101</code></td><td><code>192.168.10.2</code></td></tr>
+      <tr><td><strong>CLI-SEC</strong> (bancada ampliada)</td><td>Cliente secretaria</td><td><code>192.168.10.102</code></td><td><code>192.168.10.2</code></td></tr>
+      <tr><td><strong>FW01 / pfSense</strong></td><td>Gateway da LAN</td><td><code>192.168.10.1</code></td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Máscara e gateway</h3>
+      <p>Máscara <code>255.255.255.0</code> (/24) e gateway <code>192.168.10.1</code>. O gateway é necessário para sair da rede interna, não para o ingresso no domínio.</p>
+    </div>
+    <div class="card warning">
+      <h3>Nomes das estações</h3>
+      <p>O guia usa <code>CLI01</code>/<code>CLI02</code>; o roteiro detalhado usa <code>CLI-FIN</code>/<code>CLI-GER</code>/<code>CLI-SEC</code>. Escolha um padrão e mantenha o mesmo nome no AD e no checklist.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Pré-verificação</span>
+  <h2>Testar conectividade e resolução antes do ingresso</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>No cliente, em CMD ou PowerShell</h3>
+      <div class="code-box">ping 192.168.10.2<br><br>nslookup nexatech.local<br><br>nslookup -type=SRV _ldap._tcp.dc._msdcs.nexatech.local<br><br>Test-NetConnection 192.168.10.2 -Port 389<br><br>Resolve-DnsName nexatech.local</div>
+    </div>
+    <div class="card highlight">
+      <h3>Resultado esperado</h3>
+      <ul>
+        <li><code>ping</code> responde com o IP do DC01.</li>
+        <li><code>nslookup nexatech.local</code> retorna <code>192.168.10.2</code>.</li>
+        <li>O registro SRV aponta para <code>dc01.nexatech.local</code>.</li>
+        <li>A porta LDAP <strong>389/TCP</strong> está acessível.</li>
+      </ul>
+      <p style="margin-top:8px;">Se o <code>nslookup</code> falhar, corrija o DNS antes de tentar o join.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Dica:</strong> use <code>ipconfig /flushdns</code> após alterar o DNS e confirme com <code>ipconfig /all</code> qual servidor está sendo consultado.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Ingresso pela interface</span>
+  <h2>Passo a passo com <code>sysdm.cpl</code></h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1</strong><code>Win + R</code> → <code>sysdm.cpl</code>.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2</strong>Aba <em>Nome do Computador</em> → <em>Alterar</em>.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3</strong>Selecionar <em>Domínio</em> e digitar <code>nexatech.local</code>.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4</strong>Autenticar e reiniciar.</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:6px;">
+    <div class="card">
+      <h3>Credencial de ingresso</h3>
+      <p><strong>Usuário:</strong> <code>NEXATECH\Administrador</code><br>
+         <strong>Senha:</strong> a senha do Administrador do DC01.</p>
+      <p style="margin-top:8px;">A conta usada precisa ter permissão para ingressar computadores no domínio — por padrão, administradores do domínio podem.</p>
+    </div>
+    <div class="card highlight">
+      <h3>Mensagem de sucesso</h3>
+      <p><strong>“Bem-vindo ao domínio nexatech.local.”</strong></p>
+      <p style="margin-top:8px;">O Windows avisará que é necessário reiniciar. Escolha <strong>Reiniciar Agora</strong> e só depois faça o logon de domínio.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Ingresso por PowerShell</span>
+  <h2>Automatizando o Domain Join</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Comando único</h3>
+      <div class="code-box">Add-Computer `<br>&nbsp;&nbsp;-DomainName "nexatech.local" `<br>&nbsp;&nbsp;-Credential (Get-Credential) `<br>&nbsp;&nbsp;-Restart -Force</div>
+      <p style="margin-top:8px;">Na janela de credenciais, informe <code>NEXATECH\Administrador</code> e a senha do domínio.</p>
+    </div>
+    <div class="card">
+      <h3>Conferir depois do reinício</h3>
+      <div class="code-box">Get-ComputerInfo | Select-Object CsName, CsDomain, CsDomainRole<br><br>nltest /dsgetdc:nexatech.local<br><br>nltest /sc_query:nexatech.local</div>
+      <p style="margin-top:8px;"><code>CsDomain</code> deve exibir <code>nexatech.local</code> e o canal seguro deve estar estabelecido.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Boa prática:</strong> valide primeiro em uma estação. Só depois repita o procedimento nas demais, mantendo o mesmo padrão de nome e documentação.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">No servidor</span>
+  <h2>A conta de computador no Active Directory</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Onde conferir</h3>
+      <ol style="color:var(--muted); line-height:1.7; font-size:.9rem; margin:6px 0 0; padding-left:20px;">
+        <li>No DC01, abrir <strong>Server Manager → Tools → Active Directory Users and Computers</strong> (<code>dsa.msc</code>).</li>
+        <li>Expandir <code>nexatech.local</code>.</li>
+        <li>Abrir a pasta <strong>Computers</strong>.</li>
+        <li>Confirmar <code>CLI01</code> e <code>CLI02</code> na lista.</li>
+      </ol>
+    </div>
+    <div class="card highlight">
+      <h3>O que o join criou</h3>
+      <ul>
+        <li>Um objeto de computador no AD.</li>
+        <li>Uma senha de máquina gerenciada automaticamente.</li>
+        <li>Um canal seguro entre a estação e o DC01.</li>
+        <li>Associação ao domínio para autenticação Kerberos.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Organização:</strong> nesta aula as contas ficam em <em>Computers</em>. Na Aula 11 elas serão movidas para a OU <code>NexaTech/Computadores</code>, onde poderão receber GPOs.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Primeiro logon</span>
+  <h2>Logon local x logon de domínio</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Logon local</h3>
+      <p><code>CLI01\aluno</code></p>
+      <p style="margin-top:6px;">Autentica contra a base SAM da própria estação. Funciona mesmo com o servidor desligado, mas não recebe políticas nem permissões do domínio.</p>
+    </div>
+    <div class="card highlight">
+      <h3>Logon de domínio</h3>
+      <p><code>NEXATECH\ana.financeiro</code><br><code>ana.financeiro@nexatech.local</code></p>
+      <p style="margin-top:6px;">Na tela de login, use <strong>Outro usuário</strong>. O DC01 valida a credencial via Kerberos e o Windows cria o perfil de domínio.</p>
+    </div>
+  </div>
+  <div class="code-box" style="margin-top:12px"><span class="comment"># No CMD/PowerShell do cliente, após o logon:</span><br>whoami /fqdn<br>echo %USERDOMAIN%<br>whoami /groups | findstr /i "GG_ Financeiro"<br><br><span class="comment"># Saída esperada:</span><br><span class="green">nexatech\ana.financeiro</span><br><span class="green">NEXATECH</span></div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Validação</span>
+  <h2>Matriz de testes e critério de aceite</h2>
+  <table class="layers-table" style="margin-top:10px;">
+    <thead>
+      <tr><th>Cliente</th><th>DNS</th><th>Ingresso</th><th>Logon de domínio</th><th>whoami /fqdn</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>CLI01 / CLI-FIN</strong><br><code>192.168.10.100</code></td><td><code>192.168.10.2</code></td><td><span style="color:#10b981;font-weight:bold;">OK</span></td><td><span style="color:#10b981;font-weight:bold;">OK</span></td><td><code>nexatech\usuario</code></td></tr>
+      <tr><td><strong>CLI02 / CLI-GER</strong><br><code>192.168.10.101</code></td><td><code>192.168.10.2</code></td><td><span style="color:#10b981;font-weight:bold;">OK</span></td><td><span style="color:#10b981;font-weight:bold;">OK</span></td><td><code>nexatech\usuario</code></td></tr>
+      <tr><td><strong>CLI-SEC</strong> (opcional)<br><code>192.168.10.102</code></td><td><code>192.168.10.2</code></td><td><span style="color:#10b981;font-weight:bold;">OK</span></td><td><span style="color:#10b981;font-weight:bold;">OK</span></td><td><code>nexatech\usuario</code></td></tr>
+    </tbody>
+  </table>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Evidências obrigatórias</h3>
+      <ul>
+        <li>Print da mensagem de boas-vindas ao domínio.</li>
+        <li>Print da conta do computador em <code>dsa.msc</code>.</li>
+        <li>Print do <code>whoami /fqdn</code> com domínio <code>nexatech</code>.</li>
+      </ul>
+    </div>
+    <div class="card warning">
+      <h3>Não confunda</h3>
+      <p>Ingressar no domínio não cria usuários nem grupos setoriais. Isso será feito na Aula 11, com OUs e grupos globais.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Troubleshooting</span>
+  <h2>Diagnóstico dos erros mais comuns</h2>
+  <table class="layers-table" style="margin-top:10px;">
+    <thead>
+      <tr><th>Sintoma</th><th>Causa provável</th><th>Ação</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>“Domínio não encontrado”</td><td>DNS do cliente não aponta para <code>192.168.10.2</code></td><td>Corrigir o DNS, <code>ipconfig /flushdns</code> e testar <code>nslookup</code>.</td></tr>
+      <tr><td>Falha de autenticação no join</td><td>Credencial sem permissão ou senha incorreta</td><td>Usar <code>NEXATECH\Administrador</code> e conferir a senha.</td></tr>
+      <tr><td>“O nome já existe na rede”</td><td>Conta de computador antiga com o mesmo nome</td><td>Remover a conta órfã no AD ou renomear a estação.</td></tr>
+      <tr><td>Erro de horário/Kerberos</td><td>Relógio do cliente muito diferente do DC01</td><td>Sincronizar com <code>w32tm /resync</code> e conferir o fuso.</td></tr>
+      <tr><td>Login cai em conta local</td><td>Usuário digitado sem o domínio</td><td>Usar <em>Outro usuário</em> e <code>NEXATECH\usuario</code>.</td></tr>
+      <tr><td><code>nltest</code> falha no canal seguro</td><td>Estação fora da rede ou conta de máquina inválida</td><td>Conferir <code>rede-nexatech</code> e reingressar a estação.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Diagnóstico rápido:</strong> <code>nltest /dsgetdc:nexatech.local</code> mostra qual DC o cliente encontrou; <code>gpresult /r</code> confirma se políticas do domínio já estão sendo aplicadas.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Fechamento</span>
+  <h2>Entrega da Aula 10 e próximos passos</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card highlight">
+      <h3>Checklist</h3>
+      <ul>
+        <li>DC01 ligado e DNS respondendo em <code>192.168.10.2</code>.</li>
+        <li>CLI01 (<code>.100</code>) e CLI02 (<code>.101</code>) ingressados.</li>
+        <li>Logon realizado com conta de domínio.</li>
+        <li>Contas de computador conferidas em <code>dsa.msc</code>.</li>
+        <li>Prints e saídas de <code>whoami /fqdn</code> registrados.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Boas práticas</h3>
+      <ul>
+        <li>Padronize nomes de estações antes do join.</li>
+        <li>Nunca use <code>8.8.8.8</code> como DNS de cliente do domínio.</li>
+        <li>Documente IP, nome e usuário de teste de cada máquina.</li>
+        <li>Tire snapshot após validar o ingresso.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="next">
+    <span>Próxima Aula</span>
+    <strong>Aula 11 - Unidades Organizacionais, Grupos e Usuários</strong>
+    <p>Com os clientes autenticando, vamos organizar as contas em OUs, criar os grupos globais por setor e delegar a redefinição de senhas ao suporte de TI.</p>
+  </div>
+</section>
+
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

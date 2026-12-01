@@ -108,6 +108,37 @@
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
   .code-box span.orange { color: var(--accent-3); }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
+  }
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
+  }
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
 
   /* Tabela de Comparação de Camadas */
   .layers-table {
@@ -170,23 +201,241 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 24</div>
-  <div id="counter">1 / 2</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
 <section class="slide active">
               <span class="kicker">UC7 · Bloco 4 · Aula 24</span>
-              <h1>DHCP no Linux (ISC-DHCP / Kea)</h1>
-              <p class="lead">Entenda como espelhar o serviço de distribuição dinâmica de IP no Linux com arquivos de configuração <code>dhcpd.conf</code>.</p>
-              <div class="meta-row"><span class="pill">Carga: 3 horas</span><span class="pill">Linux Networking</span></div>
+              <h1>DHCP no Linux</h1>
+              <p class="lead">Instale e configure o <code>isc-dhcp-server</code> no APP01 para atender a LAN <code>192.168.10.0/24</code>, com faixa, gateway, DNS e reservas.</p>
+              <div class="meta-row">
+                <span class="pill">Carga: 3 horas</span>
+                <span class="pill">isc-dhcp-server</span>
+                <span class="pill">rede-nexatech</span>
+                <span class="pill">DORA</span>
+              </div>
               <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
             </section>
+
+<section class="slide">
+              <span class="kicker">Conceito</span>
+              <h2>Como o cliente recebe um IP</h2>
+              <div class="flow">
+                <div class="flow-step"><strong>D</strong>Discover: cliente procura DHCP</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>O</strong>Offer: servidor propõe um IP</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>R</strong>Request: cliente pede a oferta</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>A</strong>Ack: servidor confirma</div>
+              </div>
+              <div class="grid cols-2" style="margin-top:8px;">
+                <div class="card">
+                  <h3>O que o DHCP entrega</h3>
+                  <p>Endereço IP, máscara, gateway padrão, servidores DNS e tempo de concessão (<em>lease</em>).</p>
+                </div>
+                <div class="card highlight">
+                  <h3>Por que importa na NexaTech</h3>
+                  <p>CLI01 e CLI02 precisam de configuração automática sem conflito com o DHCP que já existe no DC01.</p>
+                </div>
+              </div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Escolha da ferramenta</span>
+              <h2>ISC DHCP ou Kea?</h2>
+              <table class="layers-table">
+                <thead>
+                  <tr><th>Critério</th><th>isc-dhcp-server</th><th>Kea DHCP</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Configuração</td><td>Texto em <code>dhcpd.conf</code></td><td>JSON estruturado</td></tr>
+                  <tr><td>Curva de aprendizado</td><td>Menor, muito material</td><td>Maior, modelo mais moderno</td></tr>
+                  <tr><td>Status no Ubuntu 24.04</td><td>Disponível e amplamente usado</td><td>Recomendado para novos projetos</td></tr>
+                  <tr><td>Uso nesta aula</td><td><strong>Escolhido para o laboratório</strong></td><td>Comparação conceitual</td></tr>
+                </tbody>
+              </table>
+              <div class="note"><strong>Foco:</strong> o laboratório usa o <code>isc-dhcp-server</code> pela aderência ao <code>dhcpd.conf</code> e à comparação com o DHCP do Windows Server.</div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Instalação</span>
+              <h2>Instalar e apontar a interface</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>No APP01</h3>
+                  <div class="code-box">
+                    sudo apt update<br>
+                    sudo apt install -y isc-dhcp-server<br><br>
+                    systemctl status isc-dhcp-server<br>
+                    ip -br address
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>Interface de escuta</h3>
+                  <div class="code-box">
+                    <span class="comment"># /etc/default/isc-dhcp-server</span><br>
+                    INTERFACESv4="enp0s8"<br>
+                    INTERFACESv6=""<br><br>
+                    <span class="comment"># enp0s8 = rede interna rede-nexatech</span>
+                  </div>
+                </div>
+              </div>
+              <p class="small">Não use a interface NAT (<code>enp0s3</code>) para servir DHCP à rede interna. Confirme o nome com <code>ip -br address</code>.</p>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Configuração global</span>
+              <h2>O topo do dhcpd.conf</h2>
+              <div class="code-box">
+                <span class="comment"># /etc/dhcp/dhcpd.conf</span><br>
+                option domain-name "nexatech.local";<br>
+                option domain-name-servers <span class="green">192.168.10.2</span>;<br>
+                default-lease-time 600;<br>
+                max-lease-time 7200;<br>
+                authoritative;<br><br>
+                <span class="comment"># Não atualizar DNS dinamicamente neste laboratório</span><br>
+                ddns-update-style none;
+              </div>
+              <div class="note"><strong>DNS:</strong> o servidor de nomes da rede é o DC01 (<code>192.168.10.2</code>). Apontar o cliente para outro DNS quebra a resolução do domínio.</div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Escopo</span>
+              <h2>A sub-rede 192.168.10.0/24</h2>
+              <div class="code-box">
+                subnet 192.168.10.0 netmask 255.255.255.0 {<br>
+                &nbsp;&nbsp;range <span class="green">192.168.10.110</span> <span class="green">192.168.10.200</span>;<br>
+                &nbsp;&nbsp;option routers <span class="orange">192.168.10.1</span>;<br>
+                &nbsp;&nbsp;option subnet-mask 255.255.255.0;<br>
+                &nbsp;&nbsp;option broadcast-address 192.168.10.255;<br>
+                &nbsp;&nbsp;option domain-name-servers 192.168.10.2;<br>
+                &nbsp;&nbsp;default-lease-time 600;<br>
+                &nbsp;&nbsp;max-lease-time 7200;<br>
+                }
+              </div>
+              <p class="small">Gateway <code>192.168.10.1</code> (FW01) · DNS <code>192.168.10.2</code> (DC01) · faixa dinâmica <code>.110</code> a <code>.200</code>, fora dos IPs fixos <code>.20</code> e <code>.30</code>.</p>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Reservas</span>
+              <h2>IP fixo por MAC address</h2>
+              <div class="code-box">
+                <span class="comment"># Reserva para o CLI01 fora da faixa dinâmica</span><br>
+                host cli01 {<br>
+                &nbsp;&nbsp;hardware ethernet <span class="green">08:00:27:AA:BB:01</span>;<br>
+                &nbsp;&nbsp;fixed-address <span class="green">192.168.10.100</span>;<br>
+                }<br><br>
+                <span class="comment"># Reserva para o CLI02</span><br>
+                host cli02 {<br>
+                &nbsp;&nbsp;hardware ethernet <span class="green">08:00:27:AA:BB:02</span>;<br>
+                &nbsp;&nbsp;fixed-address <span class="green">192.168.10.101</span>;<br>
+                }
+              </div>
+              <p class="small">Descubra o MAC no cliente com <code>ipconfig /all</code>. Substitua os valores de exemplo pelo MAC real de cada VM.</p>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Convivência</span>
+              <h2>Dois DHCP na mesma rede?</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card danger">
+                  <h3>Risco real</h3>
+                  <p>DC01 e APP01 distribuindo IPs no mesmo segmento podem entregar gateway ou DNS diferentes e derrubar a rede.</p>
+                </div>
+                <div class="card highlight">
+                  <h3>Regra do laboratório</h3>
+                  <p>O DHCP oficial da NexaTech é o do DC01. O serviço Linux é espelhado para estudo e deve ser desativado ao final da prática.</p>
+                </div>
+              </div>
+              <div class="code-box">
+                <span class="comment"># Encerrar e desabilitar após os testes</span><br>
+                sudo systemctl stop isc-dhcp-server<br>
+                sudo systemctl disable isc-dhcp-server<br>
+                systemctl is-active isc-dhcp-server
+              </div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Laboratório</span>
+              <h2>Sequência prática da aula</h2>
+              <div class="flow">
+                <div class="flow-step"><strong>Etapa 1</strong>Instalar no APP01</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 2</strong>Configurar 192.168.10.0/24</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 3</strong>Definir faixa, gateway e DNS</div>
+              </div>
+              <div class="flow">
+                <div class="flow-step"><strong>Etapa 4</strong>Iniciar e habilitar o serviço</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 5</strong>Testar em CLI01/CLI02</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 6</strong>Registrar logs e desativar</div>
+              </div>
+              <div class="code-box">
+                sudo dhcpd -t -cf /etc/dhcp/dhcpd.conf<br>
+                sudo systemctl restart isc-dhcp-server<br>
+                sudo systemctl enable isc-dhcp-server<br>
+                journalctl -u isc-dhcp-server --no-pager
+              </div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Validação</span>
+              <h2>Concessão e logs</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>No servidor APP01</h3>
+                  <div class="code-box">
+                    sudo systemctl status isc-dhcp-server<br>
+                    journalctl -u isc-dhcp-server -f<br><br>
+                    <span class="comment"># Concessões registradas</span><br>
+                    sudo cat /var/lib/dhcp/dhcpd.leases
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>No cliente Windows</h3>
+                  <div class="code-box">
+                    ipconfig /release<br>
+                    ipconfig /renew<br>
+                    ipconfig /all<br><br>
+                    <span class="comment"># Esperado: IP .110-.200, gateway .1</span>
+                  </div>
+                </div>
+              </div>
+              <p class="small">Confirme no log o MAC, o IP concedido e o horário. Anexe a saída de <code>ipconfig /all</code> como evidência da concessão.</p>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Troubleshooting</span>
+              <h2>Cliente não recebe IP</h2>
+              <table class="layers-table">
+                <thead>
+                  <tr><th>Sintoma</th><th>Causa provável</th><th>Solução</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Serviço não inicia</td><td>Erro de sintaxe no <code>dhcpd.conf</code></td><td>Rodar <code>dhcpd -t</code> e corrigir a linha indicada</td></tr>
+                  <tr><td>Nenhuma concessão</td><td>Interface errada em <code>INTERFACESv4</code></td><td>Conferir <code>enp0s8</code> e reiniciar o serviço</td></tr>
+                  <tr><td>Cliente pega IP do DC01</td><td>Dois servidores DHCP ativos</td><td>Desativar o serviço Linux durante a comparação</td></tr>
+                  <tr><td>IP sem internet</td><td>Gateway ou DNS incorretos no escopo</td><td>Revisar <code>option routers</code> e <code>domain-name-servers</code></td></tr>
+                  <tr><td>Reserva não aplica</td><td>MAC digitado errado</td><td>Copiar o MAC real do <code>ipconfig /all</code></td></tr>
+                </tbody>
+              </table>
+            </section>
+
 <section class="slide">
               <span class="kicker">Fechamento</span>
-              <h2>Conclusão da Aula 24</h2>
+              <h2>Boas práticas e próxima aula</h2>
+              <div class="grid cols-3" style="margin-top:10px;">
+                <div class="card"><span class="card-num">01</span><h3>Planeje a faixa</h3><p>Separe IPs fixos, faixa dinâmica e reservas antes de ligar o serviço.</p></div>
+                <div class="card"><span class="card-num">02</span><h3>Um DHCP por rede</h3><p>Evite escopos concorrentes; combine qual servidor fica ativo.</p></div>
+                <div class="card"><span class="card-num">03</span><h3>Documente</h3><p>Guarde o <code>dhcpd.conf</code> comentado, logs e a evidência do cliente.</p></div>
+              </div>
               <div class="next">
                 <span>Próxima Aula</span>
                 <strong>Aula 25 - DNS no Linux com BIND9</strong>
-                <p>Zonas autoritativas, named.conf e espelhamento do serviço de nomes no ecossistema open-source.</p>
+                <p>Zonas autoritativas, <code>named.conf</code> e o espelhamento do serviço de nomes no Ubuntu Server.</p>
               </div>
             </section>
 </main>

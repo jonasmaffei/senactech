@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aula 08 - Replicação Prática do Desafio: Windows Server e Clientes | UC7</title>
+<title>Aula 08 - Instalação e Configuração Inicial do Windows Server | UC7</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -144,6 +144,42 @@
     font-family: monospace; color: var(--accent-2); flex: 1;
   }
 
+  .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .card li { margin-bottom: 4px; }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
+  .layers-table td { vertical-align: top; }
+  .layers-table td code { white-space: nowrap; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
+  }
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
+  }
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
+
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
   }
@@ -170,81 +206,286 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 08</div>
-  <div id="counter">1 / 5</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
+
 <section class="slide active">
-              <span class="kicker">UC7 · Aula 08</span>
-              <h1>Replicação do Desafio: Windows Server e Clientes</h1>
-              <p class="lead">Aula prática de replicação e consolidação total: coloque o servidor <code>SRV-ARQUIVOS</code> no ar e valide o acesso dos 3 clientes setoriais na rede interna.</p>
-              <div class="meta-row">
-                <span class="pill">Carga: 3 horas</span>
-                <span class="pill">Desafio Prático</span>
-                <span class="pill">Auditoria de Acesso</span>
-              </div>
-              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-            </section>
+  <span class="kicker">UC7 · Bloco 2 · Aula 08</span>
+  <h1>Instalação e Configuração Inicial do Windows Server</h1>
+  <p class="lead">Monte o <strong>DC01</strong> do zero: Windows Server, nome padronizado, IP fixo <code>192.168.10.2</code>, atualizações e administração remota. Esta é a base que receberá o Active Directory na próxima aula.</p>
+  <div class="meta-row">
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">Windows Server 2022/2025</span>
+    <span class="pill">rede-nexatech</span>
+    <span class="pill">DC01 · 192.168.10.2</span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight"><span class="card-num">01</span><h3>Base do domínio</h3><p>Um servidor com nome, rede e DNS definidos é pré-requisito para promover o AD DS.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Rede previsível</h3><p>IP estático e gateway corretos evitam falhas de autenticação e de resolução de nomes.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Gestão remota</h3><p>WinRM, RSAT e Windows Admin Center permitem administrar o servidor sem console local.</p></div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Checklist de Execução</span>
-              <h2>Etapas do Desafio de Hoje</h2>
-              <ol class="steps" style="font-size:.95rem; line-height:1.7;">
-                <li><strong>VM do Servidor:</strong> Criar VM <code>SRV-ARQUIVOS</code>, instalar Windows Server, rede interna e IP <code>192.168.10.2/24</code>.</li>
-                <li><strong>Partição DADOS:</strong> Diminuir volume C: e formatar unidade <code>D:</code> (5 GB NTFS).</li>
-                <li><strong>Identidades:</strong> Criar os grupos <code>G_Financeiro</code>, <code>G_Gerencia</code>, <code>G_Secretaria</code> e seus respectivos usuários.</li>
-                <li><strong>Estrutura de Pastas:</strong> Criar <code>D:\Compartilhamento\[Setor]</code> e aplicar permissões NTFS e de Compartilhamento exclusivas.</li>
-                <li><strong>Firewall de Laboratório:</strong> Desativar temporariamente o firewall via PowerShell para liberar tráfego SMB.</li>
-                <li><strong>3 VMs Clientes:</strong> Configurar <code>CLI-FIN</code>, <code>CLI-GER</code> e <code>CLI-SEC</code> com IPs na rede <code>192.168.10.0/24</code>.</li>
-              </ol>
-            </section>
+  <span class="kicker">Cenário da NexaTech</span>
+  <h2>Por que a instalação precisa sair do padrão de fábrica?</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card highlight">
+      <h3>O que o DC01 será</h3>
+      <ul>
+        <li><strong>Controlador de domínio</strong> do domínio <code>nexatech.local</code> (Aula 09).</li>
+        <li><strong>Servidor DNS</strong> oficial da rede interna.</li>
+        <li>Base para DHCP, compartilhamentos e GPOs nas próximas aulas.</li>
+      </ul>
+    </div>
+    <div class="card warning">
+      <h3>Riscos de aceitar o padrão</h3>
+      <ul>
+        <li>Nome aleatório, IP por DHCP e fuso horário errado.</li>
+        <li>DNS apontando para a internet, quebrando o futuro domínio.</li>
+        <li>Sem atualizações e sem administração remota, o suporte fica limitado ao console da VM.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Decisão da aula:</strong> o DC01 terá nome fixo, IP <code>192.168.10.2/24</code>, gateway <code>192.168.10.1</code> (FW01/pfSense) e DNS preferencial nele mesmo. Os clientes <code>192.168.10.100</code> e <code>192.168.10.101</code> entram no domínio na Aula 10.</div>
+</section>
+
 <section class="slide">
-              <span class="kicker">Comandos Rápidos de Apoio</span>
-              <h2>Comandos PowerShell para Acelerar a Bancada</h2>
-              <div class="grid cols-2" style="margin-top:12px;">
-                <div class="card">
-                  <h3>Desativar Firewall do Servidor (Laboratório)</h3>
-                  <div class="code-box">
-                    <span class="comment"># Desativar nos 3 perfis para liberar SMB:</span><br>
-                    Set-NetFirewallProfile -Profile Domain,Private,Public -Enabled False
-                  </div>
-                </div>
-                <div class="card">
-                  <h3>Fixar IP Estático via PowerShell</h3>
-                  <div class="code-box">
-                    <span class="comment"># No Servidor SRV-ARQUIVOS:</span><br>
-                    New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.10.2 -PrefixLength 24
-                  </div>
-                </div>
-              </div>
-            </section>
+  <span class="kicker">Edições e modos</span>
+  <h2>Standard ou Datacenter? Desktop Experience ou Server Core?</h2>
+  <table class="layers-table" style="margin-top:12px;">
+    <thead>
+      <tr><th>Escolha</th><th>Característica</th><th>Quando usar no laboratório</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Standard</strong></td><td>Até 2 VMs Windows Server por licença; recursos essenciais de AD, DNS, DHCP e arquivos.</td><td><strong>Recomendada</strong> para o DC01 da NexaTech.</td></tr>
+      <tr><td><strong>Datacenter</strong></td><td>Virtualização ilimitada, Storage Spaces Direct e recursos avançados.</td><td>Excessiva para uma única VM de laboratório.</td></tr>
+      <tr><td><strong>Desktop Experience</strong></td><td>Interface gráfica completa, ideal para aprender os consoles.</td><td><strong>Usar nesta aula</strong>, pela necessidade de explorar as janelas.</td></tr>
+      <tr><td><strong>Server Core</strong></td><td>Sem interface gráfica; menor superfície de ataque e menos atualizações.</td><td>Boa escolha em produção; administração por PowerShell e remota.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Licenciamento:</strong> além da licença do servidor, usuários e dispositivos precisam de <strong>CALs</strong>. Em avaliação, o Windows Server funciona por tempo limitado; registre a edição e o prazo no checklist.</div>
+</section>
+
 <section class="slide">
-              <span class="kicker">Matriz de Testes</span>
-              <h2>Matriz de Validação Cruzada (Critério de Aceite)</h2>
-              <p class="lead">Para ser considerado APROVADO, cada máquina cliente deve cumprir a seguinte matriz de testes:</p>
-              <table class="layers-table" style="margin-top:10px;">
-                <thead>
-                  <tr><th>Cliente / Usuário Logado</th><th>Tentativa de Acesso ao Financeiro</th><th>Tentativa de Acesso à Gerência</th><th>Tentativa de Acesso à Secretaria</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>CLI-FIN (financeiro)</strong></td><td style="color:#10b981; font-weight:bold;">ACESSO PERMITIDO (Leitura e Escrita)</td><td style="color:#ef4444; font-weight:bold;">ACESSO NEGADO</td><td style="color:#ef4444; font-weight:bold;">ACESSO NEGADO</td></tr>
-                  <tr><td><strong>CLI-GER (gerencia)</strong></td><td style="color:#ef4444; font-weight:bold;">ACESSO NEGADO</td><td style="color:#10b981; font-weight:bold;">ACESSO PERMITIDO (Leitura e Escrita)</td><td style="color:#ef4444; font-weight:bold;">ACESSO NEGADO</td></tr>
-                  <tr><td><strong>CLI-SEC (secretaria)</strong></td><td style="color:#ef4444; font-weight:bold;">ACESSO NEGADO</td><td style="color:#ef4444; font-weight:bold;">ACESSO NEGADO</td><td style="color:#10b981; font-weight:bold;">ACESSO PERMITIDO (Leitura e Escrita)</td></tr>
-                </tbody>
-              </table>
-              <p class="hint" style="margin-top:10px;">Tire print das telas de sucesso e das telas de 'Acesso Negado' para comprovar o isolamento de segurança.</p>
-            </section>
+  <span class="kicker">Requisitos</span>
+  <h2>Hardware, virtualização e rede da VM</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Configuração da VM DC01</h3>
+      <table class="layers-table">
+        <tbody>
+          <tr><td>Memória</td><td><strong>4 GB</strong></td></tr>
+          <tr><td>vCPU</td><td><strong>2</strong></td></tr>
+          <tr><td>Disco</td><td><strong>60 GB</strong> (VDI, alocação dinâmica)</td></tr>
+          <tr><td>Sistema</td><td>Windows Server 2022/2025</td></tr>
+          <tr><td>Rede</td><td>2 adaptadores: NAT + Rede Interna <code>rede-nexatech</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Pré-requisitos do host</h3>
+      <ul>
+        <li>VirtualBox <strong>7.0 ou superior</strong>.</li>
+        <li><strong>VT-x/AMD-V</strong> habilitada na BIOS/UEFI.</li>
+        <li>Host com <strong>16 GB de RAM</strong> recomendados (8 GB mínimo).</li>
+        <li>Espaço livre suficiente para a ISO e o disco virtual.</li>
+      </ul>
+      <div class="code-box">VBoxManage --version<br><span class="comment"># confirmar a versão do VirtualBox</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fechamento</span>
-              <h2>Entrega do Desafio</h2>
-              <ul class="check">
-                <li>Demonstrar para o professor a máquina servidora com a partição D: e pastas configuradas.</li>
-                <li>Realizar os testes de login e mapeamento a partir dos clientes demonstrando a matriz de permissões.</li>
-              </ul>
-              <div class="next">
-                <span>Próximas Aulas</span>
-                <strong>Evolução para Controlador de Domínio (Active Directory)</strong>
-                <p>Nas próximas aulas, transformaremos este servidor em um Domain Controller oficial com DNS integrado e ingresso formal de computadores no domínio.</p>
-              </div>
-            </section>
+  <span class="kicker">Preparação</span>
+  <h2>Antes de ligar a VM: snapshot e rede interna</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1 · Verificar</strong>VMs da UC desligadas ou com snapshot.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2 · Rede</strong>Adaptador 2 em Rede Interna <code>rede-nexatech</code>.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3 · ISO</strong>Anexar a ISO do Windows Server.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4 · Baseline</strong>Registrar o estado atual antes de alterar.</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:6px;">
+    <div class="card">
+      <h3>Snapshot de segurança</h3>
+      <div class="code-box">VBoxManage list vms<br>VBoxManage list runningvms<br>VBoxManage snapshot "DC01" take "baseline-aula08"<br><span class="comment"># restaurar se a instalação falhar:</span><br>VBoxManage snapshot "DC01" restore "baseline-aula08"</div>
+    </div>
+    <div class="card warning">
+      <h3>Atenção ao nome da rede</h3>
+      <p>Todas as VMs precisam usar exatamente <code>rede-nexatech</code>. Nomes diferentes criam segmentos isolados e as máquinas não se enxergam.</p>
+      <p style="margin-top:8px;">A rede interna não fornece internet sozinha; o adaptador NAT é usado para atualizações.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Instalação</span>
+  <h2>Passo a passo dentro do instalador</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <ol style="color:var(--muted); line-height:1.7; font-size:.9rem; margin:6px 0 0; padding-left:20px;">
+        <li>Iniciar a VM com a ISO anexada.</li>
+        <li>Escolher idioma, formato de hora e teclado <strong>pt-BR</strong>.</li>
+        <li>Clicar em <strong>Install now</strong>.</li>
+        <li>Selecionar <strong>Windows Server Standard</strong> com <strong>Desktop Experience</strong>.</li>
+        <li>Aceitar os termos de licença.</li>
+        <li>Escolher <strong>Custom: Install Windows only (advanced)</strong>.</li>
+        <li>Selecionar o disco de 60 GB e iniciar a instalação.</li>
+        <li>Definir a senha do <strong>Administrador</strong> e aguardar o primeiro logon.</li>
+      </ol>
+    </div>
+    <div class="card danger">
+      <h3>Erros comuns nesta etapa</h3>
+      <ul>
+        <li>Escolher <em>Upgrade</em> em vez de instalação personalizada.</li>
+        <li>Selecionar a edição <strong>Core</strong> sem planejar a administração por PowerShell.</li>
+        <li>Deixar a VM sem o adaptador de Rede Interna.</li>
+        <li>Anotar a senha apenas mentalmente: registre-a no caderno local, nunca no Git.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Evidência:</strong> fotografe a tela de seleção da edição e a conclusão da instalação. Esses prints entram no checklist da atividade.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Pós-instalação</span>
+  <h2>Nome, fuso horário e rede estática</h2>
+  <table class="layers-table" style="margin-top:12px;">
+    <thead>
+      <tr><th>Configuração</th><th>Valor no laboratório</th><th>Onde ajustar</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Nome do computador</strong></td><td><code>DC01</code></td><td><code>sysdm.cpl</code> → Alterar</td></tr>
+      <tr><td><strong>Fuso horário</strong></td><td>(UTC-03:00) Brasília</td><td><code>timedate.cpl</code></td></tr>
+      <tr><td><strong>Endereço IP</strong></td><td><code>192.168.10.2</code></td><td><code>ncpa.cpl</code> → IPv4</td></tr>
+      <tr><td><strong>Máscara</strong></td><td><code>255.255.255.0</code> (/24)</td><td>Propriedades do IPv4</td></tr>
+      <tr><td><strong>Gateway</strong></td><td><code>192.168.10.1</code> (FW01)</td><td>Propriedades do IPv4</td></tr>
+      <tr><td><strong>DNS preferencial</strong></td><td><code>192.168.10.2</code></td><td>Propriedades do IPv4</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Por que o DNS aponta para o próprio servidor?</strong> Na Aula 09 o DC01 receberá a zona DNS do domínio. Apontar para um DNS externo impediria a resolução de <code>nexatech.local</code>.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Automação</span>
+  <h2>Configuração via PowerShell</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Executar como Administrador</h3>
+      <div class="code-box"><span class="comment"># 1. Renomear o servidor</span><br>Rename-Computer -NewName "DC01" -Restart<br><br><span class="comment"># 2. Fixar IP, máscara e gateway</span><br>New-NetIPAddress -InterfaceAlias "Ethernet" `<br>&nbsp;&nbsp;-IPAddress 192.168.10.2 -PrefixLength 24 `<br>&nbsp;&nbsp;-DefaultGateway 192.168.10.1<br><br><span class="comment"># 3. Apontar o DNS para o próprio DC01</span><br>Set-DnsClientServerAddress -InterfaceAlias "Ethernet" `<br>&nbsp;&nbsp;-ServerAddresses 192.168.10.2<br><br><span class="comment"># 4. Fuso horário de Brasília</span><br>Set-TimeZone -Id "E. South America Standard Time"</div>
+    </div>
+    <div class="card highlight">
+      <h3>Depois de aplicar</h3>
+      <ul>
+        <li>Reiniciar para efetivar o novo nome.</li>
+        <li>Conferir o nome do adaptador com <code>Get-NetAdapter</code>; ajuste <em>Ethernet</em> se necessário.</li>
+        <li>Validar IP, gateway e DNS com <code>Get-NetIPConfiguration</code>.</li>
+        <li>Registrar os comandos e as saídas no checklist.</li>
+      </ul>
+      <p style="margin-top:8px;">A interface gráfica produz o mesmo resultado; o PowerShell apenas torna a configuração repetível e documentável.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Servidor pronto para uso</span>
+  <h2>Atualizações, ativação e administração remota</h2>
+  <div class="grid cols-3" style="margin-top:12px;">
+    <div class="card">
+      <h3>Windows Update</h3>
+      <p>Execute <strong>Settings → Windows Update → Check for updates</strong>. Instale os patches e reinicie quantas vezes forem necessárias.</p>
+      <p style="margin-top:6px;">Em laboratório, o adaptador NAT fornece a internet.</p>
+    </div>
+    <div class="card">
+      <h3>Ativação</h3>
+      <p>Confirme em <strong>Settings → System → Activation</strong>. Em ambiente de avaliação, registre a data de expiração no checklist.</p>
+      <div class="code-box">slmgr /xpr</div>
+    </div>
+    <div class="card">
+      <h3>Administração remota</h3>
+      <p>Habilite o WinRM/PowerShell Remoting e as regras de firewall necessárias.</p>
+      <div class="code-box">Enable-PSRemoting -Force<br>Test-WSMan DC01</div>
+    </div>
+  </div>
+  <div class="note"><strong>Não promova o AD DS ainda:</strong> a instalação da função e a criação da floresta <code>nexatech.local</code> são o tema da Aula 09. Nesta aula, o DC01 apenas precisa estar estável, atualizado e acessível.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Testes e evidências</span>
+  <h2>Validar antes de seguir para o Active Directory</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Comandos de verificação</h3>
+      <div class="code-box">hostname<br><span class="comment"># deve retornar DC01</span><br><br>ipconfig /all<br><span class="comment"># IP 192.168.10.2, gateway .1 e DNS .2</span><br><br>ping 192.168.10.1<br><span class="comment"># gateway responde (se o FW01 estiver ligado)</span><br><br>Get-NetIPConfiguration<br>Get-TimeZone<br>Test-WSMan DC01</div>
+    </div>
+    <div class="card highlight">
+      <h3>Critérios de aceite</h3>
+      <ul>
+        <li>Hostname <code>DC01</code> após reiniciar.</li>
+        <li>IP fixo <code>192.168.10.2/24</code>, sem APIPA.</li>
+        <li>DNS preferencial <code>192.168.10.2</code>.</li>
+        <li>Fuso horário de Brasília aplicado.</li>
+        <li>Windows Update sem pendências críticas.</li>
+        <li>WinRM respondendo ao teste remoto.</li>
+      </ul>
+      <p style="margin-top:8px;">Tire um novo snapshot: <code>baseline-dc01-instalado</code>.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:8px;">Registre prints de cada item. O checklist da atividade será cobrado no projeto integrador.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Troubleshooting</span>
+  <h2>Problemas comuns na instalação e configuração</h2>
+  <table class="layers-table" style="margin-top:10px;">
+    <thead>
+      <tr><th>Sintoma</th><th>Causa provável</th><th>Solução</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>VM não inicia</td><td>Virtualização desabilitada</td><td>Habilitar VT-x/AMD-V na BIOS/UEFI.</td></tr>
+      <tr><td>VMs não se enxergam</td><td>Redes internas com nomes diferentes</td><td>Conferir <code>rede-nexatech</code> em todas as VMs.</td></tr>
+      <tr><td>IP começa com 169.254</td><td>DHCP ausente ou cabo virtual desconectado</td><td>Configurar IP estático e conferir o adaptador.</td></tr>
+      <tr><td>Nome antigo após renomear</td><td>Reinicialização pendente</td><td>Reiniciar e conferir com <code>hostname</code>.</td></tr>
+      <tr><td>Falha ao ativar</td><td>Sem internet ou chave incorreta</td><td>Usar o adaptador NAT e conferir a edição/chave.</td></tr>
+      <tr><td><code>Test-WSMan</code> falha</td><td>WinRM desabilitado ou firewall bloqueando</td><td>Executar <code>Enable-PSRemoting -Force</code> e revisar a regra.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Em produção:</strong> não desative o firewall por completo. Libere apenas as portas necessárias e documente a exceção, ao contrário do atalho frequentemente usado em laboratório.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Fechamento</span>
+  <h2>Entrega da Aula 08</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card highlight">
+      <h3>Checklist de instalação</h3>
+      <ul>
+        <li>VM <code>DC01</code> criada e documentada.</li>
+        <li>Windows Server Standard com Desktop Experience.</li>
+        <li>Nome, fuso horário, IP <code>192.168.10.2</code> e DNS definidos.</li>
+        <li>Atualizações e ativação verificadas.</li>
+        <li>WinRM/PowerShell Remoting testado.</li>
+        <li>Prints e saídas de comando anexados.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pergunta de reflexão</h3>
+      <p>Por que o <strong>Server Core</strong> é preferível em muitos servidores de produção, mesmo sendo menos visual?</p>
+      <p style="margin-top:8px;">Pense em superfície de ataque, quantidade de atualizações, consumo de recursos e automação por PowerShell.</p>
+    </div>
+  </div>
+  <div class="next">
+    <span>Próxima Aula</span>
+    <strong>Aula 09 - Active Directory Domain Services</strong>
+    <p>Com o DC01 instalado e com rede definida, vamos instalar o AD DS, criar a floresta <code>nexatech.local</code> e preparar a estrutura organizacional da NexaTech.</p>
+  </div>
+</section>
+
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

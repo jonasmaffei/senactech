@@ -108,6 +108,37 @@
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
   .code-box span.orange { color: var(--accent-3); }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
+  }
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
+  }
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
 
   /* Tabela de Comparação de Camadas */
   .layers-table {
@@ -170,55 +201,260 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 21</div>
-  <div id="counter">1 / 3</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
 <section class="slide active">
               <span class="kicker">UC7 · Bloco 4 · Aula 21</span>
-              <h1>Administração de Sistemas Linux & Systemd</h1>
-              <p class="lead">Aprenda a controlar daemons de sistema, gerenciar pacotes via APT e monitorar consumo de hardware pelo terminal.</p>
+              <h1>Administração e operação do Linux</h1>
+              <p class="lead">Crie rotinas para saber o que está rodando no servidor, quanto disco resta, o que falhou e como agendar tarefas.</p>
               <div class="meta-row">
                 <span class="pill">Carga: 3 horas</span>
-                <span class="pill">systemd & APT</span>
-                <span class="pill">Operação CLI</span>
+                <span class="pill">APT e systemd</span>
+                <span class="pill">Processos e disco</span>
+                <span class="pill">Logs e timers</span>
               </div>
               <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
             </section>
+
 <section class="slide">
-              <span class="kicker">Controle de Serviços</span>
-              <h2>O Init System: Systemctl e Journalctl</h2>
-              <p class="lead">O systemd é o gerenciador de inicialização e serviços padrão do Linux moderno:</p>
+              <span class="kicker">Contexto</span>
+              <h2>Do servidor instalado ao servidor operado</h2>
+              <p class="lead">Na Aula 20 o Ubuntu Server ficou pronto. Agora a NexaTech precisa de um <strong>runbook</strong>: procedimentos repetíveis para operar APP01 e DB01.</p>
+              <div class="grid cols-4" style="margin-top:14px;">
+                <div class="card"><span class="card-num">01</span><h3>Pacotes</h3><p>O que está instalado e atualizado.</p></div>
+                <div class="card"><span class="card-num">02</span><h3>Serviços</h3><p>O que sobe no boot e o que falhou.</p></div>
+                <div class="card"><span class="card-num">03</span><h3>Recursos</h3><p>Processos, memória e disco livre.</p></div>
+                <div class="card"><span class="card-num">04</span><h3>Rotinas</h3><p>Logs e tarefas agendadas.</p></div>
+              </div>
+              <div class="note"><strong>Runbook:</strong> documento com comandos, horários, responsáveis e o que fazer quando algo falha. É a entrega desta aula.</div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Pacotes</span>
+              <h2>APT: atualizar, instalar e remover</h2>
               <div class="grid cols-2" style="margin-top:14px;">
                 <div class="card">
-                  <h3>Comandos de Gerenciamento</h3>
+                  <h3>Rotina de atualização</h3>
                   <div class="code-box">
-                    <span class="comment"># Iniciar ou parar um serviço:</span><br>
-                    sudo systemctl start apache2<br>
-                    sudo systemctl stop apache2<br><br>
-                    <span class="comment"># Habilitar inicialização no boot:</span><br>
-                    sudo systemctl enable apache2<br><br>
-                    <span class="comment"># Conferir status e erros recentes:</span><br>
-                    sudo systemctl status apache2
+                    sudo apt update<br>
+                    sudo apt upgrade -y<br>
+                    sudo apt full-upgrade -y<br><br>
+                    <span class="comment"># Remover pacotes sem uso</span><br>
+                    sudo apt autoremove -y<br>
+                    sudo apt clean
                   </div>
                 </div>
                 <div class="card highlight">
-                  <h3>Leitura de Logs em Tempo Real</h3>
+                  <h3>Consulta e instalação</h3>
                   <div class="code-box">
-                    <span class="comment"># Seguir logs do serviço em tempo real:</span><br>
-                    sudo journalctl -u apache2 -f<br><br>
-                    <span class="comment"># Ver logs do boot atual com prioridade de erro:</span><br>
-                    sudo journalctl -b -p err
+                    apt search htop<br>
+                    apt show htop<br>
+                    sudo apt install -y htop tmux rsync<br><br>
+                    <span class="comment"># Origem dos repositórios</span><br>
+                    cat /etc/apt/sources.list.d/ubuntu.sources
                   </div>
                 </div>
               </div>
+              <p class="small">O <code>update</code> atualiza a lista de pacotes; o <code>upgrade</code> instala as versões novas. Agende a rotina e registre a data no runbook.</p>
             </section>
+
+<section class="slide">
+              <span class="kicker">Serviços</span>
+              <h2>systemd: controlar daemons</h2>
+              <table class="layers-table">
+                <thead>
+                  <tr><th>Comando</th><th>Efeito</th><th>Quando usar</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>systemctl status ssh</code></td><td>Mostra estado, PID e últimas linhas</td><td>Primeira verificação de falha</td></tr>
+                  <tr><td><code>systemctl start ssh</code></td><td>Inicia agora</td><td>Teste imediato</td></tr>
+                  <tr><td><code>systemctl enable ssh</code></td><td>Habilita no boot</td><td>Serviço deve subir sozinho</td></tr>
+                  <tr><td><code>systemctl enable --now ssh</code></td><td>Habilita e inicia</td><td>Configuração inicial</td></tr>
+                  <tr><td><code>systemctl restart ssh</code></td><td>Reinicia o serviço</td><td>Após mudar configuração</td></tr>
+                  <tr><td><code>systemctl list-units --failed</code></td><td>Lista units com falha</td><td>Diagnóstico rápido</td></tr>
+                </tbody>
+              </table>
+              <p class="small">Units ficam em <code>/etc/systemd/system/</code> (locais) e <code>/lib/systemd/system/</code> (pacotes). Após criar uma unit, rode <code>sudo systemctl daemon-reload</code>.</p>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Logs</span>
+              <h2>journalctl: o que aconteceu e quando</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>Investigação</h3>
+                  <div class="code-box">
+                    journalctl -u ssh --no-pager<br>
+                    journalctl -u ssh -f<br>
+                    journalctl -b -p err<br>
+                    journalctl --since "1 hour ago"<br>
+                    journalctl -u ssh --since today
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>Arquivos tradicionais</h3>
+                  <div class="code-box">
+                    ls -l /var/log<br>
+                    sudo tail -f /var/log/syslog<br>
+                    sudo tail -f /var/log/auth.log<br><br>
+                    <span class="comment"># Rotação de logs</span><br>
+                    cat /etc/logrotate.conf
+                  </div>
+                </div>
+              </div>
+              <div class="note"><strong>Dica:</strong> em um incidente, comece pelo horário do erro (<code>--since</code>) e filtre pela unit (<code>-u</code>). Evite despejar o journal inteiro na tela.</div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Processos</span>
+              <h2>Quem está consumindo o servidor?</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>Observar</h3>
+                  <div class="code-box">
+                    ps aux --sort=-%cpu | head<br>
+                    ps aux --sort=-%mem | head<br>
+                    top<br>
+                    htop<br>
+                    uptime<br>
+                    free -h
+                  </div>
+                </div>
+                <div class="card warning">
+                  <h3>Encerrar com critério</h3>
+                  <div class="code-box">
+                    <span class="comment"># Encerramento educado</span><br>
+                    kill -15 PID<br><br>
+                    <span class="comment"># Só se não responder</span><br>
+                    kill -9 PID<br><br>
+                    <span class="comment"># Serviço gerenciado pelo systemd</span><br>
+                    sudo systemctl stop nome-do-servico
+                  </div>
+                </div>
+              </div>
+              <p class="small">Prefira parar serviços pelo systemd: assim o estado fica consistente e a ação é registrada no journal.</p>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Armazenamento</span>
+              <h2>Disco, montagem e espaço livre</h2>
+              <table class="layers-table">
+                <thead>
+                  <tr><th>Comando</th><th>Para que serve</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>df -h</code></td><td>Espaço usado e livre por sistema de arquivos</td></tr>
+                  <tr><td><code>du -sh /var/log</code></td><td>Tamanho de um diretório específico</td></tr>
+                  <tr><td><code>lsblk</code></td><td>Discos, partições e pontos de montagem</td></tr>
+                  <tr><td><code>mount</code> / <code>findmnt</code></td><td>O que está montado agora</td></tr>
+                  <tr><td><code>sudo pvs</code> / <code>vgs</code> / <code>lvs</code></td><td>Volumes LVM, se usados</td></tr>
+                </tbody>
+              </table>
+              <div class="note"><strong>Alerta:</strong> <code>/</code> acima de 80% exige ação. Verifique <code>/var/log</code>, <code>/var/cache/apt</code> e backups antes de ampliar o disco.</div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Agendamento</span>
+              <h2>cron e systemd timers</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>cron</h3>
+                  <div class="code-box">
+                    crontab -e<br><br>
+                    <span class="comment"># min h dom mon dow comando</span><br>
+                    0 2 * * * /usr/local/bin/backup-nexatech.sh
+                  </div>
+                  <p class="small">Simples e direto, mas o log depende de redirecionamento.</p>
+                </div>
+                <div class="card highlight">
+                  <h3>systemd timer</h3>
+                  <div class="code-box">
+                    <span class="comment"># backup-nexatech.timer</span><br>
+                    [Timer]<br>
+                    OnCalendar=daily<br>
+                    Persistent=true<br><br>
+                    sudo systemctl enable --now backup-nexatech.timer
+                  </div>
+                  <p class="small">Registra no journal e recupera execuções perdidas com <code>Persistent=true</code>.</p>
+                </div>
+              </div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Laboratório</span>
+              <h2>Serviço próprio e backup agendado</h2>
+              <div class="flow">
+                <div class="flow-step"><strong>Etapa 1</strong>Atualizar o sistema com APT</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 2</strong>Criar script e unit systemd</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 3</strong>Agendar backup com timer</div>
+              </div>
+              <div class="flow">
+                <div class="flow-step"><strong>Etapa 4</strong>Analisar logs e achar o erro</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 5</strong>Conferir disco e permissões</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 6</strong>Registrar no runbook</div>
+              </div>
+              <div class="code-box">
+                <span class="comment"># Estrutura do serviço de exemplo</span><br>
+                /usr/local/bin/backup-nexatech.sh<br>
+                /etc/systemd/system/backup-nexatech.service<br>
+                /etc/systemd/system/backup-nexatech.timer<br><br>
+                sudo systemctl daemon-reload<br>
+                sudo systemctl enable --now backup-nexatech.timer
+              </div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Validação</span>
+              <h2>Testes e evidências da operação</h2>
+              <div class="code-box">
+                <span class="comment"># Serviço ativo e habilitado</span><br>
+                systemctl is-active backup-nexatech.timer<br>
+                systemctl is-enabled backup-nexatech.timer<br><br>
+                <span class="comment"># Agendamento e última execução</span><br>
+                systemctl list-timers --all<br>
+                journalctl -u backup-nexatech.service --no-pager<br><br>
+                <span class="comment"># Disco e permissões</span><br>
+                df -h<br>
+                ls -l /usr/local/bin/backup-nexatech.sh<br>
+                namei -l /usr/local/bin/backup-nexatech.sh
+              </div>
+              <p class="small">Anexe ao runbook a saída dos testes, o horário do timer e o trecho do log que comprova a execução.</p>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Troubleshooting</span>
+              <h2>Quando a rotina não funciona</h2>
+              <table class="layers-table">
+                <thead>
+                  <tr><th>Sintoma</th><th>Causa provável</th><th>Solução</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Serviço não sobe no boot</td><td>Unit não habilitada</td><td><code>systemctl enable</code> e conferir <code>is-enabled</code></td></tr>
+                  <tr><td><code>status</code> mostra falha</td><td>Script sem permissão de execução</td><td><code>chmod +x</code> e revisar o caminho</td></tr>
+                  <tr><td>Timer não dispara</td><td>Unit alterada sem <code>daemon-reload</code></td><td>Rodar <code>systemctl daemon-reload</code></td></tr>
+                  <tr><td>Disco cheio</td><td>Logs ou cache acumulados</td><td><code>du -sh</code>, limpar cache e revisar logrotate</td></tr>
+                  <tr><td>Script funciona à mão, não no cron</td><td>PATH ou ambiente diferente</td><td>Usar caminhos absolutos e redirecionar saída</td></tr>
+                </tbody>
+              </table>
+            </section>
+
 <section class="slide">
               <span class="kicker">Fechamento</span>
-              <h2>Conclusão da Aula 21</h2>
+              <h2>Boas práticas e próxima aula</h2>
+              <div class="grid cols-3" style="margin-top:10px;">
+                <div class="card"><span class="card-num">01</span><h3>Padronize</h3><p>Nomes de units, scripts e timers claros, com prefixo do serviço.</p></div>
+                <div class="card"><span class="card-num">02</span><h3>Monitore</h3><p>Verifique units com falha, disco e logs ao início de cada turno.</p></div>
+                <div class="card"><span class="card-num">03</span><h3>Registre</h3><p>Atualize o runbook com comandos, horários e resultados dos testes.</p></div>
+              </div>
               <div class="next">
                 <span>Próxima Aula</span>
-                <strong>Aula 22 - Usuários, Grupos e Permissões no Linux</strong>
-                <p>Modelo de segurança POSIX, permissões simbólicas vs. octais (chmod), chown e configuração do sudo.</p>
+                <strong>Aula 22 - Usuários, grupos e permissões no Linux</strong>
+                <p>Contas separadas, chmod, chown, umask e sudo com o menor privilégio possível.</p>
               </div>
             </section>
 </main>

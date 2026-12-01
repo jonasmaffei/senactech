@@ -144,6 +144,42 @@
     font-family: monospace; color: var(--accent-2); flex: 1;
   }
 
+  .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .card li { margin-bottom: 4px; }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
+  .layers-table td { vertical-align: top; }
+  .layers-table td code { white-space: nowrap; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
+  }
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
+  }
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
+
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
   }
@@ -170,80 +206,300 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 11</div>
-  <div id="counter">1 / 5</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
+
 <section class="slide active">
-      <span class="kicker">UC7 · Aula 11</span>
-      <h1>Unidades Organizacionais (OUs) e Grupos no AD</h1>
-      <p class="lead">A transição do modelo local (Aulas 07/08) para o modelo corporativo: estruturação hierárquica de OUs, grupos de domínio e delegação de suporte.</p>
-      <div class="meta-row">
-        <span class="pill">Carga: 3 horas</span>
-        <span class="pill">Active Directory</span>
-        <span class="pill">Governança Centralizada</span>
-      </div>
-      <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-    </section>
+  <span class="kicker">UC7 · Bloco 2 · Aula 11</span>
+  <h1>Unidades Organizacionais, Grupos e Delegação</h1>
+  <p class="lead">Saia das contas locais e organize a NexaTech no Active Directory: árvore de OUs, grupos globais por setor, usuários corporativos e delegação de suporte com o princípio do menor privilégio.</p>
+  <div class="meta-row">
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">Active Directory</span>
+    <span class="pill">dsa.msc</span>
+    <span class="pill">AGDLP</span>
+    <span class="pill">DC01 · 192.168.10.2</span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight"><span class="card-num">01</span><h3>Organizar</h3><p>OUs representam os setores e separam o que pode receber políticas.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Agrupar</h3><p>Grupos globais concedem acesso por função, não por pessoa.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Delegar</h3><p>O suporte reseta senhas sem virar Administrador do Domínio.</p></div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-      <span class="kicker">A Evolução</span>
-      <h2>Do Usuário Local (Aula 07) ao Usuário de Domínio (Aula 11)</h2>
-      <table class="layers-table" style="margin-top:12px;">
-        <thead>
-          <tr><th>Aspecto</th><th>O que fizemos nas Aulas 07 e 08 (Local)</th><th>O que faremos hoje no Active Directory</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Onde fica gravado?</strong></td><td>Na base SAM local do disco C: do servidor</td><td>No banco de dados <code>ntds.dit</code> replicado do AD</td></tr>
-          <tr><td><strong>Onde o usuário pode logar?</strong></td><td>Apenas nas pastas daquele servidor específico</td><td>Em qualquer computador cliente ingressado no domínio</td></tr>
-          <tr><td><strong>Organização</strong></td><td>Pastas simples de Usuários e Grupos no <code>compmgmt.msc</code></td><td><strong>Unidades Organizacionais (OUs)</strong> com hierarquia por setor</td></tr>
-          <tr><td><strong>Políticas (GPO)</strong></td><td>Não suporta políticas corporativas</td><td>GPOs vinculadas diretamente às OUs de cada setor</td></tr>
-        </tbody>
-      </table>
-    </section>
+  <span class="kicker">A evolução</span>
+  <h2>Do usuário local ao usuário de domínio</h2>
+  <table class="layers-table" style="margin-top:12px;">
+    <thead>
+      <tr><th>Aspecto</th><th>Aulas 07 e 08 (local)</th><th>Aula 11 (Active Directory)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Onde fica gravado</strong></td><td>Base SAM do disco da máquina.</td><td>Banco <code>ntds.dit</code>, replicado entre controladores.</td></tr>
+      <tr><td><strong>Onde o usuário loga</strong></td><td>Somente na máquina onde a conta foi criada.</td><td>Em qualquer estação ingressada no domínio.</td></tr>
+      <tr><td><strong>Organização</strong></td><td>Pastas simples no <code>compmgmt.msc</code>.</td><td><strong>Unidades Organizacionais (OUs)</strong> hierárquicas.</td></tr>
+      <tr><td><strong>Políticas</strong></td><td>Sem GPO corporativa.</td><td>GPOs vinculadas às OUs dos setores.</td></tr>
+      <tr><td><strong>Suporte</strong></td><td>Administrador local de cada máquina.</td><td>Delegação de tarefas específicas no AD.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Console da aula:</strong> <code>dsa.msc</code> (Active Directory Users and Computers), aberto no DC01 em <strong>Server Manager → Tools</strong>. A partir daqui, tudo é centralizado.</div>
+</section>
+
 <section class="slide">
-      <span class="kicker">Estrutura de OUs</span>
-      <h2>Árvore Organizacional da NexaTech no <code>dsa.msc</code></h2>
-      <div class="grid cols-2" style="margin-top:14px;">
-        <div class="card highlight">
-          <h3>Estrutura Recomendada</h3>
-          <div class="code-box" style="font-size:.9rem; line-height:1.7;">
-            &boxvr; <strong>OU NexaTech</strong> (Protegida contra exclusão acidental)<br>
-            &nbsp;&nbsp;&boxvr; <strong>OU Financeiro</strong> (Usuários e grupos de finanças)<br>
-            &nbsp;&nbsp;&boxvr; <strong>OU Gerencia</strong> (Contas de liderança)<br>
-            &nbsp;&nbsp;&boxvr; <strong>OU Secretaria</strong> (Atendimento e operação)<br>
-            &nbsp;&nbsp;&boxvr; <strong>OU TI</strong> (Equipe técnica e de suporte)<br>
-            &nbsp;&nbsp;&boxur; <strong>OU Computadores</strong> (Estações CLI01, CLI02, CLI03)
-          </div>
-        </div>
-        <div class="card">
-          <h3>Por que usar OUs em vez de CNs padrão?</h3>
-          <p>O Windows Server traz por padrão as pastas <code>CN=Users</code> e <code>CN=Computers</code>.</p>
-          <p style="margin-top:6px; color:#ef4444;"><strong>Atenção:</strong> É impossível vincular GPOs a essas pastas padrão! As OUs personalizadas são obrigatórias para aplicar políticas de segurança e papel de parede.</p>
-        </div>
-      </div>
-    </section>
+  <span class="kicker">Conceito</span>
+  <h2>O que é uma OU e por que ela importa?</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card highlight">
+      <h3>Unidade Organizacional</h3>
+      <ul>
+        <li>Container lógico dentro do domínio.</li>
+        <li>Agrupa usuários, grupos e computadores por setor ou função.</li>
+        <li>É o ponto de vinculação de <strong>GPOs</strong>.</li>
+        <li>Permite <strong>delegar</strong> administração de forma granular.</li>
+      </ul>
+    </div>
+    <div class="card danger">
+      <h3>Não use os containers padrão</h3>
+      <p>O domínio já traz <code>CN=Users</code> e <code>CN=Computers</code>. Eles <strong>não são OUs</strong> e não aceitam vínculo de GPO.</p>
+      <p style="margin-top:8px;">Deixar tudo nesses containers impede políticas por setor e dificulta a delegação.</p>
+    </div>
+  </div>
+  <div class="grid cols-3" style="margin-top:12px;">
+    <div class="card"><h3>Herança</h3><p>Permissões e políticas aplicadas na OU pai alcançam as filhas.</p></div>
+    <div class="card"><h3>Delegação</h3><p>Um usuário pode administrar apenas uma OU, sem acesso ao domínio inteiro.</p></div>
+    <div class="card"><h3>Escalabilidade</h3><p>A estrutura acompanha a empresa e facilita auditoria e suporte.</p></div>
+  </div>
+</section>
+
 <section class="slide">
-      <span class="kicker">Segurança e Suporte</span>
-      <h2>Delegação de Controle (Princípio do Menor Privilégio)</h2>
-      <p class="lead">Nunca dê a senha de 'Domain Admin' para o estagiário ou equipe de suporte nível 1!</p>
-      <div class="card" style="margin-top:10px;">
-        <h3>Como delegar com o Assistente do AD</h3>
-        <ol class="steps" style="font-size:.9rem;">
-          <li>Clique com o botão direito na OU desejada (ex: <code>OU Secretaria</code>).</li>
-          <li>Selecione <strong>Delegate Control (Delegar Controle)</strong>.</li>
-          <li>Selecione o usuário ou grupo de suporte da TI.</li>
-          <li>Marque as tarefas específicas: <em>"Reset user passwords and force password change at next logon"</em>.</li>
-        </ol>
-      </div>
-    </section>
+  <span class="kicker">Estrutura da NexaTech</span>
+  <h2>Árvore de OUs no DC01</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card highlight">
+      <h3>Organização hierárquica</h3>
+      <div class="code-box" style="font-size:.88rem; line-height:1.75;">OU <strong>NexaTech</strong><br>&nbsp;&nbsp;├── OU <strong>Financeiro</strong> &nbsp;→ <code>GG_Financeiro</code><br>&nbsp;&nbsp;├── OU <strong>Gerencia</strong> &nbsp;&nbsp;&nbsp;→ <code>GG_Gerencia</code><br>&nbsp;&nbsp;├── OU <strong>Secretaria</strong> → <code>GG_Secretaria</code><br>&nbsp;&nbsp;├── OU <strong>TI</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ <code>GG_TI</code><br>&nbsp;&nbsp;├── OU <strong>Computadores</strong> → CLI01, CLI02, CLI-SEC<br>&nbsp;&nbsp;└── OU <strong>Diretoria</strong> (opcional no guia)</div>
+    </div>
+    <div class="card">
+      <h3>Regras de nomenclatura</h3>
+      <ul>
+        <li>Use nomes claros, sem abreviações ambíguas.</li>
+        <li>Crie as sub-OUs <strong>dentro</strong> da OU <code>NexaTech</code>.</li>
+        <li>Marque <em>“Protect container from accidental deletion”</em>.</li>
+        <li>Mova os computadores de <code>Computers</code> para <code>NexaTech/Computadores</code>.</li>
+      </ul>
+      <p style="margin-top:8px;">O roteiro detalhado cria cinco sub-OUs; a <code>Diretoria</code> aparece no guia e pode ser adicionada conforme o cenário.</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide">
-      <span class="kicker">Fechamento</span>
-      <h2>Próxima Aula</h2>
-      <div class="next">
-        <span>Próxima Aula</span>
-        <strong>Aula 12 - DNS no Windows Server</strong>
-        <p>Configuração de zonas diretas, zonas reversas e resolução de nomes integrada ao Active Directory.</p>
-      </div>
-    </section>
+  <span class="kicker">Estratégia AGDLP</span>
+  <h2>Contas, grupos globais e permissões</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>A · Accounts</strong>Usuários do setor.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>G · Global</strong><code>GG_Financeiro</code> reúne as contas.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>DL · Domain Local</strong><code>DL_PastaFinanceiro_RW</code> recebe a permissão.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>P · Permission</strong>Acesso à pasta ou recurso.</div>
+  </div>
+  <table class="layers-table" style="margin-top:10px;">
+    <thead>
+      <tr><th>Objeto no laboratório</th><th>Escopo / tipo</th><th>Papel</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>GG_Financeiro</code>, <code>GG_Gerencia</code>, <code>GG_Secretaria</code>, <code>GG_TI</code></td><td>Global / Security</td><td>Agrupar usuários por setor.</td></tr>
+      <tr><td><code>DL_PastaFinanceiro_RW</code></td><td>Domain Local / Security</td><td>Receber a permissão NTFS ou de compartilhamento.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Por que não dar permissão direto ao usuário?</strong> Quando alguém muda de setor, basta trocar o grupo. A permissão fica auditável e não se espalha por dezenas de contas.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Prática A</span>
+  <h2>Criar a estrutura de OUs</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>No DC01</h3>
+      <ol style="color:var(--muted); line-height:1.7; font-size:.9rem; margin:6px 0 0; padding-left:20px;">
+        <li>Abrir <strong>Server Manager → Tools → Active Directory Users and Computers</strong>.</li>
+        <li>Botão direito no domínio <code>nexatech.local</code> → <strong>New → Organizational Unit</strong>.</li>
+        <li>Digitar <code>NexaTech</code> e marcar a proteção contra exclusão acidental.</li>
+        <li>Dentro de <code>NexaTech</code>, criar <code>Financeiro</code>, <code>Gerencia</code>, <code>Secretaria</code>, <code>TI</code> e <code>Computadores</code>.</li>
+        <li>Mover as contas de computador da pasta <strong>Computers</strong> para <code>NexaTech/Computadores</code>.</li>
+      </ol>
+    </div>
+    <div class="card warning">
+      <h3>Cuidados</h3>
+      <ul>
+        <li>Não criar as OUs na raiz do domínio fora de <code>NexaTech</code>.</li>
+        <li>Não confundir OU com grupo: OU organiza; grupo concede acesso.</li>
+        <li>Proteção contra exclusão não impede mover objetos.</li>
+        <li>Após mover computadores, validar o ingresso e a aplicação de políticas.</li>
+      </ul>
+      <div class="code-box">dsa.msc<br><span class="comment"># atalho para o console de usuários e computadores</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Prática B</span>
+  <h2>Criar os grupos globais de setor</h2>
+  <table class="layers-table" style="margin-top:12px;">
+    <thead>
+      <tr><th>OU</th><th>Grupo</th><th>Escopo</th><th>Tipo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>NexaTech/Financeiro</code></td><td><code>GG_Financeiro</code></td><td>Global</td><td>Security</td></tr>
+      <tr><td><code>NexaTech/Gerencia</code></td><td><code>GG_Gerencia</code></td><td>Global</td><td>Security</td></tr>
+      <tr><td><code>NexaTech/Secretaria</code></td><td><code>GG_Secretaria</code></td><td>Global</td><td>Security</td></tr>
+      <tr><td><code>NexaTech/TI</code></td><td><code>GG_TI</code></td><td>Global</td><td>Security</td></tr>
+    </tbody>
+  </table>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Como criar</h3>
+      <p>Botão direito na OU do setor → <strong>New → Group</strong>. Informe o nome, selecione <strong>Global</strong> e <strong>Security</strong>, e clique em OK.</p>
+    </div>
+    <div class="card highlight">
+      <h3>Convenção</h3>
+      <p>O prefixo <code>GG_</code> identifica <em>Global Group</em>. Para permissões de pasta, use <code>DL_</code> para <em>Domain Local</em> e sufixos como <code>_RW</code> (leitura/escrita) ou <code>_RO</code> (somente leitura).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Prática C</span>
+  <h2>Criar usuários e associar aos grupos</h2>
+  <table class="layers-table" style="margin-top:12px;">
+    <thead>
+      <tr><th>Nome</th><th>OU</th><th>Logon / UPN</th><th>Grupo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Ana Finanças</td><td><code>Financeiro</code></td><td><code>ana.financeiro</code><br><code>ana.financeiro@nexatech.local</code></td><td><code>GG_Financeiro</code></td></tr>
+      <tr><td>Carlos Secretaria</td><td><code>Secretaria</code></td><td><code>carlos.secretaria</code><br><code>carlos.secretaria@nexatech.local</code></td><td><code>GG_Secretaria</code></td></tr>
+      <tr><td>Marcos Suporte</td><td><code>TI</code></td><td><code>marcos.suporte</code><br><code>marcos.suporte@nexatech.local</code></td><td><code>GG_TI</code></td></tr>
+    </tbody>
+  </table>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Passos</h3>
+      <p>Na OU correta: <strong>New → User</strong>, preencha nome e logon, defina a senha <code>Senha@123</code> e conclua. Depois abra o usuário → <strong>Add to a group</strong> → informe o <code>GG_</code> correspondente.</p>
+    </div>
+    <div class="card warning">
+      <h3>Laboratório x produção</h3>
+      <p>No laboratório, <em>“Password never expires”</em> facilita os testes. Em produção, use senhas fortes, expiração e obrigação de troca no primeiro logon.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Prática D</span>
+  <h2>Delegar a redefinição de senhas ao suporte</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1</strong>Botão direito na OU <code>Secretaria</code>.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2</strong><em>Delegate Control</em>.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3</strong>Adicionar <code>marcos.suporte</code>.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4</strong>Marcar as tarefas e concluir.</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:6px;">
+    <div class="card highlight">
+      <h3>Tarefas a delegar</h3>
+      <ul>
+        <li><strong>Reset user passwords and force password change at next logon.</strong></li>
+        <li><strong>Read all user information.</strong></li>
+      </ul>
+      <p style="margin-top:8px;">O assistente grava as permissões diretamente na OU <code>Secretaria</code>.</p>
+    </div>
+    <div class="card danger">
+      <h3>Princípio do menor privilégio</h3>
+      <p>Marcos passa a resetar senhas da Secretaria, mas <strong>não</strong> vira Administrador do Domínio nem administra Financeiro ou TI.</p>
+      <p style="margin-top:8px;">Nunca entregue a conta <code>Administrador</code> para suporte de nível 1.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Validação no cliente</span>
+  <h2>Testar a governança na estação CLI-FIN</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Login com usuário do setor</h3>
+      <p><strong>Usuário:</strong> <code>ana.financeiro@nexatech.local</code> ou <code>NEXATECH\ana.financeiro</code><br>
+         <strong>Senha:</strong> <code>Senha@123</code></p>
+      <div class="code-box">whoami /fqdn<br>echo %USERDOMAIN%<br>whoami /groups | findstr /i GG_<br><br>klist<br><span class="comment"># confirma o ticket Kerberos do domínio</span></div>
+    </div>
+    <div class="card highlight">
+      <h3>Teste de acesso e delegação</h3>
+      <ul>
+        <li>Acessar <code>\\DC01\Financeiro</code> e criar um arquivo de teste.</li>
+        <li>Confirmar que o acesso é permitido para <code>ana.financeiro</code>.</li>
+        <li>Com <code>marcos.suporte</code> e RSAT, resetar a senha de <code>carlos.secretaria</code>.</li>
+        <li>Tentar a mesma ação em um usuário do Financeiro: deve ser negado.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Evidências:</strong> print da árvore de OUs expandida, das propriedades do usuário na aba <em>Membro de</em>, do login de domínio e do teste de delegação.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Troubleshooting</span>
+  <h2>Problemas comuns de OUs, grupos e delegação</h2>
+  <table class="layers-table" style="margin-top:10px;">
+    <thead>
+      <tr><th>Sintoma</th><th>Causa provável</th><th>Ação</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>GPO não aparece na OU</td><td>Política vinculada ao container errado ou à raiz</td><td>Vincular à OU correta e executar <code>gpupdate /force</code>.</td></tr>
+      <tr><td>Usuário não acessa a pasta</td><td>Não está no grupo ou o grupo não tem permissão</td><td>Conferir <em>Membro de</em> e as permissões NTFS/compartilhamento.</td></tr>
+      <tr><td>Delegação não funciona</td><td>OU errada ou tarefa não marcada</td><td>Refazer o <em>Delegate Control</em> e validar com <em>Effective Access</em>.</td></tr>
+      <tr><td>Grupo novo não vale no cliente</td><td>Ticket Kerberos antigo</td><td>Sair e entrar novamente ou usar <code>klist purge</code>.</td></tr>
+      <tr><td>OU não pode ser excluída</td><td>Proteção contra exclusão acidental ativa</td><td>Desmarcar a proteção nas propriedades, se for realmente necessário.</td></tr>
+      <tr><td>Conta de computador sumiu</td><td>Objeto movido ou excluído</td><td>Procurar em todo o domínio com <em>Find</em>; reingressar se preciso.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Diagnóstico:</strong> use <code>gpresult /r</code> no cliente e <code>dsa.msc</code> no servidor. Em ambientes com mais de um DC, <code>repadmin /replsummary</code> mostra atrasos de replicação.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Fechamento</span>
+  <h2>Boas práticas e próxima aula</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card highlight">
+      <h3>Checklist da Aula 11</h3>
+      <ul>
+        <li>OU <code>NexaTech</code> criada e protegida.</li>
+        <li>Sub-OUs por setor e OU <code>Computadores</code>.</li>
+        <li>Grupos <code>GG_Financeiro</code>, <code>GG_Gerencia</code>, <code>GG_Secretaria</code> e <code>GG_TI</code>.</li>
+        <li>Usuários criados nas OUs corretas e associados aos grupos.</li>
+        <li>Delegação da OU <code>Secretaria</code> para <code>marcos.suporte</code>.</li>
+        <li>Login e acesso validados na estação cliente.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Boas práticas</h3>
+      <ul>
+        <li>Modele OUs pela organização, não por pessoas.</li>
+        <li>Use grupos para permissões e OUs para políticas.</li>
+        <li>Delegue apenas as tarefas necessárias.</li>
+        <li>Documente a estrutura e revise antes de criar GPOs.</li>
+        <li>Nunca use a conta de Administrador para o dia a dia.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="next">
+    <span>Próxima Aula</span>
+    <strong>Aula 12 - DNS no Windows Server</strong>
+    <p>Com a estrutura organizacional pronta, vamos configurar zonas diretas e reversas, integração com o Active Directory e resolução de nomes para servidores e clientes.</p>
+  </div>
+</section>
+
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

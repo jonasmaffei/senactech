@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aula 03 - VirtualBox: Overview da Ferramenta | UC7</title>
+<title>Aula 03 - Arquitetura e topologia de rede local | UC7</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -62,9 +62,9 @@
   h1 { font-size: clamp(1.8rem, 3.8vw, 2.9rem); line-height: 1.1; margin: 0 0 14px; font-weight: 700; }
   h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); margin: 0 0 14px; line-height: 1.15; }
   h3 { font-size: 1.05rem; margin: 0 0 6px; color: var(--text); }
-  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 75ch; }
+  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 78ch; }
   p strong, li strong { color: var(--text); }
-  .lead { font-size: 1.12rem; color: var(--text); max-width: 75ch; }
+  .lead { font-size: 1.12rem; color: var(--text); max-width: 78ch; }
   .muted { color: var(--muted); font-weight: 400; }
   .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .pill {
@@ -84,6 +84,9 @@
   }
   .card h3 { line-height: 1.3; }
   .card p { font-size: .92rem; margin: 0; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .card li { margin-bottom: 4px; }
+  .card ol { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.55; }
   .card-num {
     display: inline-block; font-size: .7rem; letter-spacing: .12em;
     color: var(--accent-2); font-weight: 700; margin-bottom: 4px;
@@ -100,49 +103,55 @@
     border-color: rgba(239,68,68,.5);
     background: linear-gradient(180deg, rgba(239,68,68,.12), var(--panel-2));
   }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
   .code-box {
     background: #060913; border: 1px solid var(--border);
     border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
-    font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
+    font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px; line-height: 1.6;
   }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
   .code-box span.orange { color: var(--accent-3); }
 
-  /* Tabela de Comparação de Camadas */
   .layers-table {
-    width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: 8px;
+    width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: 8px;
   }
   .layers-table th, .layers-table td {
-    padding: 8px 12px; border: 1px solid var(--border); text-align: left;
+    padding: 7px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top;
   }
-  .layers-table th {
-    background: var(--panel-2); color: var(--text); font-weight: 600;
-  }
+  .layers-table th { background: var(--panel-2); color: var(--text); font-weight: 600; }
   .layers-table tr:nth-child(even) { background: rgba(255,255,255,.02); }
-  .badge {
-    display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: .75rem; font-weight: bold;
-  }
-  .b-app { background: #3b82f6; color: white; }
-  .b-trans { background: #8b5cf6; color: white; }
-  .b-net { background: #10b981; color: white; }
-  .b-link { background: #f59e0b; color: #1e1e1e; }
-  .b-phy { background: #64748b; color: white; }
+  .layers-table td code { white-space: nowrap; }
 
-  /* Diagrama de Encapsulamento */
-  .encap-flow {
-    display: flex; flex-direction: column; gap: 8px; margin: 10px 0;
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
   }
-  .encap-step {
-    display: flex; align-items: center; gap: 10px; font-size: .88rem;
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
   }
-  .encap-layer {
-    width: 140px; padding: 6px 10px; border-radius: 6px; font-weight: bold; text-align: center;
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
   }
-  .encap-pdu {
-    padding: 6px 12px; background: #060913; border: 1px dashed var(--border); border-radius: 6px;
-    font-family: monospace; color: var(--accent-2); flex: 1;
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
   }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
 
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
@@ -170,68 +179,284 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 03</div>
-  <div id="counter">1 / 4</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
+
 <section class="slide active">
-              <span class="kicker">UC7 · Aula 03</span>
-              <h1>VirtualBox: Overview da Ferramenta</h1>
-              <p class="lead">Domine os fundamentos da virtualização moderna e aprenda a operar a interface, menus e preferências do Oracle VM VirtualBox.</p>
-              <div class="meta-row">
-                <span class="pill">Carga: 3 horas</span>
-                <span class="pill">Virtualização</span>
-                <span class="pill">Oracle VirtualBox</span>
-              </div>
-              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-            </section>
+  <span class="kicker">UC7 · Bloco 1 · Aula 03</span>
+  <h1>Arquitetura e topologia de rede local</h1>
+  <p class="lead">Antes de comprar equipamentos, desenhe a rede: topologia física e lógica, meios, rack, segmentação e plano de endereçamento da NexaTech.</p>
+  <div class="meta-row">
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">draw.io / diagrams.net</span>
+    <span class="pill">Plano de IPs</span>
+    <span class="pill">Rede <code>192.168.10.0/24</code></span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight"><span class="card-num">01</span><h3>Desenhar</h3><p>Topologia física e lógica da empresa, com rack, switch, firewall e access point.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Segmentar</h3><p>Separar setores e visitantes para reduzir o impacto de falhas e riscos.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Endereçar</h3><p>Distribuir IPs, reservas e faixas DHCP sem conflitos.</p></div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fundamentos Teóricos</span>
-              <h2>Hypervisor Tipo 1 vs. Tipo 2</h2>
-              <div class="grid cols-2" style="margin-top:14px;">
-                <div class="card">
-                  <h3>Tipo 1: Bare-Metal (Nativo)</h3>
-                  <p>Instalado diretamente no hardware do servidor sem nenhum sistema operacional por baixo.</p>
-                  <p><strong>Exemplos:</strong> VMware ESXi, Proxmox VE, Hyper-V Server.</p>
-                  <p><strong>Onde usar:</strong> Datacenters e servidores de produção empresarial.</p>
-                </div>
-                <div class="card highlight">
-                  <h3>Tipo 2: Hosted (Hospedado)</h3>
-                  <p>Roda como um software dentro do Windows, macOS ou Linux hospedeiro.</p>
-                  <p><strong>Exemplos:</strong> Oracle VM VirtualBox, VMware Workstation.</p>
-                  <p><strong>Onde usar:</strong> Laboratórios de aprendizagem, testes de software e bancadas de homologação.</p>
-                </div>
-              </div>
-            </section>
+  <span class="kicker">Motivação</span>
+  <h2>Por que documentar a rede antes de instalar?</h2>
+  <p class="lead">A NexaTech tem 45 estações, impressoras de rede, Wi-Fi para visitantes e vai receber servidores, mas não tem desenho de rede nem plano de IPs.</p>
+  <div class="grid cols-2" style="margin-top:14px;">
+    <div class="card danger">
+      <h3>Sem documentação</h3>
+      <ul>
+        <li>Compras sem critério e equipamentos incompatíveis.</li>
+        <li>Endereços repetidos e pontos sem conectividade.</li>
+        <li>Falhas corrigidas no improviso e sem registro.</li>
+        <li>Dificuldade para liberar portas no firewall.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Com documentação</h3>
+      <ul>
+        <li>Topologia física e lógica compreensível por toda a equipe.</li>
+        <li>Plano de IPs por setor, com reservas e faixa DHCP.</li>
+        <li>Critérios de aceite e evidências para o projeto integrador.</li>
+        <li>Base para VLANs, firewall e monitoramento.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Prioridade essencial:</strong> esta aula transforma o diagnóstico da Aula 02 em uma planta de rede concreta. O desenho é um documento técnico, não apenas um rascunho.</div>
+</section>
+
 <section class="slide">
-              <span class="kicker">Recursos Vitais</span>
-              <h2>Conceitos Essenciais no VirtualBox</h2>
-              <div class="grid cols-3" style="margin-top:14px;">
-                <div class="card">
-                  <span class="card-num">01</span>
-                  <h3>Guest Additions</h3>
-                  <p>Drivers instalados dentro da VM para compartilhamento de área de transferência (Ctrl+C/V), pastas compartilhadas e redimensionamento automático de tela.</p>
-                </div>
-                <div class="card highlight">
-                  <span class="card-num">02</span>
-                  <h3>Snapshots (Instantâneos)</h3>
-                  <p>Foto congelada do estado do disco e memória. Se uma configuração der errado, reverta para o snapshot em segundos.</p>
-                </div>
-                <div class="card">
-                  <span class="card-num">03</span>
-                  <h3>Gerenciador de Mídias Virtuais</h3>
-                  <p>Gerenciamento de arquivos de disco (.VDI, .VMDK, .VHD) e imagens ISO anexadas às controladoras SATA/IDE.</p>
-                </div>
-              </div>
-            </section>
+  <span class="kicker">Topologias</span>
+  <h2>Estrela, barramento, anel e malha</h2>
+  <div class="grid cols-4" style="margin-top:12px;">
+    <div class="card highlight"><span class="card-num">ESTRELA</span><h3>Estrela</h3><p>Todos os pontos ligados a um switch central. É o padrão da LAN corporativa e do laboratório.</p></div>
+    <div class="card"><span class="card-num">BARRA</span><h3>Barramento</h3><p>Um cabo compartilhado por todos. Uma falha no trecho pode derrubar o segmento inteiro.</p></div>
+    <div class="card"><span class="card-num">ANEL</span><h3>Anel</h3><p>Os nós formam um ciclo. A falha em um ponto exige reconfiguração ou redundância.</p></div>
+    <div class="card"><span class="card-num">MALHA</span><h3>Malha</h3><p>Vários caminhos entre os nós. Alta redundância, porém com maior custo e complexidade.</p></div>
+  </div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Por que estrela na NexaTech?</h3>
+      <p>Facilita manutenção, isola a falha de uma estação e permite evoluir para VLANs e switches gerenciáveis.</p>
+    </div>
+    <div class="card">
+      <h3>Física x lógica</h3>
+      <p>A topologia física mostra cabos, rack e equipamentos. A lógica mostra redes, VLANs, IPs e fluxos de comunicação.</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fechamento</span>
-              <h2>Próxima Aula</h2>
-              <div class="next">
-                <span>Próxima Aula</span>
-                <strong>Aula 04 - Criação de Máquina Virtual no VirtualBox</strong>
-                <p>Passo a passo prático de dimensionamento de vCPU, alocação de memória RAM e criação de discos virtuais fixos e dinâmicos.</p>
-              </div>
-            </section>
+  <span class="kicker">Meios físicos</span>
+  <h2>Cabeamento, fibra e patch panel</h2>
+  <table class="layers-table">
+    <thead><tr><th>Meio</th><th>Uso típico</th><th>Pontos de atenção</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Cat5e</strong></td><td>Estações e pontos de rede até 1 Gbps.</td><td>Bom para o laboratório e redes de pequeno porte.</td></tr>
+      <tr><td><strong>Cat6</strong></td><td>Novos pontos com margem para 1 Gbps e 10 Gbps curtas.</td><td>Melhor blindagem e organização; evita retrabalho futuro.</td></tr>
+      <tr><td><strong>Fibra óptica</strong></td><td>Backbone entre andares, rack principal e switch de distribuição.</td><td>Imune a interferência eletromagnética; exige conversores/SFP.</td></tr>
+      <tr><td><strong>Patch panel</strong></td><td>Organizar os cabos que chegam do prédio ao rack.</td><td>Facilita manutenção e documentação dos pontos.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Organização:</strong> identifique cada ponto e cada patch cord. Um rack documentado reduz drasticamente o tempo de troubleshooting.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Equipamentos</span>
+  <h2>O que existe no rack e qual é o papel de cada item</h2>
+  <div class="grid cols-3" style="margin-top:12px;">
+    <div class="card"><h3>Rack</h3><p>Concentra switches, patch panel, servidores, nobreak e organização de cabos.</p></div>
+    <div class="card"><h3>Switch</h3><p>Conecta as estações e servidores na LAN. Pode ser gerenciável e suportar VLANs.</p></div>
+    <div class="card"><h3>Roteador</h3><p>Encaminha pacotes entre redes diferentes e define o gateway padrão.</p></div>
+    <div class="card"><h3>Firewall</h3><p>Filtra o tráfego, aplica regras e protege a borda. No laboratório será o FW01 (pfSense).</p></div>
+    <div class="card"><h3>Access point</h3><p>Oferece Wi-Fi corporativo e de visitantes em SSIDs separados.</p></div>
+    <div class="card"><h3>Servidores</h3><p>Executam AD, DNS, DHCP, arquivos, web, banco e monitoramento.</p></div>
+  </div>
+  <p class="small" style="margin-top:10px;">No laboratório, esses papéis são simulados por VMs e pela rede interna <code>rede-nexatech</code>.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Segmentação</span>
+  <h2>VLANs: separar para proteger e organizar</h2>
+  <p class="lead">VLAN é uma rede lógica dentro da infraestrutura física. Ela separa setores e visitantes sem precisar de um switch físico para cada grupo.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card highlight">
+      <h3>Benefícios</h3>
+      <ul>
+        <li>Reduz o domínio de broadcast.</li>
+        <li>Impede que um setor acesse dados de outro sem regra.</li>
+        <li>Isola o Wi-Fi de visitantes da rede corporativa.</li>
+        <li>Facilita regras de firewall e monitoramento.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Exemplo de planejamento</h3>
+      <ul>
+        <li><strong>VLAN 10:</strong> administração e diretoria.</li>
+        <li><strong>VLAN 20:</strong> operação e estações.</li>
+        <li><strong>VLAN 30:</strong> servidores.</li>
+        <li><strong>VLAN 40:</strong> Wi-Fi de visitantes.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>No laboratório desta UC:</strong> a rede ainda é plana em <code>192.168.10.0/24</code>. As VLANs entram como decisão de projeto; a implementação com switches gerenciáveis e firewall será aprofundada no Bloco 3.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">IPv4</span>
+  <h2>Endereço, máscara e notação CIDR</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Anatomia do endereço</h3>
+      <p><code>192.168.10.2</code> tem 32 bits divididos em quatro octetos. A máscara <code>255.255.255.0</code> indica que os três primeiros octetos identificam a rede e o último identifica o host.</p>
+      <p>Em CIDR, essa máscara é escrita como <code>/24</code>.</p>
+    </div>
+    <div class="card highlight">
+      <h3>Rede do laboratório</h3>
+      <ul>
+        <li><strong>Rede:</strong> <code>192.168.10.0/24</code>.</li>
+        <li><strong>Máscara:</strong> <code>255.255.255.0</code>.</li>
+        <li><strong>Hosts utilizáveis:</strong> <code>192.168.10.1</code> a <code>192.168.10.254</code>.</li>
+        <li><strong>Broadcast:</strong> <code>192.168.10.255</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="code-box"><span class="comment"># Conferir endereço, máscara e gateway no Windows</span><br>ipconfig /all</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Plano de endereçamento</span>
+  <h2>Os endereços reais da NexaTech</h2>
+  <table class="layers-table">
+    <thead><tr><th>Endereço</th><th>Equipamento / papel</th><th>Observação</th></tr></thead>
+    <tbody>
+      <tr><td><code>192.168.10.1</code></td><td>FW01 — pfSense</td><td>Gateway da LAN.</td></tr>
+      <tr><td><code>192.168.10.2</code></td><td>DC01 — Windows Server</td><td>AD, DNS, DHCP e arquivos.</td></tr>
+      <tr><td><code>192.168.10.20</code></td><td>APP01 — Ubuntu Server</td><td>Apache/PHP, DNS/DHCP e monitoramento.</td></tr>
+      <tr><td><code>192.168.10.30</code></td><td>DB01 — Ubuntu Server</td><td>Banco de dados.</td></tr>
+      <tr><td><code>192.168.10.100</code></td><td>CLI01 — Windows 10</td><td>Cliente de testes.</td></tr>
+      <tr><td><code>192.168.10.101</code></td><td>CLI02 — Windows 10</td><td>Segundo cliente.</td></tr>
+      <tr><td><code>192.168.10.102</code></td><td>FS01 — Windows 10</td><td>Servidor de arquivos básico da Aula 02.</td></tr>
+      <tr><td><code>192.168.10.110</code>–<code>.200</code></td><td>Faixa DHCP</td><td>Entregue dinamicamente aos clientes.</td></tr>
+      <tr><td><code>192.168.10.254</code></td><td>Reserva de laboratório</td><td>Não usar em hosts comuns.</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:8px;">Use esta tabela como base da planilha de endereçamento e registre qualquer reserva nova antes de configurar a VM.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Roteamento e IPv6</span>
+  <h2>Gateway padrão e endereçamento dual stack</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Gateway padrão</h3>
+      <p>É o endereço para onde o host envia pacotes destinados a outra rede. No laboratório, o gateway planejado é <code>192.168.10.1</code> (FW01).</p>
+      <p>Sem gateway correto, o host fala com a LAN, mas não sai para outras redes.</p>
+    </div>
+    <div class="card highlight">
+      <h3>IPv6 e dual stack</h3>
+      <p>IPv6 usa 128 bits e permite muito mais endereços. Em dual stack, o equipamento mantém IPv4 e IPv6 ao mesmo tempo.</p>
+      <p>Nesta UC, o foco operacional é IPv4; IPv6 aparece como evolução e planejamento futuro.</p>
+    </div>
+  </div>
+  <div class="code-box"><span class="comment"># Ver rota padrão e vizinhos no Windows</span><br>route print<br>arp -a<br><br><span class="comment"># Testar a saída para o gateway</span><br>ping 192.168.10.1</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Laboratório</span>
+  <h2>Desenhar a topologia e montar a planilha</h2>
+  <p class="lead">Nesta aula nenhuma VM é obrigatória: o foco é planejamento e documentação no host, usando draw.io/diagrams.net e uma planilha.</p>
+  <div class="flow">
+    <div class="flow-step"><strong>1</strong>Topologia física</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2</strong>Topologia lógica</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3</strong>IPs por setor</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4</strong>Planilha e reservas</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5</strong>Revisão da turma</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:8px;">
+    <div class="card">
+      <h3>O diagrama precisa mostrar</h3>
+      <ul>
+        <li>Internet, firewall/pfSense e switch central.</li>
+        <li>Rack, patch panel e access point.</li>
+        <li>Servidores DC01, APP01, DB01 e clientes.</li>
+        <li>Redes, VLANs e faixas de IP.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>A planilha precisa conter</h3>
+      <ul>
+        <li>Equipamento, setor e responsável.</li>
+        <li>IP, máscara, gateway e VLAN.</li>
+        <li>Tipo: fixo, reserva ou DHCP.</li>
+        <li>Status e data de atualização.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Validação</span>
+  <h2>Revisar antes de considerar pronto</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card highlight">
+      <h3>Checklist do diagrama</h3>
+      <ul>
+        <li>Nenhum IP repetido na mesma rede.</li>
+        <li>Gateway coerente com a rede de cada setor.</li>
+        <li>Servidores fora da faixa DHCP.</li>
+        <li>Todos os pontos têm switch e caminho até o gateway.</li>
+        <li>Wi-Fi de visitantes separado da rede corporativa.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Comandos de apoio</h3>
+      <div class="code-box"><span class="comment"># Conferir VMs e snapshots no host</span><br>VBoxManage list vms<br>VBoxManage list runningvms<br><br><span class="comment"># Snapshot antes de mudanças</span><br>VBoxManage snapshot "CLI01" take "baseline-aula03"</div>
+      <p class="small" style="margin-top:8px;">Se as VMs estiverem ligadas, teste a comunicação entre CLI01 e CLI02 com <code>ping</code>.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Evidência da aula:</strong> diagrama exportado (PNG/PDF), planilha de endereçamento e registro da revisão com as inconsistências corrigidas.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Fechamento</span>
+  <h2>Troubleshooting, boas práticas e próxima aula</h2>
+  <div class="grid cols-2" style="margin-top:10px;">
+    <div class="card warning">
+      <h3>Problemas comuns</h3>
+      <ul>
+        <li><strong>IP em conflito:</strong> conferir a planilha e o DHCP.</li>
+        <li><strong>Host sem saída:</strong> gateway ou máscara incorretos.</li>
+        <li><strong>Setor isolado:</strong> VLAN ou porta de switch mal configurada.</li>
+        <li><strong>Wi-Fi na rede corporativa:</strong> SSID/VLAN de visitantes não separada.</li>
+        <li><strong>Diagrama desatualizado:</strong> registrar a mudança no mesmo dia.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Boas práticas</h3>
+      <ul>
+        <li>Uma fonte única de verdade para IPs e reservas.</li>
+        <li>Padronizar nomes de hosts e portas.</li>
+        <li>Reservar faixas para servidores, DHCP e testes.</li>
+        <li>Revisar o diagrama a cada mudança de bloco.</li>
+        <li>Guardar evidências no portfólio do projeto integrador.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="next">
+    <span>Próxima aula</span>
+    <strong>Aula 04 - Protocolos e serviços de rede</strong>
+    <p>Modelo OSI e TCP/IP, TCP versus UDP, portas essenciais, DNS, DHCP e ferramentas de diagnóstico como ping, nslookup e Wireshark.</p>
+  </div>
+</section>
+
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

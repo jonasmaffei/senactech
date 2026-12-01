@@ -33,7 +33,20 @@
 
 ---
 
-### Parte B — Mapeamento Automático de Unidade de Rede (Drive Mapping)
+### Parte B — Bloqueio Automático de Tela
+1. No console `gpmc.msc`, clique com o botão direito na OU **NexaTech → Computadores** &rarr; **Create a GPO in this domain, and Link it here...**.
+2. **Name:** `GPO_Bloqueio_Tela` &rarr; **OK**.
+3. Clique com o botão direito na GPO &rarr; **Edit...**.
+4. Navegue até:
+   ```text
+   Computer Configuration -> Policies -> Windows Settings -> Security Settings -> Local Policies -> Security Options
+   ```
+5. Configure **Interactive logon: Machine inactivity limit** para **900 segundos** (15 minutos).
+6. Feche o editor.
+
+---
+
+### Parte C — Mapeamento Automático de Unidade de Rede (Drive Mapping)
 1. No console `gpmc.msc`, clique com botão direito na sub-OU **NexaTech** &rarr; **Create a GPO in this domain, and Link it here...**.
 2. **Name:** `GPO_Mapeamento_Rede_Z` &rarr; Clique em **OK**.
 3. Clique com o botão direito na nova GPO &rarr; **Edit...**.

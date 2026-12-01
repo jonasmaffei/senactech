@@ -108,6 +108,40 @@
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
   .code-box span.orange { color: var(--accent-3); }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
+
+  /* Fluxo de passos */
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
+  }
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+
+  /* Aviso e fechamento */
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
+  }
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
 
   /* Tabela de Comparação de Camadas */
   .layers-table {
@@ -170,47 +204,253 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 20</div>
-  <div id="counter">1 / 3</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
 <section class="slide active">
               <span class="kicker">UC7 · Bloco 4 · Aula 20</span>
-              <h1>Instalação do Ubuntu Server 24.04 LTS</h1>
-              <p class="lead">Entenda a filosofia de servidores sem interface gráfica (CLI pura), particionamento de disco e configuração de rede estática com Netplan.</p>
+              <h1>Instalação e configuração inicial do Ubuntu Server</h1>
+              <p class="lead">Instale o Ubuntu Server 24.04 LTS sem interface gráfica nas VMs <strong>APP01</strong> e <strong>DB01</strong>, com particionamento planejado, IP fixo, SSH e atualizações.</p>
               <div class="meta-row">
                 <span class="pill">Carga: 3 horas</span>
-                <span class="pill">Linux Server</span>
-                <span class="pill">Netplan & YAML</span>
+                <span class="pill">Ubuntu Server 24.04 LTS</span>
+                <span class="pill">VirtualBox</span>
+                <span class="pill">Netplan</span>
               </div>
               <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
             </section>
+
 <section class="slide">
-              <span class="kicker">Rede no Ubuntu</span>
-              <h2>Configuração de Rede com Netplan (YAML)</h2>
-              <p class="lead">No Ubuntu Server moderno, a rede é definida em arquivos estruturados em YAML dentro de <code>/etc/netplan/</code>.</p>
+              <span class="kicker">Contexto</span>
+              <h2>Por que um servidor sem interface gráfica?</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>Menos superfície de ataque</h3>
+                  <p>Sem ambiente gráfico, há menos pacotes, serviços e portas expostas. O servidor faz apenas o que precisa fazer.</p>
+                </div>
+                <div class="card">
+                  <h3>Menos consumo de recursos</h3>
+                  <p>RAM e CPU ficam disponíveis para DNS, web e monitoramento — ideal para as VMs de 2 GB do laboratório.</p>
+                </div>
+                <div class="card">
+                  <h3>Administração remota</h3>
+                  <p>O acesso é feito por SSH e terminal. É o modelo usado em nuvem e em servidores corporativos.</p>
+                </div>
+                <div class="card highlight">
+                  <h3>Instalação documentada</h3>
+                  <p>A NexaTech precisa do servidor Linux base: tudo o que for decidido na instalação deve virar evidência no portfólio.</p>
+                </div>
+              </div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Planejamento</span>
+              <h2>As VMs da aula: APP01 e DB01</h2>
+              <table class="layers-table">
+                <thead>
+                  <tr><th>VM</th><th>Papel</th><th>RAM</th><th>Disco</th><th>IP interno</th><th>Hostname</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>APP01</strong></td><td>Aplicação, web, DNS/DHCP de prática</td><td>2 GB</td><td>50 GB</td><td><code>192.168.10.20/24</code></td><td><code>app01</code></td></tr>
+                  <tr><td><strong>DB01</strong></td><td>Banco de dados e serviços de apoio</td><td>2 GB</td><td>50 GB</td><td><code>192.168.10.30/24</code></td><td><code>db01</code></td></tr>
+                </tbody>
+              </table>
+              <div class="note"><strong>Rede interna:</strong> todas as VMs usam o segmento <code>rede-nexatech</code> em <code>192.168.10.0/24</code>, com gateway <code>192.168.10.1</code> (FW01) e DNS <code>192.168.10.2</code> (DC01).</div>
+              <p class="small">Cada VM leva dois adaptadores: <strong>Adaptador 1 — NAT</strong> (internet/atualizações) e <strong>Adaptador 2 — Rede Interna rede-nexatech</strong>.</p>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Particionamento</span>
+              <h2>Um disco, quatro decisões</h2>
+              <table class="layers-table">
+                <thead>
+                  <tr><th>Ponto de montagem</th><th>Tamanho</th><th>Sistema de arquivos</th><th>Por quê</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>/boot/efi</code></td><td>200 MB</td><td>FAT32</td><td>Inicialização UEFI da VM</td></tr>
+                  <tr><td><code>/</code></td><td>20 GB</td><td>ext4</td><td>Sistema, pacotes e configurações</td></tr>
+                  <tr><td><code>/home</code></td><td>25 GB</td><td>ext4</td><td>Separa dados de usuários do sistema</td></tr>
+                  <tr><td><code>swap</code></td><td>2 GB</td><td>swap</td><td>Reserva para pressão de memória</td></tr>
+                </tbody>
+              </table>
+              <div class="grid cols-2" style="margin-top:12px;">
+                <div class="card"><h3>Por que separar <code>/home</code>?</h3><p>Permite reinstalar o sistema sem apagar os dados e aplicar cotas ou backups só no diretório de usuários.</p></div>
+                <div class="card warning"><h3>Atenção ao apagar</h3><p>O instalador apaga o disco virtual escolhido. Confirme que está na VM correta antes de prosseguir.</p></div>
+              </div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Instalação</span>
+              <h2>Passo a passo no instalador</h2>
+              <div class="flow">
+                <div class="flow-step"><strong>01</strong>Criar a VM</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>02</strong>Anexar a ISO</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>03</strong>Idioma e teclado</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>04</strong>Disco manual</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>05</strong>Usuário e hostname</div>
+              </div>
+              <div class="grid cols-2" style="margin-top:10px;">
+                <div class="card">
+                  <h3>Escolhas do laboratório</h3>
+                  <p>Instalação <strong>Ubuntu Server</strong> padrão (não a minimizada), sem snaps opcionais e <strong>com OpenSSH server</strong> marcado.</p>
+                </div>
+                <div class="card">
+                  <h3>Contas</h3>
+                  <p>Crie o usuário administrativo da equipe no grupo <code>sudo</code>. O usuário <code>root</code> permanece sem login direto.</p>
+                </div>
+              </div>
+              <div class="note"><strong>Snapshot:</strong> ao terminar a instalação e validar a rede, desligue a VM e crie o snapshot <code>baseline-uc7</code> no VirtualBox.</div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Rede</span>
+              <h2>IP fixo com Netplan</h2>
+              <p>No Ubuntu Server 24.04 a rede é declarada em YAML no arquivo <code>/etc/netplan/50-cloud-init.yaml</code>.</p>
               <div class="code-box">
+                <span class="comment"># /etc/netplan/50-cloud-init.yaml — APP01</span><br>
                 network:<br>
                 &nbsp;&nbsp;version: 2<br>
                 &nbsp;&nbsp;ethernets:<br>
                 &nbsp;&nbsp;&nbsp;&nbsp;enp0s3:<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dhcp4: no<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;addresses:<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <span class="green">192.168.10.20/24</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dhcp4: false<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;addresses: [<span class="green">192.168.10.20/24</span>]<br>
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;routes:<br>
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- to: default<br>
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;via: <span class="orange">192.168.10.1</span><br>
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nameservers:<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;addresses: [<span class="green">192.168.10.10</span>, 1.1.1.1]
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;addresses: [<span class="green">192.168.10.2</span>, 1.1.1.1]
               </div>
-              <p class="hint">Após editar o arquivo, execute <code>sudo netplan apply</code> para ativar as alterações imediatamente.</p>
+              <p class="hint">Confirme os nomes das interfaces com <code>ip -br address</code>. Valide com <code>sudo netplan try</code> e aplique com <code>sudo netplan apply</code>. No DB01, use <code>192.168.10.30</code>.</p>
             </section>
+
+<section class="slide">
+              <span class="kicker">Identidade e acesso</span>
+              <h2>Hostname, SSH e horário</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>Nome do servidor</h3>
+                  <div class="code-box">
+                    sudo hostnamectl set-hostname app01<br>
+                    hostnamectl<br><br>
+                    <span class="comment"># /etc/hosts</span><br>
+                    127.0.1.1 app01.nexatech.local app01<br>
+                    192.168.10.20 app01
+                  </div>
+                </div>
+                <div class="card highlight">
+                  <h3>SSH e sincronização</h3>
+                  <div class="code-box">
+                    sudo systemctl status ssh<br>
+                    sudo systemctl enable --now ssh<br><br>
+                    timedatectl<br>
+                    sudo timedatectl set-timezone America/Sao_Paulo
+                  </div>
+                </div>
+              </div>
+              <p class="small">O SSH permite administrar o servidor sem o console do VirtualBox. O horário correto é essencial para logs e certificados.</p>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Atualizações e firewall</span>
+              <h2>Fechar a instalação com segurança</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>APT</h3>
+                  <div class="code-box">
+                    sudo apt update<br>
+                    sudo apt upgrade -y<br>
+                    sudo apt install -y ufw<br>
+                    sudo reboot
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>ufw</h3>
+                  <div class="code-box">
+                    sudo ufw default deny incoming<br>
+                    sudo ufw default allow outgoing<br>
+                    sudo ufw allow OpenSSH<br>
+                    sudo ufw enable<br>
+                    sudo ufw status verbose
+                  </div>
+                </div>
+              </div>
+              <div class="note"><strong>Ordem importa:</strong> libere o SSH antes de ativar o ufw, senão você perde o acesso remoto ao servidor.</div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Laboratório</span>
+              <h2>Sequência prática da aula</h2>
+              <div class="flow">
+                <div class="flow-step"><strong>Etapa 1</strong>Criar APP01 e DB01 com NAT + rede interna</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 2</strong>Particionar EFI, /, /home e swap</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 3</strong>Instalar sem GUI, com OpenSSH</div>
+              </div>
+              <div class="flow">
+                <div class="flow-step"><strong>Etapa 4</strong>Configurar IP fixo e hostname</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 5</strong>Atualizar, ativar ufw e testar SSH</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 6</strong>Snapshot e evidências</div>
+              </div>
+              <div class="grid cols-2" style="margin-top:8px;">
+                <div class="card"><h3>APP01</h3><p><code>192.168.10.20</code> · hostname <code>app01</code></p></div>
+                <div class="card"><h3>DB01</h3><p><code>192.168.10.30</code> · hostname <code>db01</code></p></div>
+              </div>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Validação</span>
+              <h2>Como provar que a instalação funcionou</h2>
+              <div class="code-box">
+                <span class="comment"># Endereços e rotas</span><br>
+                ip -br address<br>
+                ip route<br><br>
+                <span class="comment"># Conectividade com gateway e DC01</span><br>
+                ping -c 3 192.168.10.1<br>
+                ping -c 3 192.168.10.2<br><br>
+                <span class="comment"># Serviços e firewall</span><br>
+                systemctl status ssh --no-pager<br>
+                sudo ufw status verbose<br>
+                hostnamectl
+              </div>
+              <p class="small">Registre as saídas no checklist. No cliente, teste <code>ssh usuario@192.168.10.20</code> e confirme o hostname exibido no prompt.</p>
+            </section>
+
+<section class="slide">
+              <span class="kicker">Troubleshooting</span>
+              <h2>Problemas comuns na instalação</h2>
+              <table class="layers-table">
+                <thead>
+                  <tr><th>Sintoma</th><th>Causa provável</th><th>Solução</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>VM não inicia</td><td>VT-x/AMD-V desabilitada</td><td>Habilitar virtualização na BIOS/UEFI</td></tr>
+                  <tr><td>Sem IP em <code>enp0s3</code></td><td>Adaptador ausente ou rede interna com outro nome</td><td>Conferir <code>rede-nexatech</code> nas configurações da VM</td></tr>
+                  <tr><td><code>netplan apply</code> falha</td><td>Erro de indentação no YAML</td><td>Validar com <code>sudo netplan try</code> e corrigir espaços</td></tr>
+                  <tr><td>Sem internet</td><td>NAT ausente ou DNS inacessível</td><td>Conferir Adaptador 1 e testar <code>ping 1.1.1.1</code></td></tr>
+                  <tr><td>SSH recusado</td><td>Serviço parado ou ufw bloqueando</td><td><code>systemctl status ssh</code> e <code>ufw allow OpenSSH</code></td></tr>
+                </tbody>
+              </table>
+            </section>
+
 <section class="slide">
               <span class="kicker">Fechamento</span>
-              <h2>Conclusão da Aula 20</h2>
+              <h2>Boas práticas e próxima aula</h2>
+              <div class="grid cols-3" style="margin-top:10px;">
+                <div class="card"><span class="card-num">01</span><h3>Documente</h3><p>Guarde IPs, partições, versões e prints no portfólio do projeto integrador.</p></div>
+                <div class="card"><span class="card-num">02</span><h3>Padronize</h3><p>Use os mesmos nomes, IPs e hostnames em todas as VMs da equipe.</p></div>
+                <div class="card"><span class="card-num">03</span><h3>Proteja</h3><p>SSH liberado no ufw, root sem login e sistema atualizado antes de seguir.</p></div>
+              </div>
               <div class="next">
                 <span>Próxima Aula</span>
-                <strong>Aula 21 - Administração e Operação do Linux</strong>
-                <p>Gerenciamento de pacotes APT, systemd (daemons e serviços), processos e comandos de diagnóstico.</p>
+                <strong>Aula 21 - Administração e operação do Linux</strong>
+                <p>APT, systemd, journalctl, processos, disco, cron e systemd timers para operar o servidor com rotina.</p>
               </div>
             </section>
 </main>

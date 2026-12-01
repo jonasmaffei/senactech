@@ -73,7 +73,7 @@ VBoxManage --version
 
 | VM | Sistema | RAM | vCPU | Disco | IP |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| DC01 | Windows Server 2022/2025 | 4 GB | 2 | 60 GB | 192.168.10.10 |
+| DC01 | Windows Server 2022/2025 | 4 GB | 2 | 60 GB | 192.168.10.2 |
 | APP01 | Ubuntu Server 24.04 LTS | 2 GB | 2 | 50 GB | 192.168.10.20 |
 | DB01 | Ubuntu Server 24.04 LTS | 2 GB | 2 | 50 GB | 192.168.10.30 |
 | CLI01 | Windows 10 | 4 GB | 2 | 40 GB | 192.168.10.100 (ou DHCP) |
@@ -121,7 +121,7 @@ network:
         - to: default
           via: 192.168.10.1
       nameservers:
-        addresses: [192.168.10.10]
+        addresses: [192.168.10.2]
 ```
 
 > Use `192.168.10.20` no APP01 e `192.168.10.30` no DB01. O nome da interface pode variar (`enp0s8`, `enp0s9`). Confira com `ip -br addr`. Aplique com `sudo netplan apply`.

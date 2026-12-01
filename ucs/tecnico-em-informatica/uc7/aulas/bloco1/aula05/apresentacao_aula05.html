@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aula 05 - Redes dentro do VirtualBox e Comunicação entre VMs | UC7</title>
+<title>Aula 05 - Hardware de servidor, armazenamento e RAID | UC7</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -84,6 +84,8 @@
   }
   .card h3 { line-height: 1.3; }
   .card p { font-size: .92rem; margin: 0; }
+  .card ul { margin: 6px 0 0 18px; padding: 0; font-size: .88rem; color: var(--muted); }
+  .card li { margin-bottom: 4px; }
   .card-num {
     display: inline-block; font-size: .7rem; letter-spacing: .12em;
     color: var(--accent-2); font-weight: 700; margin-bottom: 4px;
@@ -100,49 +102,56 @@
     border-color: rgba(239,68,68,.5);
     background: linear-gradient(180deg, rgba(239,68,68,.12), var(--panel-2));
   }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
+    color: #a5b4fc; background: rgba(99,102,241,.14);
+    padding: 1px 5px; border-radius: 4px;
+  }
   .code-box {
     background: #060913; border: 1px solid var(--border);
     border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
     font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
+    line-height: 1.6;
   }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
   .code-box span.comment { color: #64748b; }
   .code-box span.green { color: var(--accent-2); }
   .code-box span.orange { color: var(--accent-3); }
 
-  /* Tabela de Comparação de Camadas */
   .layers-table {
-    width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: 8px;
+    width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: 8px;
   }
   .layers-table th, .layers-table td {
-    padding: 8px 12px; border: 1px solid var(--border); text-align: left;
+    padding: 7px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top;
   }
-  .layers-table th {
-    background: var(--panel-2); color: var(--text); font-weight: 600;
-  }
+  .layers-table th { background: var(--panel-2); color: var(--text); font-weight: 600; }
   .layers-table tr:nth-child(even) { background: rgba(255,255,255,.02); }
-  .badge {
-    display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: .75rem; font-weight: bold;
-  }
-  .b-app { background: #3b82f6; color: white; }
-  .b-trans { background: #8b5cf6; color: white; }
-  .b-net { background: #10b981; color: white; }
-  .b-link { background: #f59e0b; color: #1e1e1e; }
-  .b-phy { background: #64748b; color: white; }
+  .layers-table td code { white-space: nowrap; }
 
-  /* Diagrama de Encapsulamento */
-  .encap-flow {
-    display: flex; flex-direction: column; gap: 8px; margin: 10px 0;
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; min-width: 120px;
   }
-  .encap-step {
-    display: flex; align-items: center; gap: 10px; font-size: .88rem;
+  .flow-step strong {
+    display: block; color: var(--accent-2); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
   }
-  .encap-layer {
-    width: 140px; padding: 6px 10px; border-radius: 6px; font-weight: bold; text-align: center;
+  .flow-arrow { color: var(--accent-2); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
+    color: var(--text); margin-top: 10px;
   }
-  .encap-pdu {
-    padding: 6px 12px; background: #060913; border: 1px dashed var(--border); border-radius: 6px;
-    font-family: monospace; color: var(--accent-2); flex: 1;
+  .note strong { color: var(--accent-3); }
+  .next {
+    margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2); border-radius: var(--radius);
+    background: var(--panel);
   }
+  .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
+  .small { font-size: .82rem; }
 
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
@@ -170,74 +179,291 @@
 <div id="progress"></div>
 <header id="topbar">
   <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 05</div>
-  <div id="counter">1 / 5</div>
+  <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
+
 <section class="slide active">
-              <span class="kicker">UC7 · Aula 05</span>
-              <h1>Redes no VirtualBox e Comunicação entre VMs</h1>
-              <p class="lead">Entenda a fundo os adaptadores virtuais do VirtualBox e configure a comunicação bidirecional de duas VMs em uma Rede Interna isolada.</p>
-              <div class="meta-row">
-                <span class="pill">Carga: 3 horas</span>
-                <span class="pill">Rede Virtual</span>
-                <span class="pill">Comunicação CLI01 e CLI02</span>
-              </div>
-              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-            </section>
+  <span class="kicker">UC7 · Bloco 1 · Aula 05</span>
+  <h1>Hardware de servidor, armazenamento e RAID</h1>
+  <p class="lead">O orçamento permite um servidor físico. Antes de comprar, a equipe precisa justificar CPU, memória, discos, fonte e o arranjo de RAID que sustentará a NexaTech.</p>
+  <div class="meta-row">
+    <span class="pill">Carga: 3 horas</span>
+    <span class="pill">BIOS/UEFI e POST</span>
+    <span class="pill">SAS, SATA e NVMe</span>
+    <span class="pill">RAID 0, 1, 5, 6 e 10</span>
+  </div>
+  <div class="grid cols-3" style="margin-top:20px;">
+    <div class="card highlight"><span class="card-num">01</span><h3>Dimensionar</h3><p>Escolher CPU, RAM e discos compatíveis com o papel do servidor.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Proteger</h3><p>Usar RAID para tolerar falhas de disco, sem confundir com backup.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Justificar</h3><p>Registrar custo, capacidade útil e riscos na planilha de especificação.</p></div>
+  </div>
+  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+</section>
+
 <section class="slide">
-              <span class="kicker">Modos de Rede</span>
-              <h2>Comparativo dos 4 Modos Principais do VirtualBox</h2>
-              <table class="layers-table" style="margin-top:10px;">
-                <thead>
-                  <tr><th>Modo de Rede</th><th>Acessa a Internet?</th><th>Comunica com o Host Real?</th><th>Comunica com outras VMs?</th><th>Cenário Típico</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>NAT</strong></td><td>Sim</td><td>Não</td><td>Não (cada VM em um NAT próprio)</td><td>Navegação simples e downloads.</td></tr>
-                  <tr><td><strong>Placa em Modo Bridge</strong></td><td>Sim</td><td>Sim (mesma rede física)</td><td>Sim (como PCs reais)</td><td>Acesso direto ao roteador físico da sala.</td></tr>
-                  <tr><td><strong>Host-Only (Hospedeiro)</strong></td><td>Não</td><td>Sim (cria placa virtual no host)</td><td>Sim (se estiverem na mesma placa)</td><td>Administrar VMs pelo host sem internet.</td></tr>
-                  <tr><td><strong style="color:var(--accent-2);">Rede Interna (Internal)</strong></td><td>Não</td><td>Não (totalmente isolada)</td><td><strong style="color:var(--accent-2);">SIM (na mesma rede interna)</strong></td><td>Simulação fiel de switches corporativos.</td></tr>
-                </tbody>
-              </table>
-            </section>
+  <span class="kicker">Contexto</span>
+  <h2>A decisão que vem antes da virtualização</h2>
+  <p class="lead">A NexaTech tem orçamento para <strong>um servidor físico</strong>. Uma compra mal dimensionada limita o desempenho e coloca os dados em risco.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>O que precisa ser decidido</h3>
+      <ul>
+        <li>Quantidade de núcleos e memória RAM.</li>
+        <li>Tipo e quantidade de discos.</li>
+        <li>Nível de RAID e tolerância a falhas.</li>
+        <li>Fonte, refrigeração e gerenciamento remoto.</li>
+      </ul>
+    </div>
+    <div class="card warning">
+      <h3>Risco de decidir sem método</h3>
+      <p>Comprar pelo menor preço pode gerar gargalo de CPU, falta de espaço, ausência de redundância e retrabalho. A especificação precisa de <strong>critério técnico e justificativa</strong>.</p>
+    </div>
+  </div>
+  <table class="layers-table">
+    <thead><tr><th>Entrega da aula</th><th>Formato</th><th>Critério de sucesso</th></tr></thead>
+    <tbody>
+      <tr><td>Especificação técnica do servidor</td><td>Planilha ou documento</td><td>CPU, memória, discos e RAID justificados com custo e capacidade.</td></tr>
+    </tbody>
+  </table>
+</section>
+
 <section class="slide">
-              <span class="kicker">Prática de Laboratório</span>
-              <h2>Conectando Duas VMs na Mesma Rede Interna</h2>
-              <p class="lead">Para que duas VMs se comuniquem, duas condições são obrigatórias:</p>
-              <div class="grid cols-2" style="margin-top:14px;">
-                <div class="card">
-                  <h3>1. Condição de Camada 2 (VirtualBox)</h3>
-                  <p>Ambas as VMs devem estar com o adaptador configurado como <strong>Rede Interna</strong> e com <strong>EXATAMENTE O MESMO NOME</strong> (ex: <code>rede-nexatech</code>).</p>
-                  <p>O VirtualBox cria um switch virtual conectando as duas placas.</p>
-                </div>
-                <div class="card highlight">
-                  <h3>2. Condição de Camada 3 (IPv4)</h3>
-                  <p>Ambas as máquinas devem ter IPs estáticos configurados na mesma sub-rede:</p>
-                  <p>VM 1: <code>192.168.10.100</code> | Máscara: <code>255.255.255.0</code></p>
-                  <p>VM 2: <code>192.168.10.101</code> | Máscara: <code>255.255.255.0</code></p>
-                </div>
-              </div>
-            </section>
+  <span class="kicker">Fundamentos</span>
+  <h2>BIOS/UEFI, POST e CMOS</h2>
+  <p class="lead">Antes do sistema operacional, o firmware inicializa o hardware e entrega o controle ao disco de boot.</p>
+  <div class="flow">
+    <div class="flow-step"><strong>1. Energia</strong>Fonte entrega tensão à placa.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2. POST</strong>Teste de CPU, RAM e dispositivos.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3. Firmware</strong>BIOS/UEFI lê a configuração.</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4. Boot</strong>Carrega o sistema do disco.</div>
+  </div>
+  <div class="grid cols-2" style="margin-top:10px;">
+    <div class="card">
+      <h3>Por que importa no servidor</h3>
+      <p>É no firmware que se habilita <strong>VT-x/AMD-V</strong> (necessário ao VirtualBox), a ordem de boot, o modo UEFI e o gerenciamento remoto.</p>
+    </div>
+    <div class="card">
+      <h3>CMOS e configuração</h3>
+      <p>A CMOS guarda data, hora e parâmetros básicos. Em servidores, a configuração crítica deve ser documentada e protegida por senha.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Atenção:</strong> sem virtualização habilitada na BIOS/UEFI, as VMs do laboratório não iniciam — mesmo com o VirtualBox instalado corretamente.</div>
+</section>
+
 <section class="slide">
-              <span class="kicker">Comandos e Teste de Ping</span>
-              <h2>Validando a Comunicação</h2>
-              <div class="code-box">
-                <span class="comment"># Na VM 1 (CLI01), pingar a VM 2 (CLI02):</span><br>
-                ping 192.168.10.101<br><br>
-                <span class="comment"># Na VM 2 (CLI02), pingar a VM 1 (CLI01):</span><br>
-                ping 192.168.10.100<br><br>
-                <span class="comment"># Dica: Se o ping der 'Esgotado o tempo limite', desative temporariamente</span><br>
-                <span class="comment"># o Firewall do Windows para permitir requisições de eco ICMPv4.</span>
-              </div>
-            </section>
+  <span class="kicker">Processamento e memória</span>
+  <h2>CPU, núcleos e memória ECC</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>CPU</h3>
+      <ul>
+        <li><strong>Núcleos</strong> executam tarefas em paralelo; threads ajudam em cargas concorrentes.</li>
+        <li>Servidores de arquivos e domínio exigem menos CPU; banco e virtualização exigem mais.</li>
+        <li>Mais núcleos nem sempre significam mais desempenho: depende da carga.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Memória</h3>
+      <ul>
+        <li><strong>ECC</strong> detecta e corrige erros de bit — essencial em servidores.</li>
+        <li>Memória insuficiente gera swap e derruba o desempenho.</li>
+        <li>Reserve folga para o hipervisor e para picos de uso.</li>
+      </ul>
+    </div>
+  </div>
+  <table class="layers-table">
+    <thead><tr><th>Papel</th><th>Perfil de recurso</th><th>Prioridade</th></tr></thead>
+    <tbody>
+      <tr><td>Controlador de domínio / DNS / DHCP</td><td>Pouca CPU, RAM moderada, disco pequeno</td><td>Disponibilidade</td></tr>
+      <tr><td>Servidor web / aplicação</td><td>CPU e RAM conforme a aplicação</td><td>Desempenho</td></tr>
+      <tr><td>Banco de dados</td><td>RAM alta, disco rápido e redundante</td><td>IOPS e integridade</td></tr>
+    </tbody>
+  </table>
+</section>
+
 <section class="slide">
-              <span class="kicker">Fechamento</span>
-              <h2>Próxima Aula</h2>
-              <div class="next">
-                <span>Próxima Aula</span>
-                <strong>Aula 06 - Tipos de Servidores</strong>
-                <p>Catálogo e matriz completa de servidores em redes corporativas: Arquivos, AD, DNS, DHCP, Web, Banco e Borda.</p>
-              </div>
-            </section>
+  <span class="kicker">Armazenamento</span>
+  <h2>Discos SAS, SATA e NVMe</h2>
+  <table class="layers-table">
+    <thead><tr><th>Tecnologia</th><th>Uso típico</th><th>Pontos fortes</th><th>Cuidados</th></tr></thead>
+    <tbody>
+      <tr><td><strong>SATA</strong></td><td>Servidores de entrada e backup</td><td>Baixo custo e grande capacidade</td><td>Menor desempenho e fila simples</td></tr>
+      <tr><td><strong>SAS</strong></td><td>Servidores corporativos e RAID</td><td>Confiabilidade, hot swap e filas maiores</td><td>Custo mais alto</td></tr>
+      <tr><td><strong>NVMe</strong></td><td>Banco, cache e alta performance</td><td>Latência muito baixa e alto IOPS</td><td>Custo por GB e aquecimento</td></tr>
+    </tbody>
+  </table>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>HDD x SSD</h3>
+      <p>HDD entrega capacidade barata; SSD/NVMe entrega IOPS e resposta. O servidor pode combinar os dois: SSD para sistema e banco, HDD para arquivos e backup.</p>
+    </div>
+    <div class="card">
+      <h3>Capacidade x desempenho</h3>
+      <p>Disco cheio perde desempenho. Planeje pelo menos 20% de folga e separe dados de sistema quando possível.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">RAID</span>
+  <h2>Níveis de RAID e tolerância a falhas</h2>
+  <p class="lead">RAID combina discos para ganhar desempenho, capacidade ou redundância. O nível escolhido define quantas falhas o arranjo suporta.</p>
+  <table class="layers-table">
+    <thead><tr><th>Nível</th><th>Discos mínimos</th><th>Capacidade útil</th><th>Falhas toleradas</th><th>Indicação</th></tr></thead>
+    <tbody>
+      <tr><td><strong>RAID 0</strong></td><td>2</td><td>100%</td><td>Nenhuma</td><td>Teste e desempenho, nunca dados críticos.</td></tr>
+      <tr><td><strong>RAID 1</strong></td><td>2</td><td>50%</td><td>1 disco por espelho</td><td>Sistema operacional e dados pequenos.</td></tr>
+      <tr><td><strong>RAID 5</strong></td><td>3</td><td>(n − 1) discos</td><td>1 disco</td><td>Equilíbrio entre capacidade e proteção.</td></tr>
+      <tr><td><strong>RAID 6</strong></td><td>4</td><td>(n − 2) discos</td><td>2 discos</td><td>Discos grandes e reconstrução demorada.</td></tr>
+      <tr><td><strong>RAID 10</strong></td><td>4</td><td>50%</td><td>1 por espelho</td><td>Banco e cargas de alta escrita.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Regra de ouro:</strong> RAID aumenta a disponibilidade, mas <strong>não substitui backup</strong>. Ele não protege contra exclusão acidental, ransomware ou corrupção lógica.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Cálculo</span>
+  <h2>Capacidade útil na prática</h2>
+  <p class="lead">Antes de comprar, calcule a capacidade real do arranjo. A paridade e o espelhamento reduzem o espaço disponível.</p>
+  <div class="code-box">
+    <span class="comment"># Exemplos com discos de 1 TB e 2 TB</span><br>
+    RAID 1 &nbsp;→ 2 × 1 TB = <span class="green">1 TB úteis</span><br>
+    RAID 5 &nbsp;→ 4 × 2 TB = <span class="green">6 TB úteis</span> (1 disco de paridade)<br>
+    RAID 6 &nbsp;→ 6 × 2 TB = <span class="green">8 TB úteis</span> (2 discos de paridade)<br>
+    RAID 10 → 4 × 1 TB = <span class="green">2 TB úteis</span> (50% de espelho)<br><br>
+    <span class="comment"># Fórmulas</span><br>
+    RAID 1&nbsp;: capacidade de 1 disco<br>
+    RAID 5&nbsp;: (n − 1) × capacidade do disco<br>
+    RAID 6&nbsp;: (n − 2) × capacidade do disco<br>
+    RAID 10: (n ÷ 2) × capacidade do disco
+  </div>
+  <p class="small" style="margin-top:10px;">Fabricantes vendem em TB decimais; o sistema pode exibir TiB. A diferença não é defeito — é unidade de medida.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Servidor físico</span>
+  <h2>Redundância, hot swap e gerenciamento remoto</h2>
+  <div class="grid cols-3" style="margin-top:12px;">
+    <div class="card">
+      <span class="card-num">01</span>
+      <h3>Fontes redundantes</h3>
+      <p>Duas fontes permitem trocar uma com o servidor ligado. Cada fonte deve estar em circuito elétrico independente, se possível.</p>
+    </div>
+    <div class="card">
+      <span class="card-num">02</span>
+      <h3>Hot swap</h3>
+      <p>Discos e fontes substituíveis sem desligar. Exige backplane e controladora compatíveis, além de treinamento da equipe.</p>
+    </div>
+    <div class="card">
+      <span class="card-num">03</span>
+      <h3>Gerenciamento remoto</h3>
+      <p>IPMI, iDRAC ou iLO permitem ligar, desligar e acessar o console mesmo com o sistema operacional fora do ar.</p>
+    </div>
+  </div>
+  <table class="layers-table">
+    <thead><tr><th>Item</th><th>Por que incluir</th><th>Risco se faltar</th></tr></thead>
+    <tbody>
+      <tr><td>Fonte redundante</td><td>Continuidade em falha de energia</td><td>Parada total do servidor</td></tr>
+      <tr><td>Hot spare</td><td>Reconstrução automática do RAID</td><td>Janela longa sem proteção</td></tr>
+      <tr><td>Gerenciamento remoto</td><td>Suporte sem deslocamento</td><td>Diagnóstico lento e caro</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <span class="kicker">Laboratório</span>
+  <h2>Roteiro da aula no VirtualBox</h2>
+  <p class="lead">Nenhuma VM é obrigatória nesta aula. O foco é a especificação do servidor físico e do arranjo de armazenamento.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Passos do roteiro</h3>
+      <ol class="steps" style="font-size:.88rem; margin:6px 0 0 18px; padding:0; color:var(--muted);">
+        <li>Comparar duas configurações de servidor com custo e desempenho.</li>
+        <li>Calcular a capacidade útil de cada arranjo RAID.</li>
+        <li>Escolher discos, memória e fonte com justificativa.</li>
+        <li>Montar a planilha de especificação.</li>
+        <li>Apresentar a proposta e os riscos.</li>
+      </ol>
+    </div>
+    <div class="card highlight">
+      <h3>Antes de começar</h3>
+      <p>Confirme que as VMs da UC estão desligadas ou com snapshot e que a rede interna <code>rede-nexatech</code> está ligada à VM correta.</p>
+      <p style="margin-top:6px;">Registre o estado atual antes de alterar qualquer configuração.</p>
+    </div>
+  </div>
+  <div class="code-box">
+    <span class="comment"># Conferir o estado do laboratório no host</span><br>
+    VBoxManage list vms<br>
+    VBoxManage list runningvms<br>
+    VBoxManage snapshot "NOME_DA_VM" take "baseline-aula05"<br>
+    VBoxManage snapshot "NOME_DA_VM" restore "baseline-aula05"
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Entrega</span>
+  <h2>Planilha de especificação e evidências</h2>
+  <table class="layers-table">
+    <thead><tr><th>Item</th><th>O que registrar</th><th>Exemplo de justificativa</th></tr></thead>
+    <tbody>
+      <tr><td>CPU</td><td>Modelo, núcleos, threads</td><td>Atende às VMs DC01, APP01 e DB01 com folga.</td></tr>
+      <tr><td>Memória</td><td>Capacidade, ECC, expansão</td><td>Reserva 2 GB por VM e margem para picos.</td></tr>
+      <tr><td>Discos</td><td>Tipo, quantidade, capacidade</td><td>SSD para sistema e banco; HDD para arquivos.</td></tr>
+      <tr><td>RAID</td><td>Nível, capacidade útil, falhas toleradas</td><td>RAID 1 para o sistema e RAID 5 para dados.</td></tr>
+      <tr><td>Custo</td><td>Preço total e fonte consultada</td><td>Comparação entre duas propostas.</td></tr>
+      <tr><td>Riscos</td><td>Limitações e plano de mitigação</td><td>Sem hot spare, reduzir janela de reconstrução.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Evidências:</strong> planilha com custo, capacidade e justificativa; capturas de tela ou fontes consultadas; registro das dificuldades e decisões.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Validação e riscos</span>
+  <h2>Troubleshooting da especificação</h2>
+  <table class="layers-table">
+    <thead><tr><th>Sintoma</th><th>Causa provável</th><th>Como tratar</th></tr></thead>
+    <tbody>
+      <tr><td>RAID não aparece no sistema</td><td>Controladora sem driver ou disco não inicializado</td><td>Instalar driver do fabricante e inicializar o volume.</td></tr>
+      <tr><td>Capacidade menor que a soma dos discos</td><td>Paridade, espelhamento ou TB x TiB</td><td>Recalcular a capacidade útil antes de comprar.</td></tr>
+      <tr><td>Disco novo não é reconhecido</td><td>Cabo, backplane ou baia hot swap</td><td>Testar outra baia e conferir o firmware.</td></tr>
+      <tr><td>Servidor não liga</td><td>Fonte ou circuito elétrico</td><td>Testar fonte redundante e tomada independente.</td></tr>
+      <tr><td>Desempenho abaixo do esperado</td><td>Disco lento, cache sem bateria ou volume cheio</td><td>Revisar tipo de disco, cache e ocupação.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Não confunda:</strong> RAID protege contra falha de disco; backup protege contra erro humano, malware e desastre. Os dois são necessários.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Fechamento</span>
+  <h2>Boas práticas e próxima aula</h2>
+  <div class="grid cols-2" style="margin-top:10px;">
+    <div class="card highlight">
+      <h3>Boas práticas</h3>
+      <ul>
+        <li>Documentar a configuração e a capacidade útil.</li>
+        <li>Prever folga de 20% e crescimento futuro.</li>
+        <li>Testar a reconstrução do RAID antes de produção.</li>
+        <li>Manter backup separado e testar a restauração.</li>
+        <li>Atualizar firmware e monitorar os discos.</li>
+      </ul>
+    </div>
+    <div class="card warning">
+      <h3>Para refletir</h3>
+      <p>Quando o RAID aumenta a disponibilidade e quando apenas dá uma falsa sensação de segurança?</p>
+      <p style="margin-top:8px;">A resposta passa por backup, monitoramento e plano de recuperação — não apenas pelo nível de RAID escolhido.</p>
+    </div>
+  </div>
+  <div class="next">
+    <span>Próxima Aula</span>
+    <strong>Aula 06 - Laboratório de servidores: dimensionamento e criação das VMs</strong>
+    <p>Criar e dimensionar DC01, APP01 e DB01 no VirtualBox, com vCPU, RAM, discos e rede interna conforme o papel de cada servidor.</p>
+  </div>
+</section>
+
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

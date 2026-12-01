@@ -298,7 +298,7 @@ A base comum fica em [`laboratorio_virtual/`](laboratorio_virtual/README.md) e a
 
 | VM | Sistema | Papel | IP interno |
 | :--- | :--- | :--- | :--- |
-| **DC01** | Windows Server | AD, arquivos, DNS e DHCP | `192.168.10.10` |
+| **DC01** | Windows Server | AD, arquivos, DNS e DHCP | `192.168.10.2` |
 | **CLI01** | Windows 10 | Cliente | `192.168.10.100` |
 | **CLI02** | Windows 10 | Cliente | `192.168.10.101` |
 | **APP01** | Ubuntu Server 24.04 | Apache + PHP e práticas de DNS/DHCP Linux | `192.168.10.20` |
