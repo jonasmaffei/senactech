@@ -210,7 +210,7 @@ A atividade é considerada **concluída** quando:
 
 ---
 
-> Consulte também: [guia da Aula 11](README.md) e [roteiro de laboratório da Aula 11](laboratorio_virtual/README.md).
+> Consulte também: [guia da Aula 11](../README.md) e [roteiro de laboratório da Aula 11](../laboratorio_virtual/README.md).
 
 ---
 
@@ -218,7 +218,7 @@ A atividade é considerada **concluída** quando:
 
 > **Uso opcional:** o script é um apoio para o professor ou para quem já terminou a prática manual. A entrega continua sendo a criação dos usuários e a comprovação por prints no ADUC.
 >
-> Arquivo completo: [`scripts/criar_usuarios_horizonte.ps1`](scripts/criar_usuarios_horizonte.ps1)
+> Arquivo completo: [`../scripts/criar_usuarios_horizonte.ps1`](../scripts/criar_usuarios_horizonte.ps1)
 
 Execute no `DC-HORIZONTE` como Administrador, **depois** de criar as OUs e os grupos:
 

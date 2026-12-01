@@ -194,8 +194,8 @@ Um relatório individual em PDF contendo:
 
 ## Referências
 
-- [Passo a passo do AD DS](../aula09/passo-a-passo-ad-ds.md) --- configuração inicial, instalação da função e promoção do controlador.
-- [Laboratório da Aula 09](../aula09/laboratorio_virtual/README.md) --- instalação do AD DS e criação do domínio.
-- [Laboratório da Aula 10](../aula10/laboratorio_virtual/README.md) --- DNS do cliente, ingresso no domínio e primeiro logon.
-- [Laboratório da Aula 11](laboratorio_virtual/README.md) --- criação de OUs, grupos, usuários e associação de contas.
-- [Script de criação de usuários](scripts/criar_usuarios_horizonte.ps1) --- apoio opcional para criar as contas no domínio.
+- [Passo a passo do AD DS](../../aula09/passo-a-passo-ad-ds.md) --- configuração inicial, instalação da função e promoção do controlador.
+- [Laboratório da Aula 09](../../aula09/laboratorio_virtual/README.md) --- instalação do AD DS e criação do domínio.
+- [Laboratório da Aula 10](../../aula10/laboratorio_virtual/README.md) --- DNS do cliente, ingresso no domínio e primeiro logon.
+- [Laboratório da Aula 11](../laboratorio_virtual/README.md) --- criação de OUs, grupos, usuários e associação de contas.
+- [Script de criação de usuários](../scripts/criar_usuarios_horizonte.ps1) --- apoio opcional para criar as contas no domínio.

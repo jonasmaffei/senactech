@@ -44,9 +44,9 @@ Nas Aulas 07 e 08, a equipe gerenciou usuários locais máquina por máquina. Ag
 ## Atividade
 
 - **Atividade da aula:** [`atividade.md`](atividade.md) --- estrutura de OUs, grupos e usuários no domínio.
-- **Atividade integradora individual (Aulas 09, 10 e 11):** [`atividade_integradora.md`](atividade_integradora.md) --- cenário novo, do zero: instalação do AD, DNS do cliente, ingresso no domínio, login e pasta compartilhada por grupo do AD.
-- **Versão express de 2 horas:** [`atividade_2h.md`](atividade_2h.md) --- mesma prática, partindo de um snapshot com o domínio já criado.
-- **Avaliação de AD:** [`avaliacao-ad.md`](avaliacao-ad.md) --- infraestrutura completa com outros IPs e usuários: AD, OUs, grupos, ingresso e login.
+- **Atividade integradora individual (Aulas 09, 10 e 11):** [`atividades/atividade_integradora.md`](atividades/atividade_integradora.md) --- cenário novo, do zero: instalação do AD, DNS do cliente, ingresso no domínio, login e pasta compartilhada por grupo do AD.
+- **Versão express de 2 horas:** [`atividades/atividade_2h.md`](atividades/atividade_2h.md) --- mesma prática, partindo de um snapshot com o domínio já criado.
+- **Avaliação de AD:** [`atividades/avaliacao-ad.md`](atividades/avaliacao-ad.md) --- infraestrutura completa com outros IPs e usuários: AD, OUs, grupos, ingresso e login.
 
 ---
 
