@@ -19,6 +19,8 @@
 
 Redes, TCP/IP, hardware, RAID, virtualização, planejamento e plano diretor.
 
+> **Resumo teórico do bloco:** [`resumo/README.md`](resumo/README.md)
+
 **Próximo bloco:** [Bloco 2 - Windows Server](../bloco2/README.md)
 
 > Voltar para o [índice de aulas](../README.md).

@@ -5,8 +5,8 @@ Material organizado em **5 blocos** e **32 aulas de 3 h** (96 h).
 ```text
 aulas/
   README.md
-  bloco1/  Fundamentos e Planejamento (A01-A07)
-  bloco2/  Windows Server (A08-A15)
+  bloco1/  Fundamentos e Planejamento (A01-A07) + resumo/
+  bloco2/  Windows Server (A08-A15) + resumo/
   bloco3/  Redes, Roteamento e Firewall (A16-A19)
   bloco4/  Linux Server e Segurança (A20-A29)
   bloco5/  Operação, Monitoramento e Projeto (A30-A32)
@@ -22,6 +22,8 @@ aulas/
 ### Bloco 1 - Fundamentos e Planejamento
 
 > Aulas 01 a 07 | 21 h | Redes, TCP/IP, hardware, RAID, virtualização, planejamento e plano diretor
+>
+> [Resumo teórico do bloco](bloco1/resumo/README.md)
 
 | Aula | Tema | Apresentação | Guia |
 | :---: | :--- | :---: | :---: |
@@ -36,6 +38,8 @@ aulas/
 ### Bloco 2 - Windows Server
 
 > Aulas 08 a 15 | 24 h | Instalação, AD, controlador, UOs, DNS, DHCP, arquivos, quotas e GPOs
+>
+> [Resumo teórico do bloco](bloco2/resumo/README.md)
 
 | Aula | Tema | Apresentação | Guia |
 | :---: | :--- | :---: | :---: |

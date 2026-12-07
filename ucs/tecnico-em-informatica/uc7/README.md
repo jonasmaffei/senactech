@@ -241,6 +241,31 @@ As datas consideram 32 encontros de 3 h em dias úteis, com 20/11/2026 (feriado 
 
 ---
 
+## Recuperação
+
+| Material | Descrição |
+| :--- | :--- |
+| [`recuperacao/README.md`](recuperacao/README.md) | Índice dos materiais de recuperação. |
+| [`recuperacao/resumo_aulas_09_13.md`](recuperacao/resumo_aulas_09_13.md) | Resumo de AD DS, ingresso, OUs/grupos/usuários, DNS e DHCP. |
+| [`recuperacao/atividade_recuperacao-julio.md`](recuperacao/atividade_recuperacao-julio.md) | Atividade integradora das Aulas 09 a 13, do domínio ao cliente recebendo IP via DHCP. |
+| [`recuperacao/atividade_recuperacao_aula14-augusto.md`](recuperacao/atividade_recuperacao_aula14-augusto.md) | Recuperação da Aula 14: FSRM, cotas, triagem de arquivos e cópias de sombra. |
+
+---
+
+## Troubleshootings
+
+| Material | Descrição |
+| :--- | :--- |
+| [`troubleshootings/README.md`](troubleshootings/README.md) | Índice e checklist rápido de diagnóstico. |
+| [`troubleshootings/virtualbox_rede.md`](troubleshootings/virtualbox_rede.md) | Rede interna do VirtualBox, adaptadores, IP e conectividade. |
+| [`troubleshootings/windows_ad_dns_dhcp.md`](troubleshootings/windows_ad_dns_dhcp.md) | Ingresso no domínio, login, DNS e DHCP no Windows Server. |
+| [`troubleshootings/arquivos_fsrm_gpo.md`](troubleshootings/arquivos_fsrm_gpo.md) | Compartilhamentos, permissões, FSRM, VSS e GPO. |
+| [`troubleshootings/linux_pfsense.md`](troubleshootings/linux_pfsense.md) | Ubuntu, SSH, Apache/PHP, MariaDB, BIND, DHCP Linux e pfSense. |
+
+---
+
+---
+
 ## Estrutura da UC7
 
 ```text
@@ -255,8 +280,8 @@ senactech/
       .context.md
       aulas/
         README.md
-        bloco1/  README.md + aula00 (abertura) + aula01 ... aula07
-        bloco2/  README.md + aula08 ... aula15
+        bloco1/  README.md + resumo/ + aula00 (abertura) + aula01 ... aula07
+        bloco2/  README.md + resumo/ + aula08 ... aula15
         bloco3/  README.md + aula16 ... aula19
         bloco4/  README.md + aula20 ... aula29
         bloco5/  README.md + aula30 ... aula32
@@ -266,6 +291,17 @@ senactech/
         computacao-em-nuvem/
       laboratorio_virtual/
         README.md
+      recuperacao/
+        README.md
+        resumo_aulas_09_13.md
+        atividade_recuperacao-julio.md
+        atividade_recuperacao_aula14-augusto.md
+      troubleshootings/
+        README.md
+        virtualbox_rede.md
+        windows_ad_dns_dhcp.md
+        arquivos_fsrm_gpo.md
+        linux_pfsense.md
       questionarios/
         README.md
       docs/

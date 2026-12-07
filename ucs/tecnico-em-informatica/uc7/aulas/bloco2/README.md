@@ -19,6 +19,8 @@
 
 Instalação, AD, controlador, UOs, DNS, DHCP, arquivos, quotas e GPOs.
 
+> **Resumo teórico do bloco:** [`resumo/README.md`](resumo/README.md)
+
 **Bloco anterior:** [Bloco 1 - Fundamentos e Planejamento](../bloco1/README.md)  
 **Próximo bloco:** [Bloco 3 - Redes, Roteamento e Firewall](../bloco3/README.md)
 
