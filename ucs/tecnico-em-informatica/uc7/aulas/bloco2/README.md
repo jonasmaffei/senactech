@@ -22,6 +22,8 @@ Instalação, AD, controlador, UOs, DNS, DHCP, arquivos, quotas e GPOs.
 > **Resumo teórico do bloco:** [`resumo/README.md`](resumo/README.md)
 >
 > **Questionário do bloco:** [`questionario-aulas-08-15.md`](../../questionarios/questionario-aulas-08-15.md) --- entrega até **11/12/2026**.
+>
+> **Gabarito:** [`gabarito-questionario-aulas-08-15.md`](../../questionarios/gabarito-questionario-aulas-08-15.md).
 
 **Bloco anterior:** [Bloco 1 - Fundamentos e Planejamento](../bloco1/README.md)  
 **Próximo bloco:** [Bloco 3 - Redes, Roteamento e Firewall](../bloco3/README.md)

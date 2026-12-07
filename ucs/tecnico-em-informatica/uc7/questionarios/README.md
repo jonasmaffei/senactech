@@ -23,6 +23,7 @@ Pasta reservada para os questionários de revisão da UC. A produção será fei
 | :--- | :---: | :--- |
 | Conceitos básicos de redes e servidores (IP, máscara, gateway, DNS, DHCP) | 01 e 02 | [`questionario-aulas-01-02.md`](questionario-aulas-01-02.md) |
 | Bloco 2 - Windows Server | 08 a 15 | [`questionario-aulas-08-15.md`](questionario-aulas-08-15.md) |
+| Gabarito do Bloco 2 | 08 a 15 | [`gabarito-questionario-aulas-08-15.md`](gabarito-questionario-aulas-08-15.md) |
 
 ## Próximos arquivos
 
@@ -30,7 +31,6 @@ Pasta reservada para os questionários de revisão da UC. A produção será fei
 questionarios/
   questionario-aulas-1-7.md
   gabarito-questionario-aulas-1-7.md
-  gabarito-questionario-aulas-8-15.md
   questionario-aulas-16-19.md
   gabarito-questionario-aulas-16-19.md
   questionario-aulas-20-29.md
