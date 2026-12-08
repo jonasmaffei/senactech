@@ -11,7 +11,8 @@
 1. Criar uma política corporativa de senhas na raiz do domínio.
 2. Criar uma GPO de bloqueio automático de tela após inatividade na OU Computadores.
 3. Criar uma GPO de Mapeamento Automático da unidade de rede `Z:`.
-4. Forçar e diagnosticar a aplicação das políticas nos clientes com `gpupdate` e `gpresult`.
+4. Criar uma GPO de mapeamento por setor, filtrada pelo grupo de segurança do setor.
+5. Forçar e diagnosticar a aplicação das políticas nos clientes com `gpupdate` e `gpresult`.
 
 ---
 
@@ -63,6 +64,72 @@
 
 ---
 
+### Parte D — Mapeamento por Setor (uma GPO por setor)
+
+> **Cenário:** cada setor tem sua pasta compartilhada e seu grupo de segurança. Em vez de uma única GPO para todos, cada setor recebe a sua própria GPO, válida apenas para os membros do grupo.
+>
+> **Atenção:** o Drive Map é configuração de **usuário**. A GPO deve ser vinculada à **OU onde ficam os usuários** (ex.: `NexaTech → Usuarios`), nunca apenas à OU de computadores. Caso a estrutura do seu ambiente seja diferente, use a OU que contém as contas de usuário.
+
+**Pré-requisitos**
+
+- Pastas compartilhadas no servidor: `\\DC01\Financeiro`, `\\DC01\RH`, `\\DC01\Comercial`.
+- Grupos globais de segurança no AD: `GG_Financeiro`, `GG_RH`, `GG_Comercial`, com os usuários de cada setor dentro.
+
+**D.1 — Criar a GPO do setor (exemplo: Financeiro)**
+
+1. No console `gpmc.msc`, clique com o botão direito na OU que contém os **usuários** &rarr; **Create a GPO in this domain, and Link it here...**.
+2. **Name:** `GPO_Drive_Financeiro` &rarr; **OK**.
+3. Clique com o botão direito na GPO &rarr; **Edit...**.
+4. Navegue até:
+   ```text
+   User Configuration -> Preferences -> Windows Settings -> Drive Maps
+   ```
+5. Clique com o botão direito em **Drive Maps &rarr; New &rarr; Mapped Drive**:
+   - **Action:** Update (Atualizar).
+   - **Location:** `\\DC01\Financeiro`.
+   - **Reconnect:** Marcado.
+   - **Drive Letter:** Usar a letra `F:`.
+   - Clique em **Apply** e **OK**.
+6. Feche o editor.
+
+**D.2 — Restringir ao grupo do setor (filtro de segurança)**
+
+Por padrão a GPO vale para **Authenticated Users** (todos os usuários). Para valer só para o setor:
+
+1. Selecione a GPO &rarr; aba **Scope**.
+2. Em **Security Filtering**, selecione **Authenticated Users** &rarr; **Remove**.
+3. Clique em **Add...** &rarr; digite `GG_Financeiro` &rarr; **OK**. O grupo fica com **Read** e **Apply group policy** marcados.
+4. **Importante:** o computador do usuário precisa conseguir **ler** a GPO. Sem isso o mapeamento não aparece no cliente e não há erro visível. Adicione de volta:
+   - **Add...** &rarr; `Authenticated Users` com **apenas `Read`** (desmarque *Apply group policy*), **ou**
+   - **Add...** &rarr; `Domain Computers` com `Read`.
+
+**D.3 — Repetir para os demais setores**
+
+Crie uma GPO para cada setor, cada uma com sua pasta, sua letra e seu grupo:
+
+| GPO | Pasta compartilhada | Letra | Grupo de segurança |
+| --- | --- | --- | --- |
+| `GPO_Drive_Financeiro` | `\\DC01\Financeiro` | `F:` | `GG_Financeiro` |
+| `GPO_Drive_RH` | `\\DC01\RH` | `R:` | `GG_RH` |
+| `GPO_Drive_Comercial` | `\\DC01\Comercial` | `C:` | `GG_Comercial` |
+
+**D.4 — Alternativa: Item-level Targeting (uma GPO só, vários drives)**
+
+Se preferir uma única GPO com um mapeamento por setor:
+
+1. No Drive Map criado, aba **Common** &rarr; marque **Item-level targeting** &rarr; **Targeting...**.
+2. **New Item &rarr; Security Group** &rarr; escolha `GG_Financeiro` &rarr; **OK**.
+3. Crie um Drive Map para cada setor, cada um com seu próprio targeting.
+4. Nesse caso, mantenha **Authenticated Users** no filtro de segurança (todos leem a GPO; o targeting decide quem recebe cada unidade).
+
+**D.5 — Observações**
+
+- **Letra por setor:** se um usuário puder estar em dois grupos (ex.: Financeiro e RH), letras iguais geram conflito e o resultado depende da ordem de aplicação. Uma letra fixa por setor evita o problema.
+- **Ação Update:** cria o mapeamento se não existir e atualiza se já existir, sem duplicar nem falhar.
+- **Ao sair do grupo:** o mapeamento já criado não desaparece sozinho. Crie na mesma GPO um segundo Drive Map com **Action `Delete`** e, em **Common &rarr; Item-level targeting**, use o grupo com a condição negada (usuário **não** está no grupo).
+
+---
+
 ## 4. Testes e Validação no Cliente
 
 1. Vá até a VM cliente Windows 10.
@@ -77,3 +144,25 @@
    gpresult /r
    ```
    *Confira na lista de 'Applied Group Policy Objects' se constam a `Default Domain Policy` e a `GPO_Mapeamento_Rede_Z`.*
+
+### Validação do mapeamento por setor (Parte D)
+
+1. Logue no cliente com um usuário do **Financeiro** e execute `gpupdate /force`.
+2. Abra **Explorador de Arquivos &rarr; Este Computador** e confirme que a unidade `F:` aparece.
+3. Rode `gpresult /r` e confirme que a GPO aplicada é a `GPO_Drive_Financeiro` — e **não** as GPOs dos outros setores.
+4. Faça o **teste negativo:** logue com um usuário de outro setor e confirme que a unidade do Financeiro **não** aparece.
+5. Para um relatório completo em HTML:
+   ```cmd
+   gpresult /h C:\relatorio.html
+   ```
+   Abra o arquivo no navegador e confira, em *Applied GPOs*, o escopo de usuário.
+
+### Erros comuns
+
+| Sintoma | Causa provável | Correção |
+| --- | --- | --- |
+| Drive não aparece para ninguém | GPO vinculada à OU de computadores | Vincular à OU dos usuários |
+| Drive aparece para todos | Filtro de segurança não ajustado | Trocar `Authenticated Users` pelo grupo do setor |
+| Drive não aparece só para o setor | Faltou permissão `Read` para o computador ou `Authenticated Users` | Re-adicionar com `Read` |
+| Letra some ou gera conflito | Duas GPOs mapeando a mesma letra | Usar uma letra fixa por setor |
+| Mapeamento instável | Ação `Create` em vez de `Update` | Usar `Update` + `Reconnect` |
