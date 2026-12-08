@@ -166,3 +166,56 @@ Se preferir uma única GPO com um mapeamento por setor:
 | Drive não aparece só para o setor | Faltou permissão `Read` para o computador ou `Authenticated Users` | Re-adicionar com `Read` |
 | Letra some ou gera conflito | Duas GPOs mapeando a mesma letra | Usar uma letra fixa por setor |
 | Mapeamento instável | Ação `Create` em vez de `Update` | Usar `Update` + `Reconnect` |
+
+---
+
+## 5. Troubleshooting — Remover a Máquina do Domínio
+
+> **Quando usar:** o cliente precisa sair do domínio `nexatech.local` (devolver a máquina, refazer o laboratório, testar uma máquina "limpa" etc.). Remover do domínio **não apaga** a conta de computador no AD nem as GPOs: apenas desfaz o vínculo daquela máquina com o domínio. As GPOs de domínio deixam de ser aplicadas a ela.
+
+### 5.1 — Procedimento correto (GUI)
+
+1. Faça login com uma conta que tenha **administrador local** na máquina (ex.: `NEXATECH\Administrador` ou uma conta local).
+2. Pressione `Win + R` → digite `sysdm.cpl` → **OK**.
+3. Aba **Computer Name** → **Change...**.
+4. Em **Member of**, selecione **Workgroup** e informe um nome (ex.: `WORKGROUP`) → **OK**.
+5. Quando pedir credenciais, informe uma conta com permissão para remover o computador do domínio (**Administrador do Domínio** ou conta delegada) → **OK**.
+6. Confirme a mensagem de boas-vindas ao workgroup → **OK** → **Restart Now**.
+7. Após reiniciar, faça login com uma **conta local**. Contas de domínio deixam de funcionar.
+
+### 5.2 — Verificação
+
+- `sysdm.cpl` deve mostrar **Workgroup: WORKGROUP**.
+- `whoami` deve retornar `NOME-DA-MAQUINA\usuario`.
+- `gpresult /r` deve informar que a máquina/usuário **não faz parte de um domínio** (GPOs de domínio não se aplicam mais).
+- No AD, a conta de computador **continua existindo** até ser removida manualmente (veja 5.4).
+
+### 5.3 — Erros comuns ao remover
+
+| Sintoma | Causa provável | Correção |
+| --- | --- | --- |
+| `Access is denied` ao remover | Conta usada não tem permissão no domínio | Usar Administrador do Domínio ou delegar a permissão no AD |
+| `The specified account name is not valid` | Usuário/senha errados ou domínio digitado incorreto | Informar `NEXATECH\nome` ou `nome@nexatech.local` |
+| `The RPC server is unavailable` | Sem rede/DNS/firewall para o DC | Testar `ping DC01`, `nltest /dsgetdc:nexatech.local` e conferir se o DNS aponta para o DC |
+| `An error occurred... could not find the domain` | DC offline ou DNS errado | Religar o DC01 e corrigir o DNS do cliente |
+| Não consigo logar com usuário de domínio após remover | Comportamento esperado: a máquina não confia mais no domínio | Usar uma conta **local** |
+| Não sei a senha do administrador local | Conta local desconhecida | Remover usando uma conta de domínio com admin local (credencial em cache) ou consultar o LAPS |
+| Removi, mas a máquina ainda recebe GPO | A máquina não saiu de fato do domínio | Conferir em `sysdm.cpl` e `whoami`; rodar `gpupdate /force` |
+| `The computer name is already in use` ao reingressar | Conta de computador antiga ainda existe no AD | Excluir ou resetar a conta do computador no ADUC antes de reingressar |
+| Erro de Kerberos / horário | Relógio da máquina fora de sincronia com o DC | Ajustar a hora e rodar `w32tm /resync` |
+| BitLocker pede chave de recuperação | Mudança de TPM/hardware ou política | Ter a chave de recuperação em mãos antes de alterar o domínio |
+
+### 5.4 — Limpeza no AD (opcional)
+
+1. No DC01, abra **Server Manager → Tools → Active Directory Users and Computers** (`dsa.msc`).
+2. Localize a **conta de computador** da máquina removida (ex.: na OU `Computadores`).
+3. Botão direito → **Delete**.
+4. Se necessário, remova também o registro DNS antigo do cliente.
+5. **Atenção:** excluir a conta de computador não afeta as contas de usuário nem as pastas compartilhadas.
+
+### 5.5 — Reingressar no domínio (para reaproveitar o laboratório)
+
+1. `sysdm.cpl` → **Change...** → **Member of: Domain** → `nexatech.local` → **OK**.
+2. Informe as credenciais de Administrador do Domínio.
+3. Reinicie e faça login com um usuário de domínio.
+4. Rode `gpupdate /force` e confirme com `gpresult /r` que as GPOs voltaram a ser aplicadas.
