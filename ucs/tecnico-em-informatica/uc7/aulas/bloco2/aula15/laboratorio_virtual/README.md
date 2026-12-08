@@ -5,6 +5,7 @@
 - **Ambiente:** Servidor DC01 e Clientes Windows 10
 - **Console Principal:** Group Policy Management (`gpmc.msc`)
 
+
 ---
 
 ## 2. Objetivos
