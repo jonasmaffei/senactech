@@ -1,7 +1,7 @@
-# Aula 26 - Servidor web Apache + PHP
+# Aula 22 - Servidor web Apache + PHP
 
-**Data sugerida:** 27/01/2027 (quarta-feira)
-**Bloco:** 4 - Linux Server e Segurança
+**Data sugerida:** 16/12/2026 (quarta-feira)
+**Bloco:** 3 - Linux Server e Segurança
 **Carga:** 3 horas
 
 ---
@@ -29,7 +29,7 @@ A NexaTech quer uma aplicação simples para a intranet no servidor Linux.
 | Item | O que é |
 | :--- | :--- |
 | [`atividade.md`](atividade.md) | Entrega da aula: Aplicação PHP publicada no APP01 com evidências de acesso pelos clientes. |
-| [`apresentacao_aula26.html`](apresentacao_aula26.html) | Slides de conceito (abra no navegador) |
+| [`apresentacao_aula22.html`](apresentacao_aula22.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 | [Aplicação de teste](../../../laboratorio_virtual/aplicacao-teste/README.md) | Código PHP, banco, scripts de deploy e testes |
@@ -84,8 +84,8 @@ Entrega a camada web da aplicação.
 
 ## Próxima aula
 
-**Aula 27 - Banco de dados e integração da aplicação.** Configurar o servidor de banco de dados e integrar a aplicação PHP ao DB01.
+**Aula 23 - Banco de dados e integração da aplicação.** Configurar o servidor de banco de dados e integrar a aplicação PHP ao DB01.
 
 ---
 
-> Voltar para o [índice do Bloco 4](../README.md).
+> Voltar para o [índice do Bloco 3](../README.md).

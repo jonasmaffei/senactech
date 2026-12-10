@@ -1,4 +1,4 @@
-# Laboratório VirtualBox - Aula 28: Segurança em servidores Linux
+# Laboratório VirtualBox - Aula 24: Segurança em servidores Linux
 
 **Ambiente:** VirtualBox (criação manual das VMs)  
 **Base comum:** [`laboratorio_virtual/`](../../../../laboratorio_virtual/README.md)  
@@ -40,8 +40,8 @@ APP01 e DB01.
 ```powershell
 VBoxManage list vms
 VBoxManage list runningvms
-VBoxManage snapshot "NOME_DA_VM" take "baseline-aula28"
-VBoxManage snapshot "NOME_DA_VM" restore "baseline-aula28"
+VBoxManage snapshot "NOME_DA_VM" take "baseline-aula24"
+VBoxManage snapshot "NOME_DA_VM" restore "baseline-aula24"
 ```
 
 
@@ -53,10 +53,10 @@ VBoxManage snapshot "NOME_DA_VM" restore "baseline-aula28"
 
 ## Relação com o projeto
 
-Protege os serviços publicados nas Aulas 24 a 27 e prepara a integração com Windows.
+Protege os serviços publicados nas Aulas 20 a 27 e prepara a integração com Windows.
 
 **O que fica em aberto:** Protegido o servidor, ainda é preciso compartilhar arquivos e garantir recuperação.
 
 ---
 
-> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula28.html) e a [atividade](../atividade.md).
+> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula24.html) e a [atividade](../atividade.md).

@@ -68,7 +68,7 @@ O **FW01 (pfSense)** usa:
 
 - `192.168.10.1` - FW01 (gateway/LAN)
 - `192.168.10.2` - DC01 (AD, DNS, DHCP)
-- `192.168.10.20` - APP01 (web Apache/PHP; práticas de DNS/DHCP; monitoramento)
+- `192.168.10.20` - APP01 (web Apache/PHP; práticas de DNS/DHCP)
 - `192.168.10.30` - DB01 (banco de dados e práticas de serviços)
 - `192.168.10.100` - CLI01
 - `192.168.10.101` - CLI02
@@ -105,7 +105,6 @@ Se precisar abrir serviços no navegador do computador físico, use **redirecion
 | :--- | :--- | :--- |
 | DC01 | IIS / intranet | `http://localhost:8080` |
 | APP01 | Apache/PHP | `http://localhost:8081` |
-| APP01 | Zabbix/Grafana | `http://localhost:8082` |
 | FW01 | Interface web do pfSense | `https://localhost:8443` |
 
 > Mantenha o redirecionamento limitado a `127.0.0.1` por segurança.
@@ -155,9 +154,8 @@ Cada roteiro indica:
 | 1 | 05-06 | Especificar o hardware e criar a primeira VM no VirtualBox. |
 | 2 | 07 | Consolidar as VMs base, a rede interna e o plano diretor. |
 | 3 | 08-15 | Instalar Windows Server; AD, controlador, UOs, DNS, DHCP, arquivos, quotas e GPOs. |
-| 4 | 16-19 | Configurar roteamento/NAT, pfSense, IIS e acesso remoto. |
-| 5 | 20-29 | Instalar Ubuntu (APP01/DB01); usuários, SSH, DHCP, DNS, Apache/PHP, banco, hardening e backup. |
-| 6 | 30-32 | Monitoramento, automação, troubleshooting, governança e projeto. |
+| 4 | 16-25 | Instalar Ubuntu (APP01/DB01); usuários, SSH, DHCP, DNS, Apache/PHP, banco, hardening e backup. |
+| 5 | 26-29 | Configurar roteamento/NAT, pfSense, IIS e acesso remoto. |
 
 ---
 

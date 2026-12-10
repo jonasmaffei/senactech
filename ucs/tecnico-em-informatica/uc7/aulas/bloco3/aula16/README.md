@@ -1,7 +1,7 @@
-# Aula 20 - Instalação e configuração inicial do Ubuntu Server
+# Aula 16 - Instalação e configuração inicial do Ubuntu Server
 
-**Data sugerida:** 14/12/2026 (segunda-feira)
-**Bloco:** 4 - Linux Server e Segurança
+**Data sugerida:** 07/12/2026 (segunda-feira)
+**Bloco:** 3 - Linux Server e Segurança
 **Carga:** 3 horas
 
 ---
@@ -14,13 +14,13 @@ Instalar o Ubuntu Server sem interface gráfica nas VMs APP01 e DB01, particiona
 
 ## Situação de aprendizagem
 
-A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e monitoramento; a instalação precisa nascer documentada e segura.
+A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e banco de dados; a instalação precisa nascer documentada e segura.
 
 ## Dor da NexaTech e solução
 
 | Dor | Impacto | Exemplo de solução | Prioridade |
 | :--- | :--- | :--- | :--- |
-| A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e monitoramento. | Uma instalação sem documentação e sem rede configurada compromete todos os serviços. | Instalar o Ubuntu Server sem interface gráfica, com particionamento, IP fixo, SSH e atualizações. | Importante |
+| A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e banco de dados. | Uma instalação sem documentação e sem rede configurada compromete todos os serviços. | Instalar o Ubuntu Server sem interface gráfica, com particionamento, IP fixo, SSH e atualizações. | Importante |
 
 ---
 
@@ -29,7 +29,7 @@ A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e monitoramen
 | Item | O que é |
 | :--- | :--- |
 | [`atividade.md`](atividade.md) | Entrega da aula: Checklist de instalação do Ubuntu (APP01 e DB01) com particionamento, rede, SSH e evidências. |
-| [`apresentacao_aula20.html`](apresentacao_aula20.html) | Slides de conceito (abra no navegador) |
+| [`apresentacao_aula16.html`](apresentacao_aula16.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -83,8 +83,8 @@ Entrega o servidor Linux base da NexaTech.
 
 ## Próxima aula
 
-**Aula 21 - Administração e operação do Linux.** Operar serviços, processos, armazenamento, logs e agendamentos em um servidor Linux.
+**Aula 17 - Administração e operação do Linux.** Operar serviços, processos, armazenamento, logs e agendamentos em um servidor Linux.
 
 ---
 
-> Voltar para o [índice do Bloco 4](../README.md).
+> Voltar para o [índice do Bloco 3](../README.md).

@@ -1,4 +1,4 @@
-# Atividade - Aula 22: Usuários, grupos e permissões no Linux
+# Atividade - Aula 18: Usuários, grupos e permissões no Linux
 
 **Entrega:** Relatório de contas, grupos e permissões, com testes de sudo.  
 **Formato:** individual ou em dupla, conforme orientação do docente  

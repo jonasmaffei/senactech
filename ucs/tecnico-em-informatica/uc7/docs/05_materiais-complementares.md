@@ -41,15 +41,12 @@
 - Apache HTTP Server: https://httpd.apache.org/docs/
 - Linux Foundation Training: https://training.linuxfoundation.org/
 
-### Redes, segurança e monitoramento
+### Redes e segurança
 
 - Wireshark: https://www.wireshark.org/docs/
 - Cisco NetAcad: https://www.netacad.com/
 - OWASP: https://owasp.org/
 - CIS Benchmarks: https://www.cisecurity.org/cis-benchmarks
-- Zabbix: https://www.zabbix.com/documentation
-- Prometheus: https://prometheus.io/docs/
-- Grafana: https://grafana.com/docs/
 - ITIL: https://www.axelos.com/best-practice-solutions/itil
 - COBIT: https://www.isaca.org/resources/cobit
 - ANPD/LGPD: https://www.gov.br/anpd/
@@ -75,9 +72,9 @@ Esses materiais orientaram o bloco de **redes/roteamento/pfSense**, as aulas de 
 | Área | Certificação | Uso na UC |
 | :--- | :--- | :--- |
 | Windows Server | Microsoft AZ-800 / AZ-801 | Aulas 08-15 |
-| Linux | LPIC-1 ou RHCSA | Aulas 20-29 |
-| Redes | Cisco CCNA | Aulas 01-04, 16-19 |
-| Firewall | pfSense (Netgate) | Aulas 16-19 |
+| Linux | LPIC-1 ou RHCSA | Aulas 16-25 |
+| Redes | Cisco CCNA | Aulas 01-04, 26-28 |
+| Firewall | pfSense (Netgate) | Aulas 26-29 |
 | Segurança | CompTIA Security+ (opcional) | Aulas 28, 29, 31 |
 
 > Certificação não substitui prática: use o laboratório da UC como portfolio.

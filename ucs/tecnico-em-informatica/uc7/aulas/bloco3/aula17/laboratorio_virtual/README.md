@@ -1,4 +1,4 @@
-# Laboratório VirtualBox - Aula 21: Administração e operação do Linux
+# Laboratório VirtualBox - Aula 17: Administração e operação do Linux
 
 **Ambiente:** VirtualBox (criação manual das VMs)  
 **Base comum:** [`laboratorio_virtual/`](../../../../laboratorio_virtual/README.md)  
@@ -41,8 +41,8 @@ APP01.
 ```powershell
 VBoxManage list vms
 VBoxManage list runningvms
-VBoxManage snapshot "NOME_DA_VM" take "baseline-aula21"
-VBoxManage snapshot "NOME_DA_VM" restore "baseline-aula21"
+VBoxManage snapshot "NOME_DA_VM" take "baseline-aula17"
+VBoxManage snapshot "NOME_DA_VM" restore "baseline-aula17"
 ```
 
 
@@ -54,10 +54,10 @@ VBoxManage snapshot "NOME_DA_VM" restore "baseline-aula21"
 
 ## Relação com o projeto
 
-Transforma a instalação da Aula 20 em operação repetível e auditável.
+Transforma a instalação da Aula 16 em operação repetível e auditável.
 
 **O que fica em aberto:** Com a operação sob controle, é hora de publicar os serviços de rede no Linux.
 
 ---
 
-> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula21.html) e a [atividade](../atividade.md).
+> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula17.html) e a [atividade](../atividade.md).

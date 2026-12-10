@@ -28,6 +28,6 @@ Instalação, AD, controlador, UOs, DNS, DHCP, arquivos, quotas e GPOs.
 > **Atividade de estudo e avaliação (para quem não entregou as práticas):** [`atividade-estudo-bloco2.md`](atividade-estudo-bloco2.md)
 
 **Bloco anterior:** [Bloco 1 - Fundamentos e Planejamento](../bloco1/README.md)  
-**Próximo bloco:** [Bloco 3 - Redes, Roteamento e Firewall](../bloco3/README.md)
+**Próximo bloco:** [Bloco 3 - Linux Server e Segurança](../bloco3/README.md)
 
 > Voltar para o [índice de aulas](../README.md).

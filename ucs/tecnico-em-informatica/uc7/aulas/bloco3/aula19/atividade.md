@@ -1,4 +1,4 @@
-# Atividade - Aula 23: SSH e administração remota
+# Atividade - Aula 19: SSH e administração remota
 
 **Entrega:** Checklist de SSH seguro com testes de acesso e bloqueio de root.  
 **Formato:** individual ou em dupla, conforme orientação do docente  

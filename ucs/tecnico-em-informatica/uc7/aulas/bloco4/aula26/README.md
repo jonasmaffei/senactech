@@ -1,7 +1,7 @@
-# Aula 16 - Roteamento e NAT
+# Aula 26 - Roteamento e NAT
 
-**Data sugerida:** 07/12/2026 (segunda-feira)
-**Bloco:** 3 - Redes, Roteamento e Firewall
+**Data sugerida:** 27/01/2027 (quarta-feira)
+**Bloco:** 4 - Redes, Roteamento e Firewall
 **Carga:** 3 horas
 
 ---
@@ -29,7 +29,7 @@ A rede interna não tem acesso à internet; é preciso configurar o gateway e o 
 | Item | O que é |
 | :--- | :--- |
 | [`atividade.md`](atividade.md) | Entrega da aula: Configuração de NAT aplicada e teste de internet a partir do cliente. |
-| [`apresentacao_aula16.html`](apresentacao_aula16.html) | Slides de conceito (abra no navegador) |
+| [`apresentacao_aula26.html`](apresentacao_aula26.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -83,8 +83,8 @@ Prepara a camada de saída que o pfSense vai assumir.
 
 ## Próxima aula
 
-**Aula 17 - pfSense: instalação e configuração inicial.** Instalar o pfSense em uma VM com duas interfaces e configurar o acesso inicial.
+**Aula 27 - pfSense: instalação e configuração inicial.** Instalar o pfSense em uma VM com duas interfaces e configurar o acesso inicial.
 
 ---
 
-> Voltar para o [índice do Bloco 3](../README.md).
+> Voltar para o [índice do Bloco 4](../README.md).

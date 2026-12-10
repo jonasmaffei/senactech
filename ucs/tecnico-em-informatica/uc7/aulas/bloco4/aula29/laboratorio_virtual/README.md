@@ -1,4 +1,4 @@
-# Laboratório VirtualBox - Aula 19: Serviços web (IIS), acesso remoto e administração
+# Laboratório VirtualBox - Aula 29: Serviços web (IIS), acesso remoto e administração
 
 **Ambiente:** VirtualBox (criação manual das VMs)  
 **Base comum:** [`laboratorio_virtual/`](../../../../laboratorio_virtual/README.md)  
@@ -58,4 +58,4 @@ Completa o espelhamento dos serviços web entre Windows e Linux.
 
 ---
 
-> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula19.html) e a [atividade](../atividade.md).
+> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula29.html) e a [atividade](../atividade.md).

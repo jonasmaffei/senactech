@@ -1,7 +1,7 @@
-# Aula 21 - Administração e operação do Linux
+# Aula 17 - Administração e operação do Linux
 
-**Data sugerida:** 15/12/2026 (terça-feira)
-**Bloco:** 4 - Linux Server e Segurança
+**Data sugerida:** 09/12/2026 (quarta-feira)
+**Bloco:** 3 - Linux Server e Segurança
 **Carga:** 3 horas
 
 ---
@@ -29,7 +29,7 @@ O servidor Linux já está no ar, mas a equipe precisa de rotinas para saber O q
 | Item | O que é |
 | :--- | :--- |
 | [`atividade.md`](atividade.md) | Entrega da aula: Runbook de operação do Linux Server. |
-| [`apresentacao_aula21.html`](apresentacao_aula21.html) | Slides de conceito (abra no navegador) |
+| [`apresentacao_aula17.html`](apresentacao_aula17.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -76,7 +76,7 @@ Rotinas de operação e um serviço próprio rodando sob systemd.
 
 ## Relação com o projeto
 
-Transforma a instalação da Aula 20 em operação repetível e auditável.
+Transforma a instalação da Aula 16 em operação repetível e auditável.
 
 **O que fica em aberto:** Com a operação sob controle, é hora de publicar os serviços de rede no Linux.
 
@@ -85,8 +85,8 @@ Transforma a instalação da Aula 20 em operação repetível e auditável.
 
 ## Próxima aula
 
-**Aula 22 - Usuários, grupos e permissões no Linux.** Gerenciar usuários, grupos, permissões e sudo no Ubuntu Server.
+**Aula 18 - Usuários, grupos e permissões no Linux.** Gerenciar usuários, grupos, permissões e sudo no Ubuntu Server.
 
 ---
 
-> Voltar para o [índice do Bloco 4](../README.md).
+> Voltar para o [índice do Bloco 3](../README.md).

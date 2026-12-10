@@ -1,7 +1,7 @@
-# Aula 27 - Banco de dados e integração da aplicação
+# Aula 23 - Banco de dados e integração da aplicação
 
-**Data sugerida:** 28/01/2027 (quinta-feira)
-**Bloco:** 4 - Linux Server e Segurança
+**Data sugerida:** 17/12/2026 (quinta-feira)
+**Bloco:** 3 - Linux Server e Segurança
 **Carga:** 3 horas
 
 ---
@@ -29,7 +29,7 @@ A aplicação está publicada, mas ainda não armazena dados; a NexaTech precisa
 | Item | O que é |
 | :--- | :--- |
 | [`atividade.md`](atividade.md) | Entrega da aula: Aplicação integrada ao banco funcionando nos clientes, com evidências do fluxo completo. |
-| [`apresentacao_aula27.html`](apresentacao_aula27.html) | Slides de conceito (abra no navegador) |
+| [`apresentacao_aula23.html`](apresentacao_aula23.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 | [Aplicação de teste](../../../laboratorio_virtual/aplicacao-teste/README.md) | Código PHP, banco, scripts de deploy e testes |
@@ -84,8 +84,8 @@ Valida o fluxo completo da aplicação da NexaTech.
 
 ## Próxima aula
 
-**Aula 28 - Segurança em servidores Linux.** Aplicar hardening e controles de segurança em servidores Linux e seus serviços de rede.
+**Aula 24 - Segurança em servidores Linux.** Aplicar hardening e controles de segurança em servidores Linux e seus serviços de rede.
 
 ---
 
-> Voltar para o [índice do Bloco 4](../README.md).
+> Voltar para o [índice do Bloco 3](../README.md).

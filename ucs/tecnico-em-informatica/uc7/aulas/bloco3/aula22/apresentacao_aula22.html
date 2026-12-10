@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aula 26 - Servidor Web Apache + PHP | UC7</title>
+<title>Aula 22 - Servidor Web Apache + PHP | UC7</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -206,12 +206,12 @@
 <body>
 <div id="progress"></div>
 <header id="topbar">
-  <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 26</div>
+  <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 22</div>
   <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
 <section class="slide active">
-  <span class="kicker">UC7 · Bloco 4 · Aula 26</span>
+  <span class="kicker">UC7 · Bloco 3 · Aula 22</span>
   <h1>Servidor Web Apache + PHP</h1>
   <p class="lead">Publique a aplicação da intranet no APP01 com Apache2, PHP e Virtual Host, testando o acesso a partir dos clientes Windows.</p>
   <div class="meta-row">
@@ -231,7 +231,7 @@
 <section class="slide">
   <span class="kicker">Fundamentos</span>
   <h2>A pilha LAMP e o papel de cada camada</h2>
-  <p class="lead">LAMP é o conjunto Linux + Apache + MariaDB + PHP. Nesta aula trabalhamos as camadas web e de linguagem; o banco entra na Aula 27.</p>
+  <p class="lead">LAMP é o conjunto Linux + Apache + MariaDB + PHP. Nesta aula trabalhamos as camadas web e de linguagem; o banco entra na Aula 23.</p>
   <div class="grid cols-4" style="margin-top:12px;">
     <div class="card"><span class="card-num">01</span><h3>Linux</h3><p>Ubuntu Server 24.04 no APP01, com IP fixo <code>192.168.10.20</code>.</p></div>
     <div class="card"><span class="card-num">02</span><h3>Apache2</h3><p>Servidor HTTP que escuta na porta 80 e aplica as regras do site.</p></div>
@@ -367,7 +367,7 @@ echo "&lt;p&gt;Data e Hora do Servidor: " . date("d/m/Y H:i:s") . "&lt;/p&gt;";
     <li>Habilite o site, desabilite o padrão, valide a configuração e recarregue o Apache.</li>
     <li>Acesse <code>http://app.nexatech.local</code> a partir do CLI01/CLI02 e registre as evidências.</li>
   </ol>
-  <div class="note"><strong>Automação:</strong> o repositório também traz <code>deploy-app.sh</code>, que executa essas etapas, mas exige a variável <code>DB_PASS</code>. Como o banco só é criado na Aula 27, siga o roteiro manual nesta aula.</div>
+  <div class="note"><strong>Automação:</strong> o repositório também traz <code>deploy-app.sh</code>, que executa essas etapas, mas exige a variável <code>DB_PASS</code>. Como o banco só é criado na Aula 23, siga o roteiro manual nesta aula.</div>
 </section>
 
 <section class="slide">
@@ -453,7 +453,7 @@ curl -I http://192.168.10.20/</div>
     </div>
     <div class="card">
       <h3>Próximo passo</h3>
-      <p>Com o site no ar, falta armazenar dados. O banco será criado no DB01 e conectado ao PHP na Aula 27.</p>
+      <p>Com o site no ar, falta armazenar dados. O banco será criado no DB01 e conectado ao PHP na Aula 23.</p>
     </div>
     <div class="card">
       <h3>Evidências da aula</h3>
@@ -462,7 +462,7 @@ curl -I http://192.168.10.20/</div>
   </div>
   <div class="next">
     <span>Próxima aula</span>
-    <strong>Aula 27 - Banco de dados e integração da aplicação</strong>
+    <strong>Aula 23 - Banco de dados e integração da aplicação</strong>
     <p>Configurar o MariaDB no DB01, criar banco e usuário restrito e conectar a aplicação PHP ao banco.</p>
   </div>
 </section>

@@ -1,6 +1,6 @@
 # Extras - UC7
 
-Conteúdo complementar da UC7, **fora das 32 aulas obrigatórias**. Pode ser usado como leitura, atividade assíncrona ou aprofundamento conforme o tempo disponível.
+Conteúdo complementar da UC7, **fora das 29 aulas obrigatórias**. Pode ser usado como leitura, atividade assíncrona ou aprofundamento conforme o tempo disponível.
 
 | Extra | Tema | Por que ficou fora |
 | :--- | :--- | :--- |

@@ -1,7 +1,7 @@
-# Aula 25 - DNS no Linux
+# Aula 21 - DNS no Linux
 
-**Data sugerida:** 26/01/2027 (terça-feira)
-**Bloco:** 4 - Linux Server e Segurança
+**Data sugerida:** 15/12/2026 (terça-feira)
+**Bloco:** 3 - Linux Server e Segurança
 **Carga:** 3 horas
 
 ---
@@ -29,7 +29,7 @@ O DNS do Windows atende o domínio; a NexaTech quer uma alternativa Linux para e
 | Item | O que é |
 | :--- | :--- |
 | [`atividade.md`](atividade.md) | Entrega da aula: Zonas BIND9 configuradas e evidências de resolução direta e reversa. |
-| [`apresentacao_aula25.html`](apresentacao_aula25.html) | Slides de conceito (abra no navegador) |
+| [`apresentacao_aula21.html`](apresentacao_aula21.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -83,8 +83,8 @@ Espelha o serviço de DNS entre Windows e Linux.
 
 ## Próxima aula
 
-**Aula 26 - Servidor web Apache + PHP.** Publicar a aplicação web em Apache e PHP no Ubuntu Server.
+**Aula 22 - Servidor web Apache + PHP.** Publicar a aplicação web em Apache e PHP no Ubuntu Server.
 
 ---
 
-> Voltar para o [índice do Bloco 4](../README.md).
+> Voltar para o [índice do Bloco 3](../README.md).

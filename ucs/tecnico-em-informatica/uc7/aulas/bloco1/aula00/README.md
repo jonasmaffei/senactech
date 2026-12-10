@@ -3,9 +3,9 @@
 **Objetivo:** apresentar o professor, a proposta da **UC7 - Sistemas Operacionais de Redes
 Locais (Servidores)** e dar uma aula completa de **VirtualBox**: instalação, criação de VMs,
 discos, snapshots e os modos de rede **NAT, bridge e rede interna (local)**, conectando a
-trajetória profissional em TI (desde 2009) com o que será estudado ao longo das **32 aulas de 3 h**.
+trajetória profissional em TI (desde 2009) com o que será estudado ao longo das **29 aulas de 3 h**.
 
-> Esta é uma aula de abertura. Ela **não substitui** a Aula 01 e não conta nas 32 aulas previstas
+> Esta é uma aula de abertura. Ela **não substitui** a Aula 01 e não conta nas 29 aulas previstas
 > na carga horária da UC.
 
 ---
@@ -34,7 +34,7 @@ aula00/
    na Escola Alcides Maya -> faculdade e docência no curso técnico -> SRE/DevOps.
 4. **Hoje** - administração de EKS, contas AWS, migração de sistemas e FinOps.
 5. **Conexão com a UC7** - como cada etapa da carreira se liga aos blocos da disciplina.
-6. **A UC7** - cenário NexaTech, competências e os cinco blocos.
+6. **A UC7** - cenário NexaTech, competências e os quatro blocos.
 7. **Redes em 1 minuto** - LAN, cliente/servidor, endereço IP e serviços de rede.
 8. **VirtualBox: o que é e por que usar** - virtualização tipo 2, isolamento, custo e segurança.
 9. **Instalação e requisitos** - download, Extension Pack, VT-x/AMD-V, RAM, disco e Hyper-V.
@@ -200,9 +200,8 @@ comprar vários servidores.
 | Monitor e suporte | Hardware, rede e usuários | Bloco 1 - Fundamentos |
 | Estágio em manutenção | Virtualização, instalação e RAID | Bloco 1 - Aulas 05 e 06 |
 | Sysadmin | Windows Server, AD, DNS, DHCP e arquivos | Bloco 2 - Windows Server |
-| Operação de servidores | Linux, SSH, segurança, backup e troubleshooting | Bloco 4 - Linux e Segurança |
-| Redes e firewall | Roteamento, NAT e pfSense | Bloco 3 - Redes, Roteamento e Firewall |
-| SRE e DevOps | Monitoramento, governança e custo | Bloco 5 - Operação e Projeto |
+| Operação de servidores | Linux, SSH, segurança e backup | Bloco 3 - Linux e Segurança |
+| Redes e firewall | Roteamento, NAT e pfSense | Bloco 4 - Redes, Roteamento e Firewall |
 
 ---
 

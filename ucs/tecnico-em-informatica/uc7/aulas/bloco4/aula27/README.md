@@ -1,7 +1,7 @@
-# Aula 17 - pfSense: instalação e configuração inicial
+# Aula 27 - pfSense: instalação e configuração inicial
 
-**Data sugerida:** 09/12/2026 (quarta-feira)
-**Bloco:** 3 - Redes, Roteamento e Firewall
+**Data sugerida:** 28/01/2027 (quinta-feira)
+**Bloco:** 4 - Redes, Roteamento e Firewall
 **Carga:** 3 horas
 
 ---
@@ -29,7 +29,7 @@ A NexaTech quer um firewall dedicado entre a LAN e a internet, com regras claras
 | Item | O que é |
 | :--- | :--- |
 | [`atividade.md`](atividade.md) | Entrega da aula: pfSense instalado e acesso à interface web documentado. |
-| [`apresentacao_aula17.html`](apresentacao_aula17.html) | Slides de conceito (abra no navegador) |
+| [`apresentacao_aula27.html`](apresentacao_aula27.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -83,8 +83,8 @@ Entrega o perímetro de segurança da NexaTech.
 
 ## Próxima aula
 
-**Aula 18 - pfSense: firewall, NAT e liberação de internet.** Configurar DHCP, regras de firewall e NAT no pfSense para liberar a navegação da LAN.
+**Aula 28 - pfSense: firewall, NAT e liberação de internet.** Configurar DHCP, regras de firewall e NAT no pfSense para liberar a navegação da LAN.
 
 ---
 
-> Voltar para o [índice do Bloco 3](../README.md).
+> Voltar para o [índice do Bloco 4](../README.md).

@@ -1,4 +1,4 @@
-# Roteiro Prático Passo a Passo — Aula 18: pfSense: Regras de Firewall, NAT e Liberação de Internet
+# Roteiro Prático Passo a Passo — Aula 28: pfSense: Regras de Firewall, NAT e Liberação de Internet
 
 ## 1. Identificação
 - **Tema:** Regras de Firewall e Tradução de Endereços (NAT de Saída)

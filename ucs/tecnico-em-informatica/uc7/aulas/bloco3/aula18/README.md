@@ -1,7 +1,7 @@
-# Aula 22 - Usuários, grupos e permissões no Linux
+# Aula 18 - Usuários, grupos e permissões no Linux
 
-**Data sugerida:** 16/12/2026 (quarta-feira)
-**Bloco:** 4 - Linux Server e Segurança
+**Data sugerida:** 10/12/2026 (quinta-feira)
+**Bloco:** 3 - Linux Server e Segurança
 **Carga:** 3 horas
 
 ---
@@ -29,7 +29,7 @@ O servidor Linux terá vários serviços; é preciso separar contas e limitar ac
 | Item | O que é |
 | :--- | :--- |
 | [`atividade.md`](atividade.md) | Entrega da aula: Relatório de contas, grupos e permissões, com testes de sudo. |
-| [`apresentacao_aula22.html`](apresentacao_aula22.html) | Slides de conceito (abra no navegador) |
+| [`apresentacao_aula18.html`](apresentacao_aula18.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -83,8 +83,8 @@ Define quem pode fazer o quê no servidor Linux da NexaTech.
 
 ## Próxima aula
 
-**Aula 23 - SSH e administração remota.** Habilitar e endurecer o SSH para administrar o servidor Linux remotamente.
+**Aula 19 - SSH e administração remota.** Habilitar e endurecer o SSH para administrar o servidor Linux remotamente.
 
 ---
 
-> Voltar para o [índice do Bloco 4](../README.md).
+> Voltar para o [índice do Bloco 3](../README.md).

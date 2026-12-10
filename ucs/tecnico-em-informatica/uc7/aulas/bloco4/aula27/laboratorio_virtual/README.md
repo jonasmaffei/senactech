@@ -1,4 +1,4 @@
-# Roteiro Prático Passo a Passo — Aula 17: Instalação e Configuração do pfSense
+# Roteiro Prático Passo a Passo — Aula 27: Instalação e Configuração do pfSense
 
 ## 1. Identificação
 - **Tema:** Firewall e Roteador de Borda com pfSense (FreeBSD)

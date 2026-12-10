@@ -1,6 +1,6 @@
 # Resumos Consolidados - UC7
 
-> Resumos das 32 aulas. Use como revisão rápida antes das atividades e do projeto integrador.
+> Resumos das 29 aulas. Use como revisão rápida antes das atividades.
 
 ## Aula 01 - TCP/IP e IPv4
 
@@ -184,67 +184,19 @@ A auditoria interna apontou senhas fracas, telas que não bloqueiam e unidades d
 
 **Entrega:** Catálogo de GPOs com objetivo, escopo, configuração e evidência de aplicação.
 
-## Aula 16 - Roteamento e NAT
-
-Entender como um servidor ou firewall encaminha pacotes entre redes e aplica NAT para liberar internet.
-
-A rede interna não tem acesso à internet; é preciso configurar o gateway e o NAT antes de instalar o firewall dedicado.
-
-**Dor e solução:** A rede interna não tem acesso à internet. Impacto: Atualizações e serviços externos ficam indisponíveis para os clientes. Solução: Configurar gateway, roteamento e NAT antes de instalar o firewall dedicado. Prioridade: Importante.
-
-**Conceitos principais:** Rede interna, rede externa e gateway padrão; Roteamento estático e encaminhamento de pacotes; NAT, PAT e MASQUERADE; ip_forward no Linux e RRAS no Windows; Regras de firewall e NAT.
-
-**Entrega:** Configuração de NAT aplicada e teste de internet a partir do cliente.
-
-## Aula 17 - pfSense: instalação e configuração inicial
-
-Instalar o pfSense em uma VM com duas interfaces e configurar o acesso inicial.
-
-A NexaTech quer um firewall dedicado entre a LAN e a internet, com regras claras e administração centralizada.
-
-**Dor e solução:** A NexaTech não tem um firewall dedicado entre a LAN e a internet. Impacto: A rede interna fica exposta e sem regras centralizadas de proteção. Solução: Instalar o pfSense com WAN/NAT e LAN na rede interna e definir a administração. Prioridade: Essencial.
-
-**Conceitos principais:** pfSense como firewall e roteador baseado em FreeBSD; Interfaces WAN e LAN; Instalação e configuração inicial; Endereçamento da LAN e da WAN; Acesso web e credenciais.
-
-**Entrega:** pfSense instalado e acesso à interface web documentado.
-
-## Aula 18 - pfSense: firewall, NAT e liberação de internet
-
-Configurar DHCP, regras de firewall e NAT no pfSense para liberar a navegação da LAN.
-
-Com o pfSense no lugar, os clientes da rede interna precisam navegar sem expor a LAN.
-
-**Dor e solução:** Os clientes precisam navegar sem expor a LAN. Impacto: Sem regras de firewall e NAT, a saída para a internet é insegura ou não funciona. Solução: Configurar regras de firewall, NAT e liberação de internet no pfSense. Prioridade: Essencial.
-
-**Conceitos principais:** Regras na interface LAN e política padrão; NAT de saída e aliases; DHCP e DNS no pfSense; Logs e diagnóstico; Bloqueio de tráfego indesejado.
-
-**Entrega:** Relatório do laboratório com regras, NAT e teste de navegação pelo pfSense.
-
-## Aula 19 - Serviços web (IIS), acesso remoto e administração
-
-Publicar serviços web no Windows Server e configurar administração remota segura.
-
-Além do servidor Linux, a NexaTech quer comparar a publicação web no Windows e precisa administrar o servidor sem expor RDP ou HTTP sem proteção.
-
-**Dor e solução:** A empresa quer publicar serviços web no Windows e administrar o servidor sem expor RDP ou HTTP. Impacto: Serviços publicados sem proteção e acesso remoto aberto aumentam o risco de invasão. Solução: Publicar o IIS e habilitar acesso remoto com regras restritas e HTTPS. Prioridade: Importante.
-
-**Conceitos principais:** IIS: sites, bindings, permissões e logs; HTTP, HTTPS e certificados TLS; RDP: riscos e boas práticas; VPN e acesso remoto seguro; Windows Admin Center e PowerShell Remoting.
-
-**Entrega:** Catálogo de serviços web no IIS + checklist de acesso remoto seguro.
-
-## Aula 20 - Instalação e configuração inicial do Ubuntu Server
+## Aula 16 - Instalação e configuração inicial do Ubuntu Server
 
 Instalar o Ubuntu Server sem interface gráfica nas VMs APP01 e DB01, particionar o disco e configurar rede, SSH e atualizações.
 
-A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e monitoramento; a instalação precisa nascer documentada e segura.
+A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e banco de dados; a instalação precisa nascer documentada e segura.
 
-**Dor e solução:** A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e monitoramento. Impacto: Uma instalação sem documentação e sem rede configurada compromete todos os serviços. Solução: Instalar o Ubuntu Server sem interface gráfica, com particionamento, IP fixo, SSH e atualizações. Prioridade: Importante.
+**Dor e solução:** A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e banco de dados. Impacto: Uma instalação sem documentação e sem rede configurada compromete todos os serviços. Solução: Instalar o Ubuntu Server sem interface gráfica, com particionamento, IP fixo, SSH e atualizações. Prioridade: Importante.
 
 **Conceitos principais:** Ubuntu Server 24.04 LTS sem ambiente gráfico; Particionamento EFI, /, /home e swap; Usuários, root e sudo; Rede estática em /etc/netplan/50-cloud-init.yaml; Hostname, SSH e NTP.
 
 **Entrega:** Checklist de instalação do Ubuntu (APP01 e DB01) com particionamento, rede, SSH e evidências.
 
-## Aula 21 - Administração e operação do Linux
+## Aula 17 - Administração e operação do Linux
 
 Operar serviços, processos, armazenamento, logs e agendamentos em um servidor Linux.
 
@@ -256,7 +208,7 @@ O servidor Linux já está no ar, mas a equipe precisa de rotinas para saber O q
 
 **Entrega:** Runbook de operação do Linux Server.
 
-## Aula 22 - Usuários, grupos e permissões no Linux
+## Aula 18 - Usuários, grupos e permissões no Linux
 
 Gerenciar usuários, grupos, permissões e sudo no Ubuntu Server.
 
@@ -268,7 +220,7 @@ O servidor Linux terá vários serviços; é preciso separar contas e limitar ac
 
 **Entrega:** Relatório de contas, grupos e permissões, com testes de sudo.
 
-## Aula 23 - SSH e administração remota
+## Aula 19 - SSH e administração remota
 
 Habilitar e endurecer o SSH para administrar o servidor Linux remotamente.
 
@@ -280,7 +232,7 @@ A equipe precisa administrar o servidor sem ir até o console; acesso remoto seg
 
 **Entrega:** Checklist de SSH seguro com testes de acesso e bloqueio de root.
 
-## Aula 24 - DHCP no Linux
+## Aula 20 - DHCP no Linux
 
 Instalar e configurar o DHCP no Ubuntu Server para atender a LAN de laboratório.
 
@@ -292,7 +244,7 @@ A NexaTech já usa DHCP no Windows; a equipe precisa saber operar o mesmo servi�
 
 **Entrega:** Configuração do DHCP Linux comentada e evidência de concessão para o cliente.
 
-## Aula 25 - DNS no Linux
+## Aula 21 - DNS no Linux
 
 Instalar e configurar o BIND9 no Ubuntu Server para resolver nomes da rede.
 
@@ -304,7 +256,7 @@ O DNS do Windows atende o domínio; a NexaTech quer uma alternativa Linux para e
 
 **Entrega:** Zonas BIND9 configuradas e evidências de resolução direta e reversa.
 
-## Aula 26 - Servidor web Apache + PHP
+## Aula 22 - Servidor web Apache + PHP
 
 Publicar a aplicação web em Apache e PHP no Ubuntu Server.
 
@@ -316,7 +268,7 @@ A NexaTech quer uma aplicação simples para a intranet no servidor Linux.
 
 **Entrega:** Aplicação PHP publicada no APP01 com evidências de acesso pelos clientes.
 
-## Aula 27 - Banco de dados e integração da aplicação
+## Aula 23 - Banco de dados e integração da aplicação
 
 Configurar o servidor de banco de dados e integrar a aplicação PHP ao DB01.
 
@@ -328,7 +280,7 @@ A aplicação está publicada, mas ainda não armazena dados; a NexaTech precisa
 
 **Entrega:** Aplicação integrada ao banco funcionando nos clientes, com evidências do fluxo completo.
 
-## Aula 28 - Segurança em servidores Linux
+## Aula 24 - Segurança em servidores Linux
 
 Aplicar hardening e controles de segurança em servidores Linux e seus serviços de rede.
 
@@ -340,7 +292,7 @@ A NexaTech sofreu tentativas de acesso SSH e precisa provar à diretoria que o s
 
 **Entrega:** Relatório de auditoria de segurança com antes, depois e justificativas.
 
-## Aula 29 - Backup, continuidade e recuperação de dados
+## Aula 25 - Backup, continuidade e recuperação de dados
 
 Definir e testar a rotina de backup, restauração e continuidade dos dados do ambiente.
 
@@ -352,38 +304,50 @@ A NexaTech já compartilha arquivos no Windows Server; agora precisa garantir qu
 
 **Entrega:** Plano de backup e continuidade com evidências de restauração e RPO/RTO.
 
-## Aula 30 - Monitoramento, automação e troubleshooting
+## Aula 26 - Roteamento e NAT
 
-Monitorar servidores, automatizar rotinas e diagnosticar falhas no ambiente integrado.
+Entender como um servidor ou firewall encaminha pacotes entre redes e aplica NAT para liberar internet.
 
-A equipe precisa saber antes dos usuários quando um serviço cair e ter método para diagnosticar problemas de rede, DNS, aplicação e banco.
+A rede interna não tem acesso à internet; é preciso configurar o gateway e o NAT antes de instalar o firewall dedicado.
 
-**Dor e solução:** A equipe só descobre que um serviço caiu quando o usuário reclama. Impacto: O tempo de indisponibilidade aumenta e o diagnóstico vira tentativa e erro. Solução: Monitorar disponibilidade, disco e logs, automatizar rotinas e registrar troubleshooting. Prioridade: Importante.
+**Dor e solução:** A rede interna não tem acesso à internet. Impacto: Atualizações e serviços externos ficam indisponíveis para os clientes. Solução: Configurar gateway, roteamento e NAT antes de instalar o firewall dedicado. Prioridade: Importante.
 
-**Conceitos principais:** Métricas, logs, SNMP e SLO; Zabbix, Prometheus e Grafana; Fluxo DHCP -> DNS -> aplicação -> banco; PowerShell, Task Scheduler e Event Viewer; systemd timers e cron.
+**Conceitos principais:** Rede interna, rede externa e gateway padrão; Roteamento estático e encaminhamento de pacotes; NAT, PAT e MASQUERADE; ip_forward no Linux e RRAS no Windows; Regras de firewall e NAT.
 
-**Entrega:** Plano de monitoramento, script de automação e registro de troubleshooting.
+**Entrega:** Configuração de NAT aplicada e teste de internet a partir do cliente.
 
-## Aula 31 - Governança de TI, segurança e certificações
+## Aula 27 - pfSense: instalação e configuração inicial
 
-Aplicar conceitos de governança e segurança na administração dos servidores e planejar certificações.
+Instalar o pfSense em uma VM com duas interfaces e configurar o acesso inicial.
 
-A NexaTech vai passar por uma auditoria de segurança e quer organizar processos. A equipe precisa demonstrar controle sobre ativos, mudanças, incidentes e acessos.
+A NexaTech quer um firewall dedicado entre a LAN e a internet, com regras claras e administração centralizada.
 
-**Dor e solução:** A NexaTech vai passar por uma auditoria de segurança e precisa demonstrar controle sobre ativos, mudanças, incidentes e acessos. Impacto: Sem processos e evidências, a auditoria aponta falhas de governança e conformidade. Solução: Organizar catálogo de serviços, gestão de mudanças e incidentes, riscos e LGPD. Prioridade: Importante.
+**Dor e solução:** A NexaTech não tem um firewall dedicado entre a LAN e a internet. Impacto: A rede interna fica exposta e sem regras centralizadas de proteção. Solução: Instalar o pfSense com WAN/NAT e LAN na rede interna e definir a administração. Prioridade: Essencial.
 
-**Conceitos principais:** ITIL 4: catálogo de serviços, incidentes, problemas e mudanças; COBIT e alinhamento com o negócio; ISO/IEC 27001 e gestão de riscos; LGPD e privacidade; Gestão de ativos, acessos, fornecedores e auditoria.
+**Conceitos principais:** pfSense como firewall e roteador baseado em FreeBSD; Interfaces WAN e LAN; Instalação e configuração inicial; Endereçamento da LAN e da WAN; Acesso web e credenciais.
 
-**Entrega:** Dossiê de governança de TI com catálogo, riscos e roadmap de certificações.
+**Entrega:** pfSense instalado e acesso à interface web documentado.
 
-## Aula 32 - Projeto integrador: apresentação e defesa
+## Aula 28 - pfSense: firewall, NAT e liberação de internet
 
-Apresentar e defender o projeto integrador do módulo, conforme as orientações da DreamShaper.
+Configurar DHCP, regras de firewall e NAT no pfSense para liberar a navegação da LAN.
 
-É o dia da entrega final. A banca vai avaliar se o trabalho desenvolvido atende ao tema e às orientações da plataforma.
+Com o pfSense no lugar, os clientes da rede interna precisam navegar sem expor a LAN.
 
-**Dor e solução:** A banca vai avaliar se o trabalho desenvolvido atende ao tema e às orientações da DreamShaper. Impacto: Sem uma entrega organizada e com fontes, o projeto não comprova a aprendizagem. Solução: Consolidar o trabalho desenvolvido e defender as decisões. Prioridade: Essencial.
+**Dor e solução:** Os clientes precisam navegar sem expor a LAN. Impacto: Sem regras de firewall e NAT, a saída para a internet é insegura ou não funciona. Solução: Configurar regras de firewall, NAT e liberação de internet no pfSense. Prioridade: Essencial.
 
-**Conceitos principais:** Síntese das UCs do módulo; Pesquisa, fontes e justificativas; Desenvolvimento do trabalho; Resultados, riscos e limitações; Próximos passos.
+**Conceitos principais:** Regras na interface LAN e política padrão; NAT de saída e aliases; DHCP e DNS no pfSense; Logs e diagnóstico; Bloqueio de tráfego indesejado.
 
-**Entrega:** Projeto integrador completo e defesa oral.
+**Entrega:** Relatório do laboratório com regras, NAT e teste de navegação pelo pfSense.
+
+## Aula 29 - Serviços web (IIS), acesso remoto e administração
+
+Publicar serviços web no Windows Server e configurar administração remota segura.
+
+Além do servidor Linux, a NexaTech quer comparar a publicação web no Windows e precisa administrar o servidor sem expor RDP ou HTTP sem proteção.
+
+**Dor e solução:** A empresa quer publicar serviços web no Windows e administrar o servidor sem expor RDP ou HTTP. Impacto: Serviços publicados sem proteção e acesso remoto aberto aumentam o risco de invasão. Solução: Publicar o IIS e habilitar acesso remoto com regras restritas e HTTPS. Prioridade: Importante.
+
+**Conceitos principais:** IIS: sites, bindings, permissões e logs; HTTP, HTTPS e certificados TLS; RDP: riscos e boas práticas; VPN e acesso remoto seguro; Windows Admin Center e PowerShell Remoting.
+
+**Entrega:** Catálogo de serviços web no IIS + checklist de acesso remoto seguro.

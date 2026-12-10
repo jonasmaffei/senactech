@@ -1,4 +1,4 @@
-# Roteiro Prático Passo a Passo — Aula 23: Hardening de SSH e Acesso por Chaves
+# Roteiro Prático Passo a Passo — Aula 19: Hardening de SSH e Acesso por Chaves
 
 ## 1. Identificação
 - **Tema:** Acesso Remoto Seguro com Criptografia Assimétrica (Ed25519)

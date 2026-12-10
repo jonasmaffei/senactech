@@ -1,4 +1,4 @@
-# Laboratório VirtualBox - Aula 22: Usuários, grupos e permissões no Linux
+# Laboratório VirtualBox - Aula 18: Usuários, grupos e permissões no Linux
 
 **Ambiente:** VirtualBox (criação manual das VMs)  
 **Base comum:** [`laboratorio_virtual/`](../../../../laboratorio_virtual/README.md)  
@@ -41,8 +41,8 @@ APP01. Mantenha o snapshot da aula anterior.
 ```powershell
 VBoxManage list vms
 VBoxManage list runningvms
-VBoxManage snapshot "NOME_DA_VM" take "baseline-aula22"
-VBoxManage snapshot "NOME_DA_VM" restore "baseline-aula22"
+VBoxManage snapshot "NOME_DA_VM" take "baseline-aula18"
+VBoxManage snapshot "NOME_DA_VM" restore "baseline-aula18"
 ```
 
 
@@ -60,4 +60,4 @@ Define quem pode fazer o quê no servidor Linux da NexaTech.
 
 ---
 
-> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula22.html) e a [atividade](../atividade.md).
+> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula18.html) e a [atividade](../atividade.md).

@@ -1,6 +1,6 @@
 # Extra - Computação em nuvem e tecnologias emergentes
 
-**Carga:** conteúdo extra (fora das 32 aulas)
+**Carga:** conteúdo extra (fora das 29 aulas)
 
 ---
 
@@ -75,7 +75,7 @@ Amplia o horizonte do projeto e conecta a infraestrutura local às tendências d
 
 ## Observação
 
-Este conteúdo não conta nas 32 aulas. Use como leitura complementar ou atividade extra.
+Este conteúdo não conta nas 29 aulas. Use como leitura complementar ou atividade extra.
 
 ---
 

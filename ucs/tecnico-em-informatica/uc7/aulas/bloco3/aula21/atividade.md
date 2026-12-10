@@ -1,4 +1,4 @@
-# Atividade - Aula 25: DNS no Linux
+# Atividade - Aula 21: DNS no Linux
 
 **Entrega:** Zonas BIND9 configuradas e evidências de resolução direta e reversa.  
 **Formato:** individual ou em dupla, conforme orientação do docente  

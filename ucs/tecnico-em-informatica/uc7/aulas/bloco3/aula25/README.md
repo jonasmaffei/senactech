@@ -1,7 +1,7 @@
-# Aula 29 - Backup, continuidade e recuperação de dados
+# Aula 25 - Backup, continuidade e recuperação de dados
 
-**Data sugerida:** 01/02/2027 (segunda-feira)
-**Bloco:** 4 - Linux Server e Segurança
+**Data sugerida:** 26/01/2027 (terça-feira)
+**Bloco:** 3 - Linux Server e Segurança
 **Carga:** 3 horas
 
 ---
@@ -29,7 +29,7 @@ A NexaTech já compartilha arquivos no Windows Server; agora precisa garantir qu
 | Item | O que é |
 | :--- | :--- |
 | [`atividade.md`](atividade.md) | Entrega da aula: Plano de backup e continuidade com evidências de restauração e RPO/RTO. |
-| [`apresentacao_aula29.html`](apresentacao_aula29.html) | Slides de conceito (abra no navegador) |
+| [`apresentacao_aula25.html`](apresentacao_aula25.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -84,8 +84,8 @@ Protege os dados compartilhados no Windows Server e os serviços Linux.
 
 ## Próxima aula
 
-**Aula 30 - Monitoramento, automação e troubleshooting.** Monitorar servidores, automatizar rotinas e diagnosticar falhas no ambiente integrado.
+**Aula 26 - Roteamento e NAT.** Entender como um servidor ou firewall encaminha pacotes entre redes e aplica NAT para liberar internet.
 
 ---
 
-> Voltar para o [índice do Bloco 4](../README.md).
+> Voltar para o [índice do Bloco 3](../README.md).

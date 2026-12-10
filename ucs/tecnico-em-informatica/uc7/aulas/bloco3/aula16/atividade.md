@@ -1,4 +1,4 @@
-# Atividade - Aula 20: Instalação e configuração inicial do Ubuntu Server
+# Atividade - Aula 16: Instalação e configuração inicial do Ubuntu Server
 
 **Entrega:** Checklist de instalação do Ubuntu (APP01 e DB01) com particionamento, rede, SSH e evidências.  
 **Formato:** individual ou em dupla, conforme orientação do docente  
@@ -12,11 +12,11 @@ Instalar o Ubuntu Server sem interface gráfica nas VMs APP01 e DB01, particiona
 
 ## Contexto
 
-A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e monitoramento; a instalação precisa nascer documentada e segura.
+A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e banco de dados; a instalação precisa nascer documentada e segura.
 
 ## Dor e solução
 
-**Dor:** A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e monitoramento.  
+**Dor:** A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e banco de dados.  
 **Impacto:** Uma instalação sem documentação e sem rede configurada compromete todos os serviços.  
 **Exemplo de solução:** Instalar o Ubuntu Server sem interface gráfica, com particionamento, IP fixo, SSH e atualizações.  
 **Prioridade:** Importante

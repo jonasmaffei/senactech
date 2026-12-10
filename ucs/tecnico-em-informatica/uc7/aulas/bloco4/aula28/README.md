@@ -1,7 +1,7 @@
-# Aula 18 - pfSense: firewall, NAT e liberação de internet
+# Aula 28 - pfSense: firewall, NAT e liberação de internet
 
-**Data sugerida:** 10/12/2026 (quinta-feira)
-**Bloco:** 3 - Redes, Roteamento e Firewall
+**Data sugerida:** 29/01/2027 (sexta-feira)
+**Bloco:** 4 - Redes, Roteamento e Firewall
 **Carga:** 3 horas
 
 ---
@@ -29,7 +29,7 @@ Com o pfSense no lugar, os clientes da rede interna precisam navegar sem expor a
 | Item | O que é |
 | :--- | :--- |
 | [`atividade.md`](atividade.md) | Entrega da aula: Relatório do laboratório com regras, NAT e teste de navegação pelo pfSense. |
-| [`apresentacao_aula18.html`](apresentacao_aula18.html) | Slides de conceito (abra no navegador) |
+| [`apresentacao_aula28.html`](apresentacao_aula28.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -83,8 +83,8 @@ Prova que a LAN navega com controle e evidências.
 
 ## Próxima aula
 
-**Aula 19 - Serviços web (IIS), acesso remoto e administração.** Publicar serviços web no Windows Server e configurar administração remota segura.
+**Aula 29 - Serviços web (IIS), acesso remoto e administração.** Publicar serviços web no Windows Server e configurar administração remota segura.
 
 ---
 
-> Voltar para o [índice do Bloco 3](../README.md).
+> Voltar para o [índice do Bloco 4](../README.md).

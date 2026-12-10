@@ -1,4 +1,4 @@
-# Atividade - Aula 26: Servidor web Apache + PHP
+# Atividade - Aula 22: Servidor web Apache + PHP
 
 **Entrega:** Aplicação PHP publicada no APP01 com evidências de acesso pelos clientes.  
 **Formato:** individual ou em dupla, conforme orientação do docente  

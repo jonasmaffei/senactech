@@ -1,4 +1,4 @@
-# Roteiro Prático Passo a Passo — Aula 20: Instalação do Ubuntu Server 24.04 e Netplan
+# Roteiro Prático Passo a Passo — Aula 16: Instalação do Ubuntu Server 24.04 e Netplan
 
 ## 1. Identificação
 - **Tema:** Instalação de Servidor Linux sem GUI e Configuração de Rede Estática
@@ -9,7 +9,7 @@
 1. Criar e instalar a VM do Ubuntu Server 24.04 sem interface gráfica.
 2. Definir usuário administrativo `administrador` com permissões `sudo`.
 3. Configurar endereço IPv4 estático (`192.168.10.20/24`), gateway e DNS via Netplan.
-4. Validar conectividade interna com o DC01 e externa com o pfSense.
+4. Validar conectividade interna com o DC01 e externa pela rede NAT.
 
 ## 3. Passo a Passo Detalhado
 
@@ -49,6 +49,7 @@
            addresses: [192.168.10.2, 1.1.1.1]
    ```
 4. Salve pressionando `Ctrl + O`, Enter e saia com `Ctrl + X`.
+   > Se a VM tiver dois adaptadores (NAT + rede interna), confirme o nome da interface com `ip a`. Mantenha o adaptador NAT com DHCP para a saída à internet e use `192.168.10.20/24` na interface da rede interna.
 5. Aplique as configurações de rede:
    ```bash
    sudo netplan apply

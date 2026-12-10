@@ -10,7 +10,7 @@ Cada UC é autocontida em uma pasta dentro de `ucs/`, com o seu próprio README,
 
 | UC | Curso | Tema | Carga | Status | Material |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| **UC7** | Técnico em Informática | Planejar e executar a instalação, a configuração e o monitoramento de sistemas operacionais de redes locais (servidores) | 96 h | Material completo (32 aulas de 3 h, serviços espelhados Windows/Linux e pfSense); laboratório VirtualBox e aplicação de teste | [Abrir UC7](ucs/tecnico-em-informatica/uc7/README.md) |
+| **UC7** | Técnico em Informática | Planejar e executar a instalação, a configuração e o monitoramento de sistemas operacionais de redes locais (servidores) | 96 h | Material completo (29 aulas de 3 h, serviços espelhados Windows/Linux e pfSense); laboratório VirtualBox e aplicação de teste | [Abrir UC7](ucs/tecnico-em-informatica/uc7/README.md) |
 | **UC1** | Técnico em Inteligência Artificial | Introdução a Arquitetura de Computadores | 63 h | Migrada do repositório `senac-tecnico-ia`; em validação | [Abrir UC1](ucs/tecnico-em-inteligencia-artificial/uc1/README.md) |
 
 > Novas UCs serão adicionadas em `ucs/<curso>/<ucN>/` e registradas em [`ucs/README.md`](ucs/README.md).
@@ -36,7 +36,7 @@ senactech/
         .context.md            # contexto pedagógico da UC7 (local)
         aulas/
           README.md
-          bloco1/ ... bloco5/
+          bloco1/ ... bloco4/
           projeto-integrador/
         extras/
           README.md
@@ -87,13 +87,12 @@ senactech/
 | Laboratório VirtualBox | [`ucs/tecnico-em-informatica/uc7/laboratorio_virtual/README.md`](ucs/tecnico-em-informatica/uc7/laboratorio_virtual/README.md) |
 | Primeira aula | [`ucs/tecnico-em-informatica/uc7/aulas/bloco1/aula01/README.md`](ucs/tecnico-em-informatica/uc7/aulas/bloco1/aula01/README.md) |
 
-A UC7 está organizada em **32 aulas de 3 h**, divididas em cinco blocos:
+A UC7 está organizada em **29 aulas de 3 h**, divididas em quatro blocos:
 
 1. Fundamentos e Planejamento
 2. Windows Server
-3. Redes, Roteamento e Firewall (pfSense)
-4. Linux Server e Segurança
-5. Operação, Monitoramento e Projeto
+3. Linux Server e Segurança
+4. Redes, Roteamento e Firewall (pfSense)
 
 ### UC1 - Introdução a Arquitetura de Computadores — Técnico em Inteligência Artificial
 
@@ -139,7 +138,7 @@ Material migrado do repositório `senac-tecnico-ia`: **24 aulas**, notebooks Col
 
 ## Status geral
 
-- **UC7:** do Técnico em Informática, material completo, com 32 aulas de 3 h, 32 apresentações HTML, 32 atividades, 32 roteiros de laboratório, serviços espelhados (DNS/DHCP/web em Windows e Linux), aplicação Apache/PHP com banco, pfSense e laboratório VirtualBox manual. Conteúdo de nuvem em `extras/`. Aplicação de teste e scripts de deploy disponíveis.
+- **UC7:** do Técnico em Informática, material completo, com 29 aulas de 3 h, 29 apresentações HTML, 29 atividades, 29 roteiros de laboratório, serviços espelhados (DNS/DHCP/web em Windows e Linux), aplicação Apache/PHP com banco, pfSense e laboratório VirtualBox manual. Conteúdo de nuvem em `extras/`. Aplicação de teste e scripts de deploy disponíveis.
 - **UC1:** conteúdo migrado do repositório `senac-tecnico-ia`, com 24 aulas, notebooks Colab, laboratórios e projeto integrador. É a UC1 do curso Técnico em Inteligência Artificial, com carga horária de 63 h. Falta revisar a integração ao monorepo.
 - **Próximas UCs:** a estrutura do monorepo já está pronta para recebê-las.
 

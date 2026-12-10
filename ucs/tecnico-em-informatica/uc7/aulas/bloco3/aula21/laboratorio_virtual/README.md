@@ -1,4 +1,4 @@
-# Laboratório VirtualBox - Aula 25: DNS no Linux
+# Laboratório VirtualBox - Aula 21: DNS no Linux
 
 **Ambiente:** VirtualBox (criação manual das VMs)  
 **Base comum:** [`laboratorio_virtual/`](../../../../laboratorio_virtual/README.md)  
@@ -58,4 +58,4 @@ Espelha o serviço de DNS entre Windows e Linux.
 
 ---
 
-> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula25.html) e a [atividade](../atividade.md).
+> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula21.html) e a [atividade](../atividade.md).

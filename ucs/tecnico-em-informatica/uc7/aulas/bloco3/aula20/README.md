@@ -1,7 +1,7 @@
-# Aula 24 - DHCP no Linux
+# Aula 20 - DHCP no Linux
 
-**Data sugerida:** 25/01/2027 (segunda-feira)
-**Bloco:** 4 - Linux Server e Segurança
+**Data sugerida:** 14/12/2026 (segunda-feira)
+**Bloco:** 3 - Linux Server e Segurança
 **Carga:** 3 horas
 
 ---
@@ -29,7 +29,7 @@ A NexaTech já usa DHCP no Windows; a equipe precisa saber operar o mesmo servi�
 | Item | O que é |
 | :--- | :--- |
 | [`atividade.md`](atividade.md) | Entrega da aula: Configuração do DHCP Linux comentada e evidência de concessão para o cliente. |
-| [`apresentacao_aula24.html`](apresentacao_aula24.html) | Slides de conceito (abra no navegador) |
+| [`apresentacao_aula20.html`](apresentacao_aula20.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -83,8 +83,8 @@ Amplia o domínio de serviços de rede em Linux.
 
 ## Próxima aula
 
-**Aula 25 - DNS no Linux.** Instalar e configurar o BIND9 no Ubuntu Server para resolver nomes da rede.
+**Aula 21 - DNS no Linux.** Instalar e configurar o BIND9 no Ubuntu Server para resolver nomes da rede.
 
 ---
 
-> Voltar para o [índice do Bloco 4](../README.md).
+> Voltar para o [índice do Bloco 3](../README.md).

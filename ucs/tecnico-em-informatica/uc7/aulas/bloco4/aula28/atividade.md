@@ -1,4 +1,4 @@
-# Atividade - Aula 18: pfSense: firewall, NAT e liberação de internet
+# Atividade - Aula 28: pfSense: firewall, NAT e liberação de internet
 
 **Entrega:** Relatório do laboratório com regras, NAT e teste de navegação pelo pfSense.  
 **Formato:** individual ou em dupla, conforme orientação do docente  

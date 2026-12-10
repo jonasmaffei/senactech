@@ -1,4 +1,4 @@
-# Roteiro Prático Passo a Passo — Aula 16: Roteamento IP, Encaminhamento e NAT
+# Roteiro Prático Passo a Passo — Aula 26: Roteamento IP, Encaminhamento e NAT
 
 ## 1. Identificação
 - **Tema:** Roteamento entre Sub-redes, IP Forwarding e Conceito de Gateway

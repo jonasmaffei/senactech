@@ -1,14 +1,13 @@
 # Questionários - UC7
 
-Pasta reservada para os questionários de revisão da UC. A produção será feita em cinco fases, acompanhando os blocos.
+Pasta reservada para os questionários de revisão da UC. A produção é feita em quatro fases, acompanhando os blocos.
 
 | Fase | Período | Questões previstas | Status |
 | :---: | :--- | :---: | :--- |
 | 1 | Aulas 01 a 07 | 20 | A produzir |
 | 2 | Aulas 08 a 15 | 30 | Disponível |
-| 3 | Aulas 16 a 19 | 20 | A produzir |
-| 4 | Aulas 20 a 29 | 20 | A produzir |
-| 5 | Aulas 30 a 32 | 20 | A produzir |
+| 3 | Aulas 16 a 25 | 20 | A produzir |
+| 4 | Aulas 26 a 29 | 20 | A produzir |
 
 ## Regras sugeridas
 
@@ -31,10 +30,8 @@ questionarios/
   questionario-aulas-1-7.md
   gabarito-questionario-aulas-1-7.md
   gabarito-questionario-aulas-8-15.md
-  questionario-aulas-16-19.md
-  gabarito-questionario-aulas-16-19.md
-  questionario-aulas-20-29.md
-  gabarito-questionario-aulas-20-29.md
-  questionario-aulas-30-32.md
-  gabarito-questionario-aulas-30-32.md
+  questionario-aulas-16-25.md
+  gabarito-questionario-aulas-16-25.md
+  questionario-aulas-26-29.md
+  gabarito-questionario-aulas-26-29.md
 ```

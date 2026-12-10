@@ -15,7 +15,7 @@ A planilha transforma o diagnóstico em um documento verificável. Cada linha re
 | Aba | Conteúdo |
 | :--- | :--- |
 | **Instruções** | Explicação de cada coluna e um exemplo de linha preenchida. |
-| **Dores e Soluções** | Uma linha por dor, com impacto, solução, serviço relacionado, prioridade e evidência. Exemplos já preenchidos para as 32 aulas. |
+| **Dores e Soluções** | Uma linha por dor, com impacto, solução, serviço relacionado, prioridade e evidência. Exemplos já preenchidos para as 29 aulas. |
 | **Classificação de Serviços** | Modelo de classificação em essencial, importante e opcional, com justificativa. |
 | **Modelo em branco** | Cabeçalho e linhas vazias para o grupo preencher com os próprios dados. |
 | **Evidências** | Checklist do que deve ser registrado em cada aula, com status. |

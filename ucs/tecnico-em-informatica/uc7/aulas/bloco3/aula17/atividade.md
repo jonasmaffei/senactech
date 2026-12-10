@@ -1,4 +1,4 @@
-# Atividade - Aula 21: Administração e operação do Linux
+# Atividade - Aula 17: Administração e operação do Linux
 
 **Entrega:** Runbook de operação do Linux Server.  
 **Formato:** individual ou em dupla, conforme orientação do docente  

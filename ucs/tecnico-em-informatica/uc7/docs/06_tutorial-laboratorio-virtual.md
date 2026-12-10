@@ -135,9 +135,8 @@ network:
 | 1 | 05-06 | Especificar hardware e criar a primeira VM. |
 | 2 | 07 | Consolidar as VMs base, a rede interna e o plano diretor. |
 | 3 | 08-15 | Instalar Windows Server (AD, DNS, DHCP, arquivos, quotas e GPOs). |
-| 4 | 16-19 | Roteamento/NAT, pfSense, IIS e acesso remoto. |
-| 5 | 20-29 | Ubuntu (APP01/DB01), usuários, SSH, DHCP, DNS, Apache/PHP, banco, hardening e backup. |
-| 6 | 30-32 | Monitoramento, automação, troubleshooting, governança e projeto. |
+| 4 | 16-25 | Ubuntu (APP01/DB01), usuários, SSH, DHCP, DNS, Apache/PHP, banco, hardening e backup. |
+| 5 | 26-29 | Roteamento/NAT, pfSense, IIS e acesso remoto. |
 
 ---
 

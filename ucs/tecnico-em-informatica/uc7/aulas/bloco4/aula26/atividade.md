@@ -1,4 +1,4 @@
-# Atividade - Aula 16: Roteamento e NAT
+# Atividade - Aula 26: Roteamento e NAT
 
 **Entrega:** Configuração de NAT aplicada e teste de internet a partir do cliente.  
 **Formato:** individual ou em dupla, conforme orientação do docente  

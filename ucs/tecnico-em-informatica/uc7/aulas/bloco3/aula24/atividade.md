@@ -1,4 +1,4 @@
-# Atividade - Aula 28: Segurança em servidores Linux
+# Atividade - Aula 24: Segurança em servidores Linux
 
 **Entrega:** Relatório de auditoria de segurança com antes, depois e justificativas.  
 **Formato:** individual ou em dupla, conforme orientação do docente  

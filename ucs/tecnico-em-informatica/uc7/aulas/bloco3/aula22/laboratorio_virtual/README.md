@@ -1,4 +1,4 @@
-# Roteiro Prático Passo a Passo — Aula 26: Servidor Web Apache2, PHP e Virtual Hosts
+# Roteiro Prático Passo a Passo — Aula 22: Servidor Web Apache2, PHP e Virtual Hosts
 
 ## 1. Identificação
 - **Tema:** Servidor Web LAMP (Apache + PHP)

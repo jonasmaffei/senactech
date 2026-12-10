@@ -1,7 +1,7 @@
-# Aula 19 - Serviços web (IIS), acesso remoto e administração
+# Aula 29 - Serviços web (IIS), acesso remoto e administração
 
-**Data sugerida:** 11/12/2026 (sexta-feira)
-**Bloco:** 3 - Redes, Roteamento e Firewall
+**Data sugerida:** 01/02/2027 (segunda-feira)
+**Bloco:** 4 - Redes, Roteamento e Firewall
 **Carga:** 3 horas
 
 ---
@@ -29,7 +29,7 @@ Além do servidor Linux, a NexaTech quer comparar a publicação web no Windows 
 | Item | O que é |
 | :--- | :--- |
 | [`atividade.md`](atividade.md) | Entrega da aula: Catálogo de serviços web no IIS + checklist de acesso remoto seguro. |
-| [`apresentacao_aula19.html`](apresentacao_aula19.html) | Slides de conceito (abra no navegador) |
+| [`apresentacao_aula29.html`](apresentacao_aula29.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -81,10 +81,10 @@ Completa o espelhamento dos serviços web entre Windows e Linux.
 **Impacto de negócio:** Permite comparar as duas plataformas e escolher com critério.
 
 
-## Próxima aula
+## Fim da sequência
 
-**Aula 20 - Instalação e configuração inicial do Ubuntu Server.** Instalar o Ubuntu Server sem interface gráfica, particionar o disco e configurar rede, SSH e atualizações.
+**Encerramento do Bloco 4.** A sequência termina com a publicação de serviços web no IIS e a configuração de acesso remoto seguro.
 
 ---
 
-> Voltar para o [índice do Bloco 3](../README.md).
+> Voltar para o [índice do Bloco 4](../README.md).

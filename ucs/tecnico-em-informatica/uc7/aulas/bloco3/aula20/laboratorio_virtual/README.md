@@ -1,4 +1,4 @@
-# Laboratório VirtualBox - Aula 24: DHCP no Linux
+# Laboratório VirtualBox - Aula 20: DHCP no Linux
 
 **Ambiente:** VirtualBox (criação manual das VMs)  
 **Base comum:** [`laboratorio_virtual/`](../../../../laboratorio_virtual/README.md)  
@@ -58,4 +58,4 @@ Amplia o domínio de serviços de rede em Linux.
 
 ---
 
-> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula24.html) e a [atividade](../atividade.md).
+> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula20.html) e a [atividade](../atividade.md).

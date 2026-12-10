@@ -84,7 +84,7 @@ Aplica em escala as permissões e padrões definidos nas aulas anteriores.
 
 ## Próxima aula
 
-**Aula 16 - Roteamento e NAT.** Entender como um servidor ou firewall encaminha pacotes entre redes e aplica NAT para liberar internet.
+**Aula 16 - Instalação e configuração inicial do Ubuntu Server.** Instalar o Ubuntu Server sem interface gráfica, particionar o disco e configurar rede, SSH e atualizações.
 
 ---
 

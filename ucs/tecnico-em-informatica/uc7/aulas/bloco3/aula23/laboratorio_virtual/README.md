@@ -1,4 +1,4 @@
-# Roteiro Prático Passo a Passo — Aula 27: Banco de Dados MariaDB e Conexão com o PHP
+# Roteiro Prático Passo a Passo — Aula 23: Banco de Dados MariaDB e Conexão com o PHP
 
 ## 1. Identificação
 - **Tema:** Banco de Dados Relacional Corporativo (MariaDB/MySQL)

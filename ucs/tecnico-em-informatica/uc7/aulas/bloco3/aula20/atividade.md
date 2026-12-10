@@ -1,4 +1,4 @@
-# Atividade - Aula 24: DHCP no Linux
+# Atividade - Aula 20: DHCP no Linux
 
 **Entrega:** Configuração do DHCP Linux comentada e evidência de concessão para o cliente.  
 **Formato:** individual ou em dupla, conforme orientação do docente  

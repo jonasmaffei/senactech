@@ -1,4 +1,4 @@
-# Atividade - Aula 17: pfSense: instalação e configuração inicial
+# Atividade - Aula 27: pfSense: instalação e configuração inicial
 
 **Entrega:** pfSense instalado e acesso à interface web documentado.  
 **Formato:** individual ou em dupla, conforme orientação do docente  

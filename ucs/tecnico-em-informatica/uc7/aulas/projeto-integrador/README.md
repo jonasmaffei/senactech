@@ -74,7 +74,7 @@ O grupo deve preencher cada etapa na DreamShaper e manter comunicação com o do
 - **Tema Gerador:** segurança, continuidade e operação de servidores locais.
 - **Contexto:** uma empresa precisa proteger dados, garantir backup e acompanhar a operação dos serviços, considerando riscos, monitoramento e governança.
 - **Passos anteriores:** discussões sobre backup, monitoramento, riscos e governança; levantamento de incidentes comuns; pesquisa exploratória inicial.
-- **Evidências de pesquisa:** NIST, ISO 27001, LGPD, Zabbix, Prometheus, Grafana, Bacula, Veeam e CIS Controls; anotações.
+- **Evidências de pesquisa:** NIST, ISO 27001, LGPD, Prometheus, Grafana, Bacula, Veeam e CIS Controls; anotações.
 
 ---
 
@@ -115,7 +115,7 @@ O grupo deve preencher cada etapa na DreamShaper e manter comunicação com o do
    - RPO, RTO, continuidade de negócios e proteção de dados.
 
 2. **Monitoramento e troubleshooting de redes e servidores**
-   - Ferramentas como Zabbix, Prometheus e Grafana, SNMP, logs e alertas.
+   - Ferramentas como Prometheus e Grafana, SNMP, logs e alertas.
    - Métricas, diagnóstico de falhas e resposta a incidentes.
 
 3. **Governança de TI e segurança da informação em redes locais**
@@ -174,9 +174,9 @@ Antes de iniciar, o grupo deve:
 
 **Pergunta de pesquisa:** como garantir continuidade, monitoramento e governança em servidores locais?
 
-**Palavras-chave:** backup 3-2-1, RPO, RTO, recuperação de desastres, rsync, Bacula, Veeam, Zabbix, Prometheus, Grafana, SNMP, LGPD, gestão de riscos, ISO 27001 e CIS Controls.
+**Palavras-chave:** backup 3-2-1, RPO, RTO, recuperação de desastres, rsync, Bacula, Veeam, Prometheus, Grafana, SNMP, LGPD, gestão de riscos, ISO 27001 e CIS Controls.
 
-**Fontes iniciais:** NIST, ISO 27001, LGPD, documentação do Zabbix, Prometheus e Grafana, Bacula, Veeam e CIS Benchmarks.
+**Fontes iniciais:** NIST, ISO 27001, LGPD, documentação do Prometheus e Grafana, Bacula, Veeam e CIS Benchmarks.
 
 **Primeiros passos:**
 

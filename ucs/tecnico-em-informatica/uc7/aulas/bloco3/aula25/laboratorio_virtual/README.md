@@ -1,4 +1,4 @@
-# Laboratório VirtualBox - Aula 29: Backup, continuidade e recuperação de dados
+# Laboratório VirtualBox - Aula 25: Backup, continuidade e recuperação de dados
 
 **Ambiente:** VirtualBox (criação manual das VMs)  
 **Base comum:** [`laboratorio_virtual/`](../../../../laboratorio_virtual/README.md)  
@@ -62,4 +62,4 @@ Protege os dados compartilhados no Windows Server e os serviços Linux.
 
 ---
 
-> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula29.html) e a [atividade](../atividade.md).
+> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula25.html) e a [atividade](../atividade.md).

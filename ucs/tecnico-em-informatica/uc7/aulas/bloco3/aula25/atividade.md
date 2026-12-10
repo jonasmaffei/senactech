@@ -1,4 +1,4 @@
-# Atividade - Aula 29: Backup, continuidade e recuperação de dados
+# Atividade - Aula 25: Backup, continuidade e recuperação de dados
 
 **Entrega:** Plano de backup e continuidade com evidências de restauração e RPO/RTO.  
 **Formato:** individual ou em dupla, conforme orientação do docente  

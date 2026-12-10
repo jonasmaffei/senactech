@@ -1,8 +1,8 @@
 # Plano de Aulas - UC7
 
 **Carga horária:** 96 h  
-**Distribuição:** 32 aulas de 3 h em 5 blocos  
-**Período:** 13/11/2026 a 17/12/2026 e 25/01/2027 a 04/02/2027  
+**Distribuição:** 29 aulas de 3 h em 4 blocos  
+**Período:** 13/11/2026 a 17/12/2026 e 25/01/2027 a 01/02/2027  
 **Recesso:** 18/12/2026 a 22/01/2027  
 **Finalização:** 05/02/2027 a 18/02/2027
 
@@ -27,25 +27,23 @@
 | **13** | 02/12/2026 (quarta-feira) | 2 | DHCP no Windows Server | **Plano de DHCP com escopo, exclusões, reservas e evidências de concessão.** |
 | **14** | 03/12/2026 (quinta-feira) | 2 | Compartilhamento de arquivos, permissões e quotas | **Matriz de permissões e relatório de testes de acesso.** |
 | **15** | 04/12/2026 (sexta-feira) | 2 | GPOs e políticas de segurança | **Catálogo de GPOs com objetivo, escopo, configuração e evidência de aplicação.** |
-| **16** | 07/12/2026 (segunda-feira) | 3 | Roteamento e NAT | **Configuração de NAT aplicada e teste de internet a partir do cliente.** |
-| **17** | 09/12/2026 (quarta-feira) | 3 | pfSense: instalação e configuração inicial | **pfSense instalado e acesso à interface web documentado.** |
-| **18** | 10/12/2026 (quinta-feira) | 3 | pfSense: firewall, NAT e liberação de internet | **Relatório do laboratório com regras, NAT e teste de navegação pelo pfSense.** |
-| **19** | 11/12/2026 (sexta-feira) | 3 | Serviços web (IIS), acesso remoto e administração | **Catálogo de serviços web no IIS + checklist de acesso remoto seguro.** |
-| **20** | 14/12/2026 (segunda-feira) | 4 | Instalação e configuração inicial do Ubuntu Server | **Checklist de instalação do Ubuntu (APP01 e DB01) com particionamento, rede, SSH e evidências.** |
-| **21** | 15/12/2026 (terça-feira) | 4 | Administração e operação do Linux | **Runbook de operação do Linux Server.** |
-| **22** | 16/12/2026 (quarta-feira) | 4 | Usuários, grupos e permissões no Linux | **Relatório de contas, grupos e permissões, com testes de sudo.** |
-| **23** | 17/12/2026 (quinta-feira) | 4 | SSH e administração remota | **Checklist de SSH seguro com testes de acesso e bloqueio de root.** |
-| **24** | 25/01/2027 (segunda-feira) | 4 | DHCP no Linux | **Configuração do DHCP Linux comentada e evidência de concessão para o cliente.** |
-| **25** | 26/01/2027 (terça-feira) | 4 | DNS no Linux | **Zonas BIND9 configuradas e evidências de resolução direta e reversa.** |
-| **26** | 27/01/2027 (quarta-feira) | 4 | Servidor web Apache + PHP | **Aplicação PHP publicada no APP01 com evidências de acesso pelos clientes.** |
-| **27** | 28/01/2027 (quinta-feira) | 4 | Banco de dados e integração da aplicação | **Aplicação integrada ao banco funcionando nos clientes, com evidências do fluxo completo.** |
-| **28** | 29/01/2027 (sexta-feira) | 4 | Segurança em servidores Linux | **Relatório de auditoria de segurança com antes, depois e justificativas.** |
-| **29** | 01/02/2027 (segunda-feira) | 4 | Backup, continuidade e recuperação de dados | **Plano de backup e continuidade com evidências de restauração e RPO/RTO.** |
-| **30** | 02/02/2027 (terça-feira) | 5 | Monitoramento, automação e troubleshooting | **Plano de monitoramento, script de automação e registro de troubleshooting.** |
-| **31** | 03/02/2027 (quarta-feira) | 5 | Governança de TI, segurança e certificações | **Dossiê de governança de TI com catálogo, riscos e roadmap de certificações.** |
-| **32** | 04/02/2027 (quinta-feira) | 5 | Projeto integrador: apresentação e defesa | **Projeto integrador completo e defesa oral.** |
+| **16** | 07/12/2026 (segunda-feira) | 3 | Instalação e configuração inicial do Ubuntu Server | **Checklist de instalação do Ubuntu (APP01 e DB01) com particionamento, rede, SSH e evidências.** |
+| **17** | 09/12/2026 (quarta-feira) | 3 | Administração e operação do Linux | **Runbook de operação do Linux Server.** |
+| **18** | 10/12/2026 (quinta-feira) | 3 | Usuários, grupos e permissões no Linux | **Relatório de contas, grupos e permissões, com testes de sudo.** |
+| **19** | 11/12/2026 (sexta-feira) | 3 | SSH e administração remota | **Checklist de SSH seguro com testes de acesso e bloqueio de root.** |
+| **20** | 14/12/2026 (segunda-feira) | 3 | DHCP no Linux | **Configuração do DHCP Linux comentada e evidência de concessão para o cliente.** |
+| **21** | 15/12/2026 (terça-feira) | 3 | DNS no Linux | **Zonas BIND9 configuradas e evidências de resolução direta e reversa.** |
+| **22** | 16/12/2026 (quarta-feira) | 3 | Servidor web Apache + PHP | **Aplicação PHP publicada no APP01 com evidências de acesso pelos clientes.** |
+| **23** | 17/12/2026 (quinta-feira) | 3 | Banco de dados e integração da aplicação | **Aplicação integrada ao banco funcionando nos clientes, com evidências do fluxo completo.** |
+| **24** | 25/01/2027 (segunda-feira) | 3 | Segurança em servidores Linux | **Relatório de auditoria de segurança com antes, depois e justificativas.** |
+| **25** | 26/01/2027 (terça-feira) | 3 | Backup, continuidade e recuperação de dados | **Plano de backup e continuidade com evidências de restauração e RPO/RTO.** |
+| **26** | 27/01/2027 (quarta-feira) | 4 | Roteamento e NAT | **Configuração de NAT aplicada e teste de internet a partir do cliente.** |
+| **27** | 28/01/2027 (quinta-feira) | 4 | pfSense: instalação e configuração inicial | **pfSense instalado e acesso à interface web documentado.** |
+| **28** | 29/01/2027 (sexta-feira) | 4 | pfSense: firewall, NAT e liberação de internet | **Relatório do laboratório com regras, NAT e teste de navegação pelo pfSense.** |
+| **29** | 01/02/2027 (segunda-feira) | 4 | Serviços web (IIS), acesso remoto e administração | **Catálogo de serviços web no IIS + checklist de acesso remoto seguro.** |
 
 ## Detalhamento
+
 
 ## Bloco 1 - Fundamentos e Planejamento
 
@@ -501,133 +499,15 @@ GPOs aplicadas em OUs específicas e validadas em clientes.
 
 **Ferramentas:** 
 
-## Bloco 3 - Redes, Roteamento e Firewall
+## Bloco 3 - Linux Server e Segurança
 
-### Aula 16 - Roteamento e NAT (07/12/2026 (segunda-feira))
-
-**Objetivo:** Entender como um servidor ou firewall encaminha pacotes entre redes e aplica NAT para liberar internet.
-
-**Situação de aprendizagem:** A rede interna não tem acesso à internet; é preciso configurar o gateway e o NAT antes de instalar o firewall dedicado.
-
-**Dor e solução:** A rede interna não tem acesso à internet. Impacto: Atualizações e serviços externos ficam indisponíveis para os clientes. Solução: Configurar gateway, roteamento e NAT antes de instalar o firewall dedicado. Prioridade: Importante.
-
-**Tópicos:**
-- Rede interna, rede externa e gateway padrão
-- Roteamento estático e encaminhamento de pacotes
-- NAT, PAT e MASQUERADE
-- ip_forward no Linux e RRAS no Windows
-- Regras de firewall e NAT
-- Testes com ping, traceroute e curl
-
-**Prática:**
-Encaminhamento de pacotes e NAT de saída.
-
-1. Habilitar ip_forward no Linux ou RRAS no Windows
-2. Configurar NAT de saída na interface WAN
-3. Ajustar o gateway no cliente
-4. Testar internet e registrar as regras
-5. Tirar snapshot da configuração
-
-**Entrega:** Configuração de NAT aplicada e teste de internet a partir do cliente.
-
-**Ferramentas:** 
-
-### Aula 17 - pfSense: instalação e configuração inicial (09/12/2026 (quarta-feira))
-
-**Objetivo:** Instalar o pfSense em uma VM com duas interfaces e configurar o acesso inicial.
-
-**Situação de aprendizagem:** A NexaTech quer um firewall dedicado entre a LAN e a internet, com regras claras e administração centralizada.
-
-**Dor e solução:** A NexaTech não tem um firewall dedicado entre a LAN e a internet. Impacto: A rede interna fica exposta e sem regras centralizadas de proteção. Solução: Instalar o pfSense com WAN/NAT e LAN na rede interna e definir a administração. Prioridade: Essencial.
-
-**Tópicos:**
-- pfSense como firewall e roteador baseado em FreeBSD
-- Interfaces WAN e LAN
-- Instalação e configuração inicial
-- Endereçamento da LAN e da WAN
-- Acesso web e credenciais
-- Boas práticas de senha e atualização
-
-**Prática:**
-Montagem da VM do firewall e primeiros passos.
-
-1. Baixar a ISO e criar a VM FW01
-2. Adaptador 1 em NAT (WAN) e adaptador 2 na rede interna (LAN)
-3. Instalar e definir as interfaces
-4. Configurar o IP da LAN e acessar a interface web
-5. Atualizar o pfSense e tirar snapshot
-
-**Entrega:** pfSense instalado e acesso à interface web documentado.
-
-**Ferramentas:** 
-
-### Aula 18 - pfSense: firewall, NAT e liberação de internet (10/12/2026 (quinta-feira))
-
-**Objetivo:** Configurar DHCP, regras de firewall e NAT no pfSense para liberar a navegação da LAN.
-
-**Situação de aprendizagem:** Com o pfSense no lugar, os clientes da rede interna precisam navegar sem expor a LAN.
-
-**Dor e solução:** Os clientes precisam navegar sem expor a LAN. Impacto: Sem regras de firewall e NAT, a saída para a internet é insegura ou não funciona. Solução: Configurar regras de firewall, NAT e liberação de internet no pfSense. Prioridade: Essencial.
-
-**Tópicos:**
-- Regras na interface LAN e política padrão
-- NAT de saída e aliases
-- DHCP e DNS no pfSense
-- Logs e diagnóstico
-- Bloqueio de tráfego indesejado
-- Backup da configuração
-
-**Prática:**
-Laboratório de liberação de internet através do pfSense.
-
-1. Configurar o DHCP da LAN em 192.168.10.100-200
-2. Criar regra na LAN permitindo web e DNS
-3. Conferir o NAT automático de saída
-4. Testar ping, curl e abrir um site no cliente
-5. Conferir os logs e exportar o backup da configuração
-
-**Entrega:** Relatório do laboratório com regras, NAT e teste de navegação pelo pfSense.
-
-**Ferramentas:** 
-
-### Aula 19 - Serviços web (IIS), acesso remoto e administração (11/12/2026 (sexta-feira))
-
-**Objetivo:** Publicar serviços web no Windows Server e configurar administração remota segura.
-
-**Situação de aprendizagem:** Além do servidor Linux, a NexaTech quer comparar a publicação web no Windows e precisa administrar o servidor sem expor RDP ou HTTP sem proteção.
-
-**Dor e solução:** A empresa quer publicar serviços web no Windows e administrar o servidor sem expor RDP ou HTTP. Impacto: Serviços publicados sem proteção e acesso remoto aberto aumentam o risco de invasão. Solução: Publicar o IIS e habilitar acesso remoto com regras restritas e HTTPS. Prioridade: Importante.
-
-**Tópicos:**
-- IIS: sites, bindings, permissões e logs
-- HTTP, HTTPS e certificados TLS
-- RDP: riscos e boas práticas
-- VPN e acesso remoto seguro
-- Windows Admin Center e PowerShell Remoting
-- WinRM, firewall e menor privilégio
-
-**Prática:**
-Publicação web e administração remota no Windows Server.
-
-1. Publicar uma intranet simples no IIS
-2. Configurar HTTPS com certificado de teste
-3. Restringir o RDP por firewall
-4. Administrar por Windows Admin Center ou WinRM
-5. Documentar portas e acessos
-
-**Entrega:** Catálogo de serviços web no IIS + checklist de acesso remoto seguro.
-
-**Ferramentas:** 
-
-## Bloco 4 - Linux Server e Segurança
-
-### Aula 20 - Instalação e configuração inicial do Ubuntu Server (14/12/2026 (segunda-feira))
+### Aula 16 - Instalação e configuração inicial do Ubuntu Server (07/12/2026 (segunda-feira))
 
 **Objetivo:** Instalar o Ubuntu Server sem interface gráfica nas VMs APP01 e DB01, particionar o disco e configurar rede, SSH e atualizações.
 
-**Situação de aprendizagem:** A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e monitoramento; a instalação precisa nascer documentada e segura.
+**Situação de aprendizagem:** A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e banco de dados; a instalação precisa nascer documentada e segura.
 
-**Dor e solução:** A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e monitoramento. Impacto: Uma instalação sem documentação e sem rede configurada compromete todos os serviços. Solução: Instalar o Ubuntu Server sem interface gráfica, com particionamento, IP fixo, SSH e atualizações. Prioridade: Importante.
+**Dor e solução:** A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e banco de dados. Impacto: Uma instalação sem documentação e sem rede configurada compromete todos os serviços. Solução: Instalar o Ubuntu Server sem interface gráfica, com particionamento, IP fixo, SSH e atualizações. Prioridade: Importante.
 
 **Tópicos:**
 - Ubuntu Server 24.04 LTS sem ambiente gráfico
@@ -650,7 +530,7 @@ Instalação do Ubuntu Server nas VMs APP01 e DB01.
 
 **Ferramentas:** 
 
-### Aula 21 - Administração e operação do Linux (15/12/2026 (terça-feira))
+### Aula 17 - Administração e operação do Linux (09/12/2026 (quarta-feira))
 
 **Objetivo:** Operar serviços, processos, armazenamento, logs e agendamentos em um servidor Linux.
 
@@ -681,7 +561,7 @@ Rotinas de operação e um serviço próprio rodando sob systemd.
 
 **Ferramentas:** 
 
-### Aula 22 - Usuários, grupos e permissões no Linux (16/12/2026 (quarta-feira))
+### Aula 18 - Usuários, grupos e permissões no Linux (10/12/2026 (quinta-feira))
 
 **Objetivo:** Gerenciar usuários, grupos, permissões e sudo no Ubuntu Server.
 
@@ -710,7 +590,7 @@ Separação de contas e permissões no servidor Linux.
 
 **Ferramentas:** 
 
-### Aula 23 - SSH e administração remota (17/12/2026 (quinta-feira))
+### Aula 19 - SSH e administração remota (11/12/2026 (sexta-feira))
 
 **Objetivo:** Habilitar e endurecer o SSH para administrar o servidor Linux remotamente.
 
@@ -739,7 +619,7 @@ Acesso remoto seguro ao Ubuntu Server.
 
 **Ferramentas:** 
 
-### Aula 24 - DHCP no Linux (25/01/2027 (segunda-feira))
+### Aula 20 - DHCP no Linux (14/12/2026 (segunda-feira))
 
 **Objetivo:** Instalar e configurar o DHCP no Ubuntu Server para atender a LAN de laboratório.
 
@@ -768,7 +648,7 @@ Configuração do DHCP no Ubuntu Server.
 
 **Ferramentas:** 
 
-### Aula 25 - DNS no Linux (26/01/2027 (terça-feira))
+### Aula 21 - DNS no Linux (15/12/2026 (terça-feira))
 
 **Objetivo:** Instalar e configurar o BIND9 no Ubuntu Server para resolver nomes da rede.
 
@@ -797,7 +677,7 @@ Configuração do DNS Linux com BIND9.
 
 **Ferramentas:** 
 
-### Aula 26 - Servidor web Apache + PHP (27/01/2027 (quarta-feira))
+### Aula 22 - Servidor web Apache + PHP (16/12/2026 (quarta-feira))
 
 **Objetivo:** Publicar a aplicação web em Apache e PHP no Ubuntu Server.
 
@@ -826,7 +706,7 @@ Publicação da aplicação web no APP01.
 
 **Ferramentas:** 
 
-### Aula 27 - Banco de dados e integração da aplicação (28/01/2027 (quinta-feira))
+### Aula 23 - Banco de dados e integração da aplicação (17/12/2026 (quinta-feira))
 
 **Objetivo:** Configurar o servidor de banco de dados e integrar a aplicação PHP ao DB01.
 
@@ -855,7 +735,7 @@ Configuração do banco e integração ponta a ponta.
 
 **Ferramentas:** 
 
-### Aula 28 - Segurança em servidores Linux (29/01/2027 (sexta-feira))
+### Aula 24 - Segurança em servidores Linux (25/01/2027 (segunda-feira))
 
 **Objetivo:** Aplicar hardening e controles de segurança em servidores Linux e seus serviços de rede.
 
@@ -885,7 +765,7 @@ Servidor Linux endurecido e com tentativas de acesso bloqueadas.
 
 **Ferramentas:** 
 
-### Aula 29 - Backup, continuidade e recuperação de dados (01/02/2027 (segunda-feira))
+### Aula 25 - Backup, continuidade e recuperação de dados (26/01/2027 (terça-feira))
 
 **Objetivo:** Definir e testar a rotina de backup, restauração e continuidade dos dados do ambiente.
 
@@ -915,90 +795,120 @@ Rotina de backup e restauração no ambiente misto.
 
 **Ferramentas:** 
 
-## Bloco 5 - Operação, Monitoramento e Projeto
+## Bloco 4 - Redes, Roteamento e Firewall
 
-### Aula 30 - Monitoramento, automação e troubleshooting (02/02/2027 (terça-feira))
+### Aula 26 - Roteamento e NAT (27/01/2027 (quarta-feira))
 
-**Objetivo:** Monitorar servidores, automatizar rotinas e diagnosticar falhas no ambiente integrado.
+**Objetivo:** Entender como um servidor ou firewall encaminha pacotes entre redes e aplica NAT para liberar internet.
 
-**Situação de aprendizagem:** A equipe precisa saber antes dos usuários quando um serviço cair e ter método para diagnosticar problemas de rede, DNS, aplicação e banco.
+**Situação de aprendizagem:** A rede interna não tem acesso à internet; é preciso configurar o gateway e o NAT antes de instalar o firewall dedicado.
 
-**Dor e solução:** A equipe só descobre que um serviço caiu quando o usuário reclama. Impacto: O tempo de indisponibilidade aumenta e o diagnóstico vira tentativa e erro. Solução: Monitorar disponibilidade, disco e logs, automatizar rotinas e registrar troubleshooting. Prioridade: Importante.
+**Dor e solução:** A rede interna não tem acesso à internet. Impacto: Atualizações e serviços externos ficam indisponíveis para os clientes. Solução: Configurar gateway, roteamento e NAT antes de instalar o firewall dedicado. Prioridade: Importante.
 
 **Tópicos:**
-- Métricas, logs, SNMP e SLO
-- Zabbix, Prometheus e Grafana
-- Fluxo DHCP -> DNS -> aplicação -> banco
-- PowerShell, Task Scheduler e Event Viewer
-- systemd timers e cron
-- Método: sintoma, hipótese, teste e solução
+- Rede interna, rede externa e gateway padrão
+- Roteamento estático e encaminhamento de pacotes
+- NAT, PAT e MASQUERADE
+- ip_forward no Linux e RRAS no Windows
+- Regras de firewall e NAT
+- Testes com ping, traceroute e curl
 
 **Prática:**
-Monitoramento, automação e diagnóstico do ambiente.
+Encaminhamento de pacotes e NAT de saída.
 
-1. Instalar o monitoramento no APP01
-2. Adicionar DC01, APP01 e DB01 como hosts
-3. Criar dashboard e alerta
-4. Criar script/timer de verificação
-5. Resolver cenários de falha e registrar o diagnóstico
+1. Habilitar ip_forward no Linux ou RRAS no Windows
+2. Configurar NAT de saída na interface WAN
+3. Ajustar o gateway no cliente
+4. Testar internet e registrar as regras
+5. Tirar snapshot da configuração
 
-**Entrega:** Plano de monitoramento, script de automação e registro de troubleshooting.
+**Entrega:** Configuração de NAT aplicada e teste de internet a partir do cliente.
 
 **Ferramentas:** 
 
-### Aula 31 - Governança de TI, segurança e certificações (03/02/2027 (quarta-feira))
+### Aula 27 - pfSense: instalação e configuração inicial (28/01/2027 (quinta-feira))
 
-**Objetivo:** Aplicar conceitos de governança e segurança na administração dos servidores e planejar certificações.
+**Objetivo:** Instalar o pfSense em uma VM com duas interfaces e configurar o acesso inicial.
 
-**Situação de aprendizagem:** A NexaTech vai passar por uma auditoria de segurança e quer organizar processos. A equipe precisa demonstrar controle sobre ativos, mudanças, incidentes e acessos.
+**Situação de aprendizagem:** A NexaTech quer um firewall dedicado entre a LAN e a internet, com regras claras e administração centralizada.
 
-**Dor e solução:** A NexaTech vai passar por uma auditoria de segurança e precisa demonstrar controle sobre ativos, mudanças, incidentes e acessos. Impacto: Sem processos e evidências, a auditoria aponta falhas de governança e conformidade. Solução: Organizar catálogo de serviços, gestão de mudanças e incidentes, riscos e LGPD. Prioridade: Importante.
+**Dor e solução:** A NexaTech não tem um firewall dedicado entre a LAN e a internet. Impacto: A rede interna fica exposta e sem regras centralizadas de proteção. Solução: Instalar o pfSense com WAN/NAT e LAN na rede interna e definir a administração. Prioridade: Essencial.
 
 **Tópicos:**
-- ITIL 4: catálogo de serviços, incidentes, problemas e mudanças
-- COBIT e alinhamento com o negócio
-- ISO/IEC 27001 e gestão de riscos
-- LGPD e privacidade
-- Gestão de ativos, acessos, fornecedores e auditoria
-- Certificações Microsoft, Linux e Cisco
-- Plano de desenvolvimento profissional
+- pfSense como firewall e roteador baseado em FreeBSD
+- Interfaces WAN e LAN
+- Instalação e configuração inicial
+- Endereçamento da LAN e da WAN
+- Acesso web e credenciais
+- Boas práticas de senha e atualização
 
 **Prática:**
-Dossiê de governança e plano de certificação.
+Montagem da VM do firewall e primeiros passos.
 
-1. Criar catálogo de serviços e matriz de riscos
-2. Mapear controles de segurança e evidências
-3. Comparar trilhas de certificação
-4. Montar um plano de melhoria para a NexaTech
+1. Baixar a ISO e criar a VM FW01
+2. Adaptador 1 em NAT (WAN) e adaptador 2 na rede interna (LAN)
+3. Instalar e definir as interfaces
+4. Configurar o IP da LAN e acessar a interface web
+5. Atualizar o pfSense e tirar snapshot
 
-**Entrega:** Dossiê de governança de TI com catálogo, riscos e roadmap de certificações.
+**Entrega:** pfSense instalado e acesso à interface web documentado.
 
 **Ferramentas:** 
 
-### Aula 32 - Projeto integrador: apresentação e defesa (04/02/2027 (quinta-feira))
+### Aula 28 - pfSense: firewall, NAT e liberação de internet (29/01/2027 (sexta-feira))
 
-**Objetivo:** Apresentar e defender o projeto integrador do módulo, conforme as orientações da DreamShaper.
+**Objetivo:** Configurar DHCP, regras de firewall e NAT no pfSense para liberar a navegação da LAN.
 
-**Situação de aprendizagem:** É o dia da entrega final. A banca vai avaliar se o trabalho desenvolvido atende ao tema e às orientações da plataforma.
+**Situação de aprendizagem:** Com o pfSense no lugar, os clientes da rede interna precisam navegar sem expor a LAN.
 
-**Dor e solução:** A banca vai avaliar se o trabalho desenvolvido atende ao tema e às orientações da DreamShaper. Impacto: Sem uma entrega organizada e com fontes, o projeto não comprova a aprendizagem. Solução: Consolidar o trabalho desenvolvido e defender as decisões. Prioridade: Essencial.
+**Dor e solução:** Os clientes precisam navegar sem expor a LAN. Impacto: Sem regras de firewall e NAT, a saída para a internet é insegura ou não funciona. Solução: Configurar regras de firewall, NAT e liberação de internet no pfSense. Prioridade: Essencial.
 
 **Tópicos:**
-- Síntese das UCs do módulo
-- Pesquisa, fontes e justificativas
-- Desenvolvimento do trabalho
-- Resultados, riscos e limitações
-- Próximos passos
-- Comunicação técnica e arguição
+- Regras na interface LAN e política padrão
+- NAT de saída e aliases
+- DHCP e DNS no pfSense
+- Logs e diagnóstico
+- Bloqueio de tráfego indesejado
+- Backup da configuração
 
 **Prática:**
-Demonstração final do ambiente integrado.
+Laboratório de liberação de internet através do pfSense.
 
-1. Apresentar o projeto em 10 a 15 minutos
-2. Demonstrar login, DNS/DHCP, arquivos, web, pfSense e monitoramento
-3. Responder à arguição da banca
-4. Entregar a documentação final e a autoavaliação
+1. Configurar o DHCP da LAN em 192.168.10.100-200
+2. Criar regra na LAN permitindo web e DNS
+3. Conferir o NAT automático de saída
+4. Testar ping, curl e abrir um site no cliente
+5. Conferir os logs e exportar o backup da configuração
 
-**Entrega:** Projeto integrador completo e defesa oral.
+**Entrega:** Relatório do laboratório com regras, NAT e teste de navegação pelo pfSense.
 
 **Ferramentas:** 
+
+### Aula 29 - Serviços web (IIS), acesso remoto e administração (01/02/2027 (segunda-feira))
+
+**Objetivo:** Publicar serviços web no Windows Server e configurar administração remota segura.
+
+**Situação de aprendizagem:** Além do servidor Linux, a NexaTech quer comparar a publicação web no Windows e precisa administrar o servidor sem expor RDP ou HTTP sem proteção.
+
+**Dor e solução:** A empresa quer publicar serviços web no Windows e administrar o servidor sem expor RDP ou HTTP. Impacto: Serviços publicados sem proteção e acesso remoto aberto aumentam o risco de invasão. Solução: Publicar o IIS e habilitar acesso remoto com regras restritas e HTTPS. Prioridade: Importante.
+
+**Tópicos:**
+- IIS: sites, bindings, permissões e logs
+- HTTP, HTTPS e certificados TLS
+- RDP: riscos e boas práticas
+- VPN e acesso remoto seguro
+- Windows Admin Center e PowerShell Remoting
+- WinRM, firewall e menor privilégio
+
+**Prática:**
+Publicação web e administração remota no Windows Server.
+
+1. Publicar uma intranet simples no IIS
+2. Configurar HTTPS com certificado de teste
+3. Restringir o RDP por firewall
+4. Administrar por Windows Admin Center ou WinRM
+5. Documentar portas e acessos
+
+**Entrega:** Catálogo de serviços web no IIS + checklist de acesso remoto seguro.
+
+**Ferramentas:**

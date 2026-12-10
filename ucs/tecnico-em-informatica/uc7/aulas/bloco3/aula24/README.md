@@ -1,7 +1,7 @@
-# Aula 28 - Segurança em servidores Linux
+# Aula 24 - Segurança em servidores Linux
 
-**Data sugerida:** 29/01/2027 (sexta-feira)
-**Bloco:** 4 - Linux Server e Segurança
+**Data sugerida:** 25/01/2027 (segunda-feira)
+**Bloco:** 3 - Linux Server e Segurança
 **Carga:** 3 horas
 
 ---
@@ -29,7 +29,7 @@ A NexaTech sofreu tentativas de acesso SSH e precisa provar à diretoria que o s
 | Item | O que é |
 | :--- | :--- |
 | [`atividade.md`](atividade.md) | Entrega da aula: Relatório de auditoria de segurança com antes, depois e justificativas. |
-| [`apresentacao_aula28.html`](apresentacao_aula28.html) | Slides de conceito (abra no navegador) |
+| [`apresentacao_aula24.html`](apresentacao_aula24.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -75,7 +75,7 @@ Servidor Linux endurecido e com tentativas de acesso bloqueadas.
 
 ## Relação com o projeto
 
-Protege os serviços publicados nas Aulas 24 a 27 e prepara a integração com Windows.
+Protege os serviços publicados nas Aulas 20 a 27 e prepara a integração com Windows.
 
 **O que fica em aberto:** Protegido o servidor, ainda é preciso compartilhar arquivos e garantir recuperação.
 
@@ -84,8 +84,8 @@ Protege os serviços publicados nas Aulas 24 a 27 e prepara a integração com W
 
 ## Próxima aula
 
-**Aula 29 - Backup, continuidade e recuperação de dados.** Definir e testar a rotina de backup, restauração e continuidade dos dados do ambiente.
+**Aula 25 - Backup, continuidade e recuperação de dados.** Definir e testar a rotina de backup, restauração e continuidade dos dados do ambiente.
 
 ---
 
-> Voltar para o [índice do Bloco 4](../README.md).
+> Voltar para o [índice do Bloco 3](../README.md).

@@ -1,4 +1,4 @@
-# Atividade - Aula 27: Banco de dados e integração da aplicação
+# Atividade - Aula 23: Banco de dados e integração da aplicação
 
 **Entrega:** Aplicação integrada ao banco funcionando nos clientes, com evidências do fluxo completo.  
 **Formato:** individual ou em dupla, conforme orientação do docente  

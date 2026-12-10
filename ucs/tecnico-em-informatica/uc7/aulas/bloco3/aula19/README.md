@@ -1,7 +1,7 @@
-# Aula 23 - SSH e administração remota
+# Aula 19 - SSH e administração remota
 
-**Data sugerida:** 17/12/2026 (quinta-feira)
-**Bloco:** 4 - Linux Server e Segurança
+**Data sugerida:** 11/12/2026 (sexta-feira)
+**Bloco:** 3 - Linux Server e Segurança
 **Carga:** 3 horas
 
 ---
@@ -29,7 +29,7 @@ A equipe precisa administrar o servidor sem ir até o console; acesso remoto seg
 | Item | O que é |
 | :--- | :--- |
 | [`atividade.md`](atividade.md) | Entrega da aula: Checklist de SSH seguro com testes de acesso e bloqueio de root. |
-| [`apresentacao_aula23.html`](apresentacao_aula23.html) | Slides de conceito (abra no navegador) |
+| [`apresentacao_aula19.html`](apresentacao_aula19.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -83,8 +83,8 @@ Habilita a operação remota segura do servidor Linux.
 
 ## Próxima aula
 
-**Aula 24 - DHCP no Linux.** Instalar e configurar o DHCP no Ubuntu Server para atender a LAN de laboratório.
+**Aula 20 - DHCP no Linux.** Instalar e configurar o DHCP no Ubuntu Server para atender a LAN de laboratório.
 
 ---
 
-> Voltar para o [índice do Bloco 4](../README.md).
+> Voltar para o [índice do Bloco 3](../README.md).

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aula 20 - Instalação e Configuração Inicial do Ubuntu Server | UC7</title>
+<title>Aula 16 - Instalação e Configuração Inicial do Ubuntu Server | UC7</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -203,12 +203,12 @@
 <body>
 <div id="progress"></div>
 <header id="topbar">
-  <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 20</div>
+  <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 16</div>
   <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
 <section class="slide active">
-              <span class="kicker">UC7 · Bloco 4 · Aula 20</span>
+              <span class="kicker">UC7 · Bloco 3 · Aula 16</span>
               <h1>Instalação e configuração inicial do Ubuntu Server</h1>
               <p class="lead">Instale o Ubuntu Server 24.04 LTS sem interface gráfica nas VMs <strong>APP01</strong> e <strong>DB01</strong>, com particionamento planejado, IP fixo, SSH e atualizações.</p>
               <div class="meta-row">
@@ -230,7 +230,7 @@
                 </div>
                 <div class="card">
                   <h3>Menos consumo de recursos</h3>
-                  <p>RAM e CPU ficam disponíveis para DNS, web e monitoramento — ideal para as VMs de 2 GB do laboratório.</p>
+                  <p>RAM e CPU ficam disponíveis para DNS, web e banco de dados — ideal para as VMs de 2 GB do laboratório.</p>
                 </div>
                 <div class="card">
                   <h3>Administração remota</h3>
@@ -255,7 +255,7 @@
                   <tr><td><strong>DB01</strong></td><td>Banco de dados e serviços de apoio</td><td>2 GB</td><td>50 GB</td><td><code>192.168.10.30/24</code></td><td><code>db01</code></td></tr>
                 </tbody>
               </table>
-              <div class="note"><strong>Rede interna:</strong> todas as VMs usam o segmento <code>rede-nexatech</code> em <code>192.168.10.0/24</code>, com gateway <code>192.168.10.1</code> (FW01) e DNS <code>192.168.10.2</code> (DC01).</div>
+              <div class="note"><strong>Rede interna:</strong> todas as VMs usam o segmento <code>rede-nexatech</code> em <code>192.168.10.0/24</code>, com DNS <code>192.168.10.2</code> (DC01). Para a saída à internet nesta etapa, use o adaptador NAT da VM.</div>
               <p class="small">Cada VM leva dois adaptadores: <strong>Adaptador 1 — NAT</strong> (internet/atualizações) e <strong>Adaptador 2 — Rede Interna rede-nexatech</strong>.</p>
             </section>
 
@@ -449,7 +449,7 @@
               </div>
               <div class="next">
                 <span>Próxima Aula</span>
-                <strong>Aula 21 - Administração e operação do Linux</strong>
+                <strong>Aula 17 - Administração e operação do Linux</strong>
                 <p>APT, systemd, journalctl, processos, disco, cron e systemd timers para operar o servidor com rotina.</p>
               </div>
             </section>

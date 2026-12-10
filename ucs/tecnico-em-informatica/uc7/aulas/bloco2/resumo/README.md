@@ -439,4 +439,4 @@ FSRM e VSS governam o uso e a recuperação de arquivos
 ---
 
 > Bloco anterior: [Bloco 1 - Fundamentos e Planejamento](../../bloco1/README.md)  
-> Próximo bloco: [Bloco 3 - Redes, Roteamento e Firewall](../../bloco3/README.md)
+> Próximo bloco: [Bloco 3 - Linux Server e Segurança](../../bloco3/README.md)

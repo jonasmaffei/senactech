@@ -66,7 +66,7 @@ aplicacao-teste/
 
 ---
 
-## Passo 1 - Configurar o banco no DB01 (Aula 27)
+## Passo 1 - Configurar o banco no DB01 (Aula 23)
 
 No `DB01`:
 
@@ -122,8 +122,8 @@ O script:
 6. habilita o site e reinicia o Apache;
 7. testa o `health.php` e a conexão com o banco.
 
-> Na Aula 26, o banco ainda pode não existir. O deploy funciona e o `health.php` avisa
-> que o banco está indisponível. Na Aula 27, após configurar o DB01, rode o deploy
+> Na Aula 22, o banco ainda pode não existir. O deploy funciona e o `health.php` avisa
+> que o banco está indisponível. Na Aula 23, após configurar o DB01, rode o deploy
 > novamente com a senha correta.
 
 ---
