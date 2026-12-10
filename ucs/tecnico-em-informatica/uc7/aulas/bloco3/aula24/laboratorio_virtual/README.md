@@ -1,18 +1,18 @@
-# Laboratório VirtualBox - Aula 21: Administração e operação do Linux
+# Laboratório VirtualBox - Aula 28: Segurança em servidores Linux
 
 **Ambiente:** VirtualBox (criação manual das VMs)  
 **Base comum:** [`laboratorio_virtual/`](../../../../laboratorio_virtual/README.md)  
-**Entrega da aula:** Runbook de operação do Linux Server.
+**Entrega da aula:** Relatório de auditoria de segurança com antes, depois e justificativas.
 
 ---
 
 ## Objetivo
 
-Operar serviços, processos, armazenamento, logs e agendamentos em um servidor Linux.
+Aplicar hardening e controles de segurança em servidores Linux e seus serviços de rede.
 
 ## VMs desta aula
 
-APP01.
+APP01 e DB01.
 
 ## Antes de começar
 
@@ -23,11 +23,10 @@ APP01.
 
 ## Roteiro
 
-1. Configurar os repositórios e atualizar o sistema com APT
-2. Criar um serviço systemd simples
-3. Agendar um backup com systemd timer
-4. Analisar logs e identificar um erro
-5. Verificar uso de disco e permissões de arquivos
+1. Endurecer a configuração do SSH no APP01 e no DB01
+2. Configurar firewall e fail2ban
+3. Auditar usuários, permissões e serviços ativos
+4. Comparar o antes e o depois com evidências
 
 ## Testes e evidências
 
@@ -41,8 +40,8 @@ APP01.
 ```powershell
 VBoxManage list vms
 VBoxManage list runningvms
-VBoxManage snapshot "NOME_DA_VM" take "baseline-aula21"
-VBoxManage snapshot "NOME_DA_VM" restore "baseline-aula21"
+VBoxManage snapshot "NOME_DA_VM" take "baseline-aula28"
+VBoxManage snapshot "NOME_DA_VM" restore "baseline-aula28"
 ```
 
 
@@ -54,10 +53,10 @@ VBoxManage snapshot "NOME_DA_VM" restore "baseline-aula21"
 
 ## Relação com o projeto
 
-Transforma a instalação da Aula 20 em operação repetível e auditável.
+Protege os serviços publicados nas Aulas 24 a 27 e prepara a integração com Windows.
 
-**O que fica em aberto:** Com a operação sob controle, é hora de publicar os serviços de rede no Linux.
+**O que fica em aberto:** Protegido o servidor, ainda é preciso compartilhar arquivos e garantir recuperação.
 
 ---
 
-> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula21.html) e a [atividade](../atividade.md).
+> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula28.html) e a [atividade](../atividade.md).

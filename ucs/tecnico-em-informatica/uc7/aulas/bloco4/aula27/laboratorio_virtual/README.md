@@ -1,80 +1,63 @@
-# Roteiro Prático Passo a Passo — Aula 27: Banco de Dados MariaDB e Conexão com o PHP
+# Roteiro Prático Passo a Passo — Aula 17: Instalação e Configuração do pfSense
 
 ## 1. Identificação
-- **Tema:** Banco de Dados Relacional Corporativo (MariaDB/MySQL)
-- **Servidores:** `DB01` (Banco de Dados em `192.168.10.30`) e `APP01` (Web em `192.168.10.20`)
+- **Tema:** Firewall e Roteador de Borda com pfSense (FreeBSD)
+- **VM Utilizada:** `FW01-PFSENSE`
+- **Interfaces:** WAN (Placa em Modo NAT) e LAN (Rede Interna `rede-nexatech`)
 
 ## 2. Objetivos
-1. Instalar e configurar o SGBD MariaDB no servidor `DB01`.
-2. Liberar o bind address para conexões de rede seguras.
-3. Criar a base de dados `nexatech_db` e o usuário `app_user` restrito ao IP do `APP01`.
-4. Criar um script PHP no `APP01` que consulta e grava dados no `DB01`.
+1. Criar a VM do pfSense no VirtualBox com 2 adaptadores de rede.
+2. Realizar a instalação guiada no disco virtual.
+3. Atribuir interfaces WAN e LAN no console textual do pfSense.
+4. Definir o IP estático da LAN como `192.168.10.1/24`.
+5. Acessar a interface web de administração a partir de um cliente Windows.
 
 ## 3. Passo a Passo Detalhado
 
-### Parte A — Instalação e Hardening do MariaDB no DB01
-1. No terminal do `DB01`:
-   ```bash
-   sudo apt update && sudo apt install -y mariadb-server
-   sudo mysql_secure_installation
+### Parte A — Criação e Configuração da VM no VirtualBox
+1. Abra o VirtualBox e clique em **Novo**:
+   - **Nome:** `FW01-PFSENSE`
+   - **Tipo:** BSD | **Versão:** FreeBSD (64-bit)
+   - **Memória RAM:** 1024 MB (1 GB)
+   - **Disco:** 20 GB (Dinamicamente alocado)
+2. Antes de ligar, entre em **Configurações &rarr; Rede**:
+   - **Adaptador 1:** Habilitado &rarr; Conectado a: **NAT** (Esta será a WAN / Internet).
+   - **Adaptador 2:** Habilitado &rarr; Conectado a: **Rede Interna** &rarr; Nome: `rede-nexatech` (Esta será a LAN).
+3. Em **Armazenamento**, anexe a ISO do pfSense na controladora IDE/SATA.
+
+### Parte B — Instalação do pfSense
+1. Inicie a VM do pfSense.
+2. Pressione Enter para aceitar o Copyright.
+3. Selecione: **Install pfSense** &rarr; Pressione Enter.
+4. Mantenha o mapa de teclado padrão (Keymap) &rarr; **Continue with default keymap**.
+5. Em particionamento, selecione: **Auto (ZFS)** ou **Auto (UFS)** &rarr; Pressione Enter.
+6. Prossiga com a instalação e, ao final, selecione **No** para abrir o shell manual.
+7. Selecione **Reboot**. Remova a ISO para não iniciar a instalação novamente.
+
+### Parte C — Configuração das Interfaces no Console (Menu 1 e 2)
+1. Ao carregar o menu textual:
+   - *Should VLANs be set up now [y|n]?* Digite: `n` e Enter.
+   - *Enter the WAN interface name:* Digite `vtnet0` (ou `em0`) e Enter.
+   - *Enter the LAN interface name:* Digite `vtnet1` (ou `em1`) e Enter.
+   - Pressione Enter para confirmar.
+2. No menu de opções (1 a 16):
+   - Digite a opção **2 (Set interface(s) IP address)** e Enter.
+   - Selecione a interface **2 (LAN)**.
+   - *Enter the new LAN IPv4 address:* Digite: `192.168.10.1`
+   - *Enter the new LAN IPv4 subnet bit count:* Digite: `24`
+   - Para o gateway IPv4 da LAN, pressione Enter (nenhum).
+   - Para IPv6, pressione Enter (nenhum).
+   - *Do you want to enable the DHCP server on LAN [y|n]?* Digite: `n` (Já temos DHCP no Windows Server/Linux).
+   - *Do you want to revert to HTTP as the webConfigurator protocol [y|n]?* Digite: `y`.
+3. O console exibirá: `LAN -> 192.168.10.1`.
+
+### Parte D — Primeiro Acesso Web (Pelo Cliente Windows)
+1. Ligue a VM cliente `CLI-FIN` conectada na `rede-nexatech`.
+2. Abra o navegador (Edge ou Chrome) e acesse:
+   ```text
+   http://192.168.10.1
    ```
-   - Responda `Y` para todas as perguntas de segurança (remover usuários anônimos, desabilitar root remoto e remover banco de teste).
-2. Configurar o MariaDB para escutar na interface de rede local:
-   ```bash
-   sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf
-   ```
-   - Localize a linha `bind-address` e altere para:
-     ```text
-     bind-address = 0.0.0.0
-     ```
-3. Reinicie o serviço:
-   ```bash
-   sudo systemctl restart mariadb
-   ```
-
-### Parte B — Criação do Banco e Permissões Restritas
-Acesse o console SQL no `DB01`:
-```bash
-sudo mysql -u root -p
-```
-Execute os comandos SQL:
-```sql
-CREATE DATABASE nexatech_db;
-
--- Criar usuário com permissão EXCLUSIVA vindo do IP do APP01 (192.168.10.20):
-CREATE USER 'app_user'@'192.168.10.20' IDENTIFIED BY 'BancoSenha@123';
-GRANT ALL PRIVILEGES ON nexatech_db.* TO 'app_user'@'192.168.10.20';
-FLUSH PRIVILEGES;
-
--- Criar tabela de teste:
-USE nexatech_db;
-CREATE TABLE funcionarios (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    cargo VARCHAR(50) NOT NULL
-);
-
-INSERT INTO funcionarios (nome, cargo) VALUES ('João Silva', 'Analista Financeiro'), ('Maria Souza', 'Gerente');
-EXIT;
-```
-
-### Parte C — Teste de Integração a partir do APP01
-No servidor `APP01`, crie o arquivo de teste `dados.php`:
-```bash
-sudo nano /var/www/nexatech/public/dados.php
-```
-Insira:
-```php
-<?php
-$conn = new mysqli("192.168.10.30", "app_user", "BancoSenha@123", "nexatech_db");
-if ($conn->connect_error) {
-    die("Falha na conexão: " . $conn->connect_error);
-}
-echo "<h2>Conexão com o Banco DB01 realizada com Sucesso!</h2>";
-$res = $conn->query("SELECT * FROM funcionarios");
-while($row = $res->fetch_assoc()) {
-    echo "<p>ID: " . $row["id"] . " | Nome: " . $row["nome"] . " | Cargo: " . $row["cargo"] . "</p>";
-}
-?>
-```
-Acesse pelo navegador no cliente: `http://app.nexatech.local/dados.php`.
+3. Credenciais padrão de fábrica:
+   - **Username:** `admin`
+   - **Password:** `pfsense`
+4. Siga o assistente inicial definindo o Hostname `fw01` e domínio `nexatech.local`.

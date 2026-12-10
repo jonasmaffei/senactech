@@ -1,6 +1,6 @@
-# Atividade - Aula 19: Serviços web (IIS), acesso remoto e administração
+# Atividade - Aula 23: SSH e administração remota
 
-**Entrega:** Catálogo de serviços web no IIS + checklist de acesso remoto seguro.  
+**Entrega:** Checklist de SSH seguro com testes de acesso e bloqueio de root.  
 **Formato:** individual ou em dupla, conforme orientação do docente  
 **Peso sugerido:** atividade do bloco
 
@@ -8,30 +8,30 @@
 
 ## Objetivo
 
-Publicar serviços web no Windows Server e configurar administração remota segura.
+Habilitar e endurecer o SSH para administrar o servidor Linux remotamente.
 
 ## Contexto
 
-Além do servidor Linux, a NexaTech quer comparar a publicação web no Windows e precisa administrar o servidor sem expor RDP ou HTTP sem proteção.
+A equipe precisa administrar o servidor sem ir até o console; acesso remoto seguro é obrigatório.
 
 ## Dor e solução
 
-**Dor:** A empresa quer publicar serviços web no Windows e administrar o servidor sem expor RDP ou HTTP.  
-**Impacto:** Serviços publicados sem proteção e acesso remoto aberto aumentam o risco de invasão.  
-**Exemplo de solução:** Publicar o IIS e habilitar acesso remoto com regras restritas e HTTPS.  
+**Dor:** A equipe precisa administrar o servidor sem ir até o console.  
+**Impacto:** Sem acesso remoto seguro, a manutenção depende de deslocamento e senhas expostas.  
+**Exemplo de solução:** Habilitar SSH com chaves, restringir usuários e testar o acesso remoto.  
 **Prioridade:** Importante
 
 ## O que deve ser entregue
 
-Catálogo de serviços web no IIS + checklist de acesso remoto seguro.
+Checklist de SSH seguro com testes de acesso e bloqueio de root.
 
 ## Etapas
 
-1. Publicar uma intranet simples no IIS
-2. Configurar HTTPS com certificado de teste
-3. Restringir o RDP por firewall
-4. Administrar por Windows Admin Center ou WinRM
-5. Documentar portas e acessos
+1. Instalar o openssh-server
+2. Desabilitar login root e senhas vazias
+3. Criar par de chaves e copiar para o servidor
+4. Testar login e acesso negado
+5. Registrar a configuração final
 
 ## Evidências esperadas
 
@@ -41,7 +41,7 @@ Catálogo de serviços web no IIS + checklist de acesso remoto seguro.
 
 ## Para refletir
 
-Quais diferenças de operação e segurança existem entre publicar no IIS e no Apache?
+Por que autenticação por chave é mais segura que senha para administração?
 
 ---
 

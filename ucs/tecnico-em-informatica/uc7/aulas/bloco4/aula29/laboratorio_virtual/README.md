@@ -1,18 +1,18 @@
-# Laboratório VirtualBox - Aula 29: Backup, continuidade e recuperação de dados
+# Laboratório VirtualBox - Aula 19: Serviços web (IIS), acesso remoto e administração
 
 **Ambiente:** VirtualBox (criação manual das VMs)  
 **Base comum:** [`laboratorio_virtual/`](../../../../laboratorio_virtual/README.md)  
-**Entrega da aula:** Plano de backup e continuidade com evidências de restauração e RPO/RTO.
+**Entrega da aula:** Catálogo de serviços web no IIS + checklist de acesso remoto seguro.
 
 ---
 
 ## Objetivo
 
-Definir e testar a rotina de backup, restauração e continuidade dos dados do ambiente.
+Publicar serviços web no Windows Server e configurar administração remota segura.
 
 ## VMs desta aula
 
-DC01 (arquivos compartilhados), APP01 (rotina de backup) e DB01 (banco de dados). Mantenha o snapshot da aula anterior.
+DC01 e CLI01/CLI02. Mantenha o snapshot da aula anterior.
 
 ## Antes de começar
 
@@ -22,44 +22,40 @@ DC01 (arquivos compartilhados), APP01 (rotina de backup) e DB01 (banco de dados)
 
 ## Roteiro
 
-1. Definir o que será copiado (pastas compartilhadas no Windows e dados do Linux)
-2. Criar uma rotina de backup com rsync
-3. Incluir o banco de dados do DB01 na rotina de backup
-4. Agendar a rotina com systemd timer
-5. Simular exclusão de arquivo e restaurar a versão anterior
-6. Definir RPO/RTO e documentar a retenção
+1. Publicar uma intranet simples no IIS
+2. Configurar HTTPS com certificado de teste
+3. Restringir o RDP por firewall
+4. Administrar por Windows Admin Center ou WinRM
+5. Documentar portas e acessos
 
 ## Testes e evidências
 
 - Registre prints ou saídas de comando de cada etapa.
-- Anote o que foi copiado, a retenção e o tempo de restauração.
-- Teste a restauração de um arquivo apagado.
+- Anote as decisões de configuração e os valores usados (IPs, nomes, escopos, permissões).
+- Teste o serviço de um cliente ou de outra VM sempre que possível.
 - Atualize o documento do projeto integrador com o que foi feito.
 
 ## Comandos úteis
 
 ```bash
-# Exemplo de cópia com rsync
-rsync -av /origem/ /destino/
-
-# Exemplo de dump do banco da aplicacao (executar no DB01)
-mysqldump -u root nexatech_app > /root/backups/nexatech_app_$(date +%F).sql
-
-# Exemplo de agendamento com systemd timer
-systemctl list-timers
+# Ubuntu
+sudo systemctl status apache2
+sudo systemctl status mariadb
+sudo systemctl status isc-dhcp-server
+sudo systemctl status bind9
 ```
 
 ## Observações
 
-- O compartilhamento de arquivos da empresa fica no Windows Server (DC01).
-- A rotina de backup deve cobrir os dados compartilhados e os arquivos do Linux.
+- A rede interna não dá acesso à internet por si só; para isso use NAT/bridge ou o pfSense.
+- O Windows Server mantém o DNS e o DHCP oficiais do domínio; os serviços Linux são usados para comparação e prática.
 
 ## Relação com o projeto
 
-Protege os dados compartilhados no Windows Server e os serviços Linux.
+Completa o espelhamento dos serviços web entre Windows e Linux.
 
-**O que fica em aberto:** Validar o ambiente integrado e diagnosticar falhas de ponta a ponta.
+**O que fica em aberto:** Com os serviços web e o acesso remoto entendidos, começa o servidor Linux da aplicação.
 
 ---
 
-> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula29.html) e a [atividade](../atividade.md).
+> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula19.html) e a [atividade](../atividade.md).

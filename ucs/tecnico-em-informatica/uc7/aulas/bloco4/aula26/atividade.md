@@ -1,6 +1,6 @@
-# Atividade - Aula 26: Servidor web Apache + PHP
+# Atividade - Aula 16: Roteamento e NAT
 
-**Entrega:** Aplicação PHP publicada no APP01 com evidências de acesso pelos clientes.  
+**Entrega:** Configuração de NAT aplicada e teste de internet a partir do cliente.  
 **Formato:** individual ou em dupla, conforme orientação do docente  
 **Peso sugerido:** atividade do bloco
 
@@ -8,30 +8,30 @@
 
 ## Objetivo
 
-Publicar a aplicação web em Apache e PHP no Ubuntu Server.
+Entender como um servidor ou firewall encaminha pacotes entre redes e aplica NAT para liberar internet.
 
 ## Contexto
 
-A NexaTech quer uma aplicação simples para a intranet no servidor Linux.
+A rede interna não tem acesso à internet; é preciso configurar o gateway e o NAT antes de instalar o firewall dedicado.
 
 ## Dor e solução
 
-**Dor:** A NexaTech quer uma aplicação simples para a intranet no servidor Linux.  
-**Impacto:** Sem um servidor web configurado, a intranet não fica disponível para os setores.  
-**Exemplo de solução:** Publicar a aplicação em Apache e PHP, com virtual host, permissões e logs.  
+**Dor:** A rede interna não tem acesso à internet.  
+**Impacto:** Atualizações e serviços externos ficam indisponíveis para os clientes.  
+**Exemplo de solução:** Configurar gateway, roteamento e NAT antes de instalar o firewall dedicado.  
 **Prioridade:** Importante
 
 ## O que deve ser entregue
 
-Aplicação PHP publicada no APP01 com evidências de acesso pelos clientes.
+Configuração de NAT aplicada e teste de internet a partir do cliente.
 
 ## Etapas
 
-1. Copiar a aplicação de teste para o APP01
-2. Executar o deploy-app.sh (instala Apache/PHP e publica a aplicação)
-3. Conferir o VirtualHost e as permissões em /var/www/nexatech
-4. Testar http://app.nexatech.local e health.php nos clientes
-5. Registrar configuração, logs e evidências
+1. Habilitar ip_forward no Linux ou RRAS no Windows
+2. Configurar NAT de saída na interface WAN
+3. Ajustar o gateway no cliente
+4. Testar internet e registrar as regras
+5. Tirar snapshot da configuração
 
 ## Evidências esperadas
 
@@ -41,7 +41,7 @@ Aplicação PHP publicada no APP01 com evidências de acesso pelos clientes.
 
 ## Para refletir
 
-Por que separar o servidor web do banco de dados?
+Qual a diferença entre dar internet à LAN e expor serviços da LAN para a internet?
 
 ---
 

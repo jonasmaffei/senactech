@@ -1,6 +1,6 @@
-# Atividade - Aula 17: pfSense: instalação e configuração inicial
+# Atividade - Aula 21: Administração e operação do Linux
 
-**Entrega:** pfSense instalado e acesso à interface web documentado.  
+**Entrega:** Runbook de operação do Linux Server.  
 **Formato:** individual ou em dupla, conforme orientação do docente  
 **Peso sugerido:** atividade do bloco
 
@@ -8,30 +8,30 @@
 
 ## Objetivo
 
-Instalar o pfSense em uma VM com duas interfaces e configurar o acesso inicial.
+Operar serviços, processos, armazenamento, logs e agendamentos em um servidor Linux.
 
 ## Contexto
 
-A NexaTech quer um firewall dedicado entre a LAN e a internet, com regras claras e administração centralizada.
+O servidor Linux já está no ar, mas a equipe precisa de rotinas para saber O que éstá rodando, quanto disco resta, o que falhou e como agendar tarefas sem depender de lembretes.
 
 ## Dor e solução
 
-**Dor:** A NexaTech não tem um firewall dedicado entre a LAN e a internet.  
-**Impacto:** A rede interna fica exposta e sem regras centralizadas de proteção.  
-**Exemplo de solução:** Instalar o pfSense com WAN/NAT e LAN na rede interna e definir a administração.  
-**Prioridade:** Essencial
+**Dor:** O servidor Linux está no ar, mas não há rotinas de operação.  
+**Impacto:** A equipe não sabe o que está rodando, quanto disco resta ou o que falhou.  
+**Exemplo de solução:** Criar rotinas de processos, armazenamento, logs e agendamento de tarefas.  
+**Prioridade:** Importante
 
 ## O que deve ser entregue
 
-pfSense instalado e acesso à interface web documentado.
+Runbook de operação do Linux Server.
 
 ## Etapas
 
-1. Baixar a ISO e criar a VM FW01
-2. Adaptador 1 em NAT (WAN) e adaptador 2 na rede interna (LAN)
-3. Instalar e definir as interfaces
-4. Configurar o IP da LAN e acessar a interface web
-5. Atualizar o pfSense e tirar snapshot
+1. Configurar os repositórios e atualizar o sistema com APT
+2. Criar um serviço systemd simples
+3. Agendar um backup com systemd timer
+4. Analisar logs e identificar um erro
+5. Verificar uso de disco e permissões de arquivos
 
 ## Evidências esperadas
 
@@ -41,7 +41,7 @@ pfSense instalado e acesso à interface web documentado.
 
 ## Para refletir
 
-Por que o firewall precisa de duas interfaces e de uma política padrão explícita?
+Qual a diferença prática entre cron e systemd timer para uma tarefa que precisa de log e reinício automático?
 
 ---
 

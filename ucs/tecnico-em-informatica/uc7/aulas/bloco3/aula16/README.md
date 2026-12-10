@@ -1,26 +1,26 @@
-# Aula 16 - Roteamento e NAT
+# Aula 20 - Instalação e configuração inicial do Ubuntu Server
 
-**Data sugerida:** 07/12/2026 (segunda-feira)
-**Bloco:** 3 - Redes, Roteamento e Firewall
+**Data sugerida:** 14/12/2026 (segunda-feira)
+**Bloco:** 4 - Linux Server e Segurança
 **Carga:** 3 horas
 
 ---
 
 ## Objetivo
 
-Entender como um servidor ou firewall encaminha pacotes entre redes e aplica NAT para liberar internet.
+Instalar o Ubuntu Server sem interface gráfica nas VMs APP01 e DB01, particionar o disco e configurar rede, SSH e atualizações.
 
 ---
 
 ## Situação de aprendizagem
 
-A rede interna não tem acesso à internet; é preciso configurar o gateway e o NAT antes de instalar o firewall dedicado.
+A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e monitoramento; a instalação precisa nascer documentada e segura.
 
 ## Dor da NexaTech e solução
 
 | Dor | Impacto | Exemplo de solução | Prioridade |
 | :--- | :--- | :--- | :--- |
-| A rede interna não tem acesso à internet. | Atualizações e serviços externos ficam indisponíveis para os clientes. | Configurar gateway, roteamento e NAT antes de instalar o firewall dedicado. | Importante |
+| A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e monitoramento. | Uma instalação sem documentação e sem rede configurada compromete todos os serviços. | Instalar o Ubuntu Server sem interface gráfica, com particionamento, IP fixo, SSH e atualizações. | Importante |
 
 ---
 
@@ -28,8 +28,8 @@ A rede interna não tem acesso à internet; é preciso configurar o gateway e o 
 
 | Item | O que é |
 | :--- | :--- |
-| [`atividade.md`](atividade.md) | Entrega da aula: Configuração de NAT aplicada e teste de internet a partir do cliente. |
-| [`apresentacao_aula16.html`](apresentacao_aula16.html) | Slides de conceito (abra no navegador) |
+| [`atividade.md`](atividade.md) | Entrega da aula: Checklist de instalação do Ubuntu (APP01 e DB01) com particionamento, rede, SSH e evidências. |
+| [`apresentacao_aula20.html`](apresentacao_aula20.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -37,28 +37,28 @@ A rede interna não tem acesso à internet; é preciso configurar o gateway e o 
 
 | Tópico |
 | :--- |
-| Rede interna, rede externa e gateway padrão |
-| Roteamento estático e encaminhamento de pacotes |
-| NAT, PAT e MASQUERADE |
-| ip_forward no Linux e RRAS no Windows |
-| Regras de firewall e NAT |
-| Testes com ping, traceroute e curl |
+| Ubuntu Server 24.04 LTS sem ambiente gráfico |
+| Particionamento EFI, /, /home e swap |
+| Usuários, root e sudo |
+| Rede estática em /etc/netplan/50-cloud-init.yaml |
+| Hostname, SSH e NTP |
+| apt update/upgrade e firewall básico |
 
 ### Ferramentas
 
-Ubuntu, Windows Server, iptables, RRAS, ping, curl
+VirtualBox, ISO do Ubuntu, SSH e ufw
 
 ---
 
 ## Prática em laboratório
 
-Encaminhamento de pacotes e NAT de saída.
+Instalação do Ubuntu Server nas VMs APP01 e DB01.
 
-1. Habilitar ip_forward no Linux ou RRAS no Windows
-2. Configurar NAT de saída na interface WAN
-3. Ajustar o gateway no cliente
-4. Testar internet e registrar as regras
-5. Tirar snapshot da configuração
+1. Criar as VMs com dois adaptadores (NAT e rede interna)
+2. Particionar: EFI 200 MB, / 20 GB ext4, /home 25 GB ext4 e swap
+3. Instalar sem ambiente gráfico
+4. Configurar IP estático 192.168.10.20 no APP01 e 192.168.10.30 no DB01, com hostname
+5. Instalar SSH, atualizar o sistema e configurar o ufw
 
 > Registre evidências: prints, saídas de comando, configurações e testes. Elas serão exigidas no projeto integrador.
 
@@ -66,25 +66,25 @@ Encaminhamento de pacotes e NAT de saída.
 
 ## Atividade
 
-- **Entrega:** Configuração de NAT aplicada e teste de internet a partir do cliente.
+- **Entrega:** Checklist de instalação do Ubuntu (APP01 e DB01) com particionamento, rede, SSH e evidências.
 - **Enunciado:** [`atividade.md`](atividade.md)
-- **Pergunta de reflexão:** Qual a diferença entre dar internet à LAN e expor serviços da LAN para a internet?
+- **Pergunta de reflexão:** Por que separar /home e usar ext4 pode facilitar a operação do servidor?
 
 ---
 
 ## Relação com o projeto
 
-Prepara a camada de saída que o pfSense vai assumir.
+Entrega o servidor Linux base da NexaTech.
 
-**O que fica em aberto:** Centralizar as regras em um firewall dedicado e auditável.
+**O que fica em aberto:** Aprender a operar serviços, processos, logs e agendamentos.
 
-**Impacto de negócio:** Permite que a rede interna use a internet sem endereços públicos.
+**Impacto de negócio:** Padroniza a instalação e reduz erros na operação do servidor Linux.
 
 
 ## Próxima aula
 
-**Aula 17 - pfSense: instalação e configuração inicial.** Instalar o pfSense em uma VM com duas interfaces e configurar o acesso inicial.
+**Aula 21 - Administração e operação do Linux.** Operar serviços, processos, armazenamento, logs e agendamentos em um servidor Linux.
 
 ---
 
-> Voltar para o [índice do Bloco 3](../README.md).
+> Voltar para o [índice do Bloco 4](../README.md).

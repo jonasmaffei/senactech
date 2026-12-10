@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aula 26 - Servidor Web Apache + PHP | UC7</title>
+<title>Aula 16 - Roteamento e NAT | UC7</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -62,9 +62,9 @@
   h1 { font-size: clamp(1.8rem, 3.8vw, 2.9rem); line-height: 1.1; margin: 0 0 14px; font-weight: 700; }
   h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); margin: 0 0 14px; line-height: 1.15; }
   h3 { font-size: 1.05rem; margin: 0 0 6px; color: var(--text); }
-  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 75ch; }
+  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 78ch; }
   p strong, li strong { color: var(--text); }
-  .lead { font-size: 1.12rem; color: var(--text); max-width: 75ch; }
+  .lead { font-size: 1.12rem; color: var(--text); max-width: 78ch; }
   .muted { color: var(--muted); font-weight: 400; }
   .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .pill {
@@ -84,6 +84,8 @@
   }
   .card h3 { line-height: 1.3; }
   .card p { font-size: .92rem; margin: 0; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .card li { margin-bottom: 4px; }
   .card-num {
     display: inline-block; font-size: .7rem; letter-spacing: .12em;
     color: var(--accent-2); font-weight: 700; margin-bottom: 4px;
@@ -100,61 +102,32 @@
     border-color: rgba(239,68,68,.5);
     background: linear-gradient(180deg, rgba(239,68,68,.12), var(--panel-2));
   }
-  .code-box {
-    background: #060913; border: 1px solid var(--border);
-    border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
-    font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
-    white-space: pre-wrap; line-height: 1.55;
-  }
-  .code-box span.comment { color: #64748b; }
-  .code-box span.green { color: var(--accent-2); }
-  .code-box span.orange { color: var(--accent-3); }
-
-  /* Tabela de Comparação de Camadas */
-  .layers-table {
-    width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: 8px;
-  }
-  .layers-table th, .layers-table td {
-    padding: 8px 12px; border: 1px solid var(--border); text-align: left;
-  }
-  .layers-table th {
-    background: var(--panel-2); color: var(--text); font-weight: 600;
-  }
-  .layers-table tr:nth-child(even) { background: rgba(255,255,255,.02); }
-  .badge {
-    display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: .75rem; font-weight: bold;
-  }
-  .b-app { background: #3b82f6; color: white; }
-  .b-trans { background: #8b5cf6; color: white; }
-  .b-net { background: #10b981; color: white; }
-  .b-link { background: #f59e0b; color: #1e1e1e; }
-  .b-phy { background: #64748b; color: white; }
-
-  /* Diagrama de Encapsulamento */
-  .encap-flow {
-    display: flex; flex-direction: column; gap: 8px; margin: 10px 0;
-  }
-  .encap-step {
-    display: flex; align-items: center; gap: 10px; font-size: .88rem;
-  }
-  .encap-layer {
-    width: 140px; padding: 6px 10px; border-radius: 6px; font-weight: bold; text-align: center;
-  }
-  .encap-pdu {
-    padding: 6px 12px; background: #060913; border: 1px dashed var(--border); border-radius: 6px;
-    font-family: monospace; color: var(--accent-2); flex: 1;
-  }
-
   code {
     font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
     color: #a5b4fc; background: rgba(99,102,241,.14);
     padding: 1px 5px; border-radius: 4px;
   }
-  .card ul, .card ol {
-    margin: 6px 0 0; padding-left: 18px; color: var(--muted);
-    font-size: .9rem; line-height: 1.5;
+  .code-box {
+    background: #060913; border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
+    font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
+    line-height: 1.6;
   }
-  .card li { margin-bottom: 4px; }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
+  .code-box span.comment { color: #64748b; }
+  .code-box span.green { color: var(--accent-2); }
+  .code-box span.orange { color: var(--accent-3); }
+
+  .layers-table {
+    width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: 8px;
+  }
+  .layers-table th, .layers-table td {
+    padding: 7px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top;
+  }
+  .layers-table th { background: var(--panel-2); color: var(--text); font-weight: 600; }
+  .layers-table tr:nth-child(even) { background: rgba(255,255,255,.02); }
+  .layers-table td code { white-space: nowrap; }
+
   .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
   .flow-step {
     background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
@@ -179,7 +152,6 @@
   .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
   .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
   .small { font-size: .82rem; }
-  .layers-table td code { white-space: nowrap; }
 
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
@@ -206,266 +178,298 @@
 <body>
 <div id="progress"></div>
 <header id="topbar">
-  <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 26</div>
+  <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 16</div>
   <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
+
 <section class="slide active">
-  <span class="kicker">UC7 · Bloco 4 · Aula 26</span>
-  <h1>Servidor Web Apache + PHP</h1>
-  <p class="lead">Publique a aplicação da intranet no APP01 com Apache2, PHP e Virtual Host, testando o acesso a partir dos clientes Windows.</p>
+  <span class="kicker">UC7 · Bloco 3 · Aula 16</span>
+  <h1>Roteamento IP e NAT</h1>
+  <p class="lead">Entenda como um gateway encaminha pacotes entre redes diferentes e usa NAT/PAT para liberar a internet sem expor os endereços privados da LAN.</p>
   <div class="meta-row">
     <span class="pill">Carga: 3 horas</span>
-    <span class="pill">APP01 · 192.168.10.20</span>
-    <span class="pill">app.nexatech.local</span>
-    <span class="pill">/var/www/nexatech/public</span>
+    <span class="pill">Camada 3 (Rede)</span>
+    <span class="pill">Gateway padrão</span>
+    <span class="pill">NAT / PAT</span>
   </div>
   <div class="grid cols-3" style="margin-top:20px;">
-    <div class="card highlight"><span class="card-num">01</span><h3>Servir HTTP</h3><p>O Apache responde na porta 80 e entrega as páginas da intranet.</p></div>
-    <div class="card highlight"><span class="card-num">02</span><h3>Executar PHP</h3><p>O módulo PHP processa o código no servidor antes de enviar o HTML.</p></div>
-    <div class="card highlight"><span class="card-num">03</span><h3>Publicar por nome</h3><p>O Virtual Host separa sites pelo cabeçalho <code>Host:</code> da requisição.</p></div>
+    <div class="card highlight"><span class="card-num">01</span><h3>Encaminhar</h3><p>Levar o pacote da LAN <code>192.168.10.0/24</code> até outra rede.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Traduzir</h3><p>Trocar o IP privado pelo IP público na saída para a internet.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Testar</h3><p>Provar o caminho com <code>ping</code>, <code>tracert</code> e <code>curl</code>.</p></div>
   </div>
   <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
 </section>
 
 <section class="slide">
+  <span class="kicker">Situação de aprendizagem</span>
+  <h2>A LAN da NexaTech está sem saída</h2>
+  <p class="lead">Os clientes têm IP, mas não alcançam a internet. Antes de instalar o firewall dedicado, é preciso configurar gateway, roteamento e NAT.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card danger">
+      <h3>Problema</h3>
+      <ul>
+        <li>Clientes sem acesso a atualizações e serviços externos.</li>
+        <li>Rede interna isolada do restante da empresa.</li>
+        <li>Sem regras claras de saída.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Resultado esperado</h3>
+      <ul>
+        <li>Gateway padrão apontando para o roteador.</li>
+        <li>Encaminhamento de pacotes habilitado.</li>
+        <li>NAT de saída na interface WAN.</li>
+        <li>Teste de internet documentado no cliente.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Foco da aula:</strong> entender a mecânica. O pfSense, na próxima aula, assume esse papel de forma centralizada e auditável.</div>
+</section>
+
+<section class="slide">
   <span class="kicker">Fundamentos</span>
-  <h2>A pilha LAMP e o papel de cada camada</h2>
-  <p class="lead">LAMP é o conjunto Linux + Apache + MariaDB + PHP. Nesta aula trabalhamos as camadas web e de linguagem; o banco entra na Aula 27.</p>
-  <div class="grid cols-4" style="margin-top:12px;">
-    <div class="card"><span class="card-num">01</span><h3>Linux</h3><p>Ubuntu Server 24.04 no APP01, com IP fixo <code>192.168.10.20</code>.</p></div>
-    <div class="card"><span class="card-num">02</span><h3>Apache2</h3><p>Servidor HTTP que escuta na porta 80 e aplica as regras do site.</p></div>
-    <div class="card"><span class="card-num">03</span><h3>PHP</h3><p>Interpretador que gera HTML dinâmico e conversa com o banco.</p></div>
-    <div class="card"><span class="card-num">04</span><h3>MariaDB</h3><p>Banco de dados no DB01, configurado na próxima aula.</p></div>
-  </div>
-  <div class="note"><strong>Separação de responsabilidades:</strong> web e banco ficam em VMs diferentes. Se o banco cair, o Apache continua no ar; se o site crescer, cada camada pode ser dimensionada separadamente.</div>
-</section>
-
-<section class="slide">
-  <span class="kicker">Funcionamento</span>
-  <h2>O caminho de uma requisição HTTP</h2>
+  <h2>Rede interna, rede externa e gateway padrão</h2>
+  <p class="lead">Um host só entrega pacotes diretamente a quem está na <strong>mesma sub-rede</strong>. Para qualquer destino fora dela, usa o <strong>gateway padrão</strong>.</p>
   <div class="flow">
-    <div class="flow-step"><strong>1 · Cliente</strong>CLI01 acessa <code>http://app.nexatech.local</code>.</div>
+    <div class="flow-step"><strong>Cliente</strong><code>192.168.10.100/24</code></div>
     <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>2 · Nome</strong>O nome é resolvido para <code>192.168.10.20</code>.</div>
+    <div class="flow-step"><strong>Gateway</strong><code>192.168.10.1</code></div>
     <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>3 · Apache</strong>Recebe a conexão TCP na porta 80.</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>4 · VirtualHost</strong>Escolhe o site pelo cabeçalho <code>Host:</code>.</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>5 · PHP</strong>Processa o arquivo e devolve HTML.</div>
+    <div class="flow-step"><strong>Internet</strong>Rede externa / WAN</div>
   </div>
-  <div class="grid cols-2" style="margin-top:10px;">
+  <div class="grid cols-2">
     <div class="card">
-      <h3>Resolução do nome</h3>
-      <p>No laboratório, os clientes usam uma entrada no arquivo <code>hosts</code> do Windows apontando <code>app.nexatech.local</code> para <code>192.168.10.20</code>.</p>
+      <h3>Decisão local</h3>
+      <p>O cliente compara o destino com a própria máscara. Se estiver na mesma rede, envia direto via ARP; se não, entrega ao gateway.</p>
     </div>
     <div class="card">
-      <h3>Arquivos estáticos x PHP</h3>
-      <p>HTML, CSS e imagens são entregues diretamente. Arquivos <code>.php</code> passam pelo interpretador antes de chegar ao navegador.</p>
+      <h3>Rota padrão</h3>
+      <p>É a rota <code>0.0.0.0/0</code>: "quando não houver rota mais específica, envie por aqui". Sem ela, não há saída para a internet.</p>
     </div>
   </div>
 </section>
 
 <section class="slide">
-  <span class="kicker">Virtual Host</span>
-  <h2>Um servidor, vários sites</h2>
-  <p>O Virtual Host permite que o mesmo Apache atenda vários nomes. A escolha acontece pelo cabeçalho <code>Host:</code> enviado pelo navegador.</p>
-  <div class="code-box">&lt;VirtualHost *:80&gt;
-    ServerName app.nexatech.local
-    ServerAlias portal.nexatech.local
-    DocumentRoot /var/www/nexatech/public
-    ErrorLog ${APACHE_LOG_DIR}/nexatech_error.log
-    CustomLog ${APACHE_LOG_DIR}/nexatech_access.log combined
-&lt;/VirtualHost&gt;</div>
-  <table class="layers-table" style="margin-top:10px;">
-    <thead><tr><th>Diretiva</th><th>Função no laboratório</th></tr></thead>
+  <span class="kicker">Tabela de rotas</span>
+  <h2>Lendo a tabela com <code>route print -4</code></h2>
+  <p>No Windows, o comando mostra as rotas ativas. Localize a linha <code>0.0.0.0 | 0.0.0.0</code> e confira o gateway e a interface usados.</p>
+  <table class="layers-table">
+    <thead><tr><th>Destino</th><th>Máscara</th><th>Gateway</th><th>Interface</th><th>Métrica</th></tr></thead>
     <tbody>
-      <tr><td><code>ServerName</code></td><td>Nome principal do site: <code>app.nexatech.local</code>.</td></tr>
-      <tr><td><code>ServerAlias</code></td><td>Nome alternativo: <code>portal.nexatech.local</code>.</td></tr>
-      <tr><td><code>DocumentRoot</code></td><td>Pasta pública da aplicação: <code>/var/www/nexatech/public</code>.</td></tr>
-      <tr><td><code>ErrorLog</code> / <code>CustomLog</code></td><td>Registram erros e acessos específicos deste site.</td></tr>
+      <tr><td><code>0.0.0.0</code></td><td><code>0.0.0.0</code></td><td><code>192.168.10.1</code></td><td>LAN</td><td>25</td></tr>
+      <tr><td><code>192.168.10.0</code></td><td><code>255.255.255.0</code></td><td>On-link</td><td>LAN</td><td>281</td></tr>
+      <tr><td><code>127.0.0.0</code></td><td><code>255.0.0.0</code></td><td>On-link</td><td>Loopback</td><td>331</td></tr>
     </tbody>
   </table>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Métrica</h3>
+      <p>Quanto menor o valor, mais preferida é a rota. Empates são resolvidos pela rota mais específica.</p>
+    </div>
+    <div class="card highlight">
+      <h3>Encaixe mais longo</h3>
+      <p>Uma rota <code>/24</code> vence a rota padrão <code>0.0.0.0/0</code>, mesmo que a métrica da padrão seja menor.</p>
+    </div>
+  </div>
 </section>
 
 <section class="slide">
-  <span class="kicker">Estrutura e permissões</span>
-  <h2>Preparar a pasta da aplicação</h2>
-  <div class="code-box">sudo mkdir -p /var/www/nexatech/public
-sudo chown -R www-data:www-data /var/www/nexatech
-sudo chmod -R 755 /var/www/nexatech</div>
+  <span class="kicker">Rota estática</span>
+  <h2>Alcançar a rede da filial <code>10.50.0.0/24</code></h2>
+  <p class="lead">Quando a rede de destino não está diretamente conectada, adiciona-se uma rota apontando para o próximo salto.</p>
+  <div class="code-box">
+    <span class="comment"># Windows: rota persistente para a filial via gateway local</span><br>
+    route add 10.50.0.0 mask 255.255.255.0 192.168.10.1 -p<br><br>
+    <span class="comment"># Conferir</span><br>
+    route print -4<br><br>
+    <span class="comment"># Remover, se necessário</span><br>
+    route delete 10.50.0.0
+  </div>
   <div class="grid cols-2" style="margin-top:12px;">
     <div class="card">
-      <h3>Por que <code>www-data</code>?</h3>
-      <p>O processo do Apache roda com esse usuário. Se os arquivos pertencem a outro usuário, o servidor pode receber <strong>403 Forbidden</strong> ao tentar lê-los.</p>
+      <h3>O que significa <code>-p</code></h3>
+      <p>Torna a rota <strong>persistente</strong>: ela sobrevive à reinicialização do Windows. Sem <code>-p</code>, a rota some ao reiniciar.</p>
     </div>
     <div class="card warning">
-      <h3>Evite <code>chmod 777</code></h3>
-      <p>Permissão total para todos é falha de segurança. Diretórios com <code>755</code> e arquivos com <code>644</code> atendem a aplicação sem expor escrita indevida.</p>
+      <h3>Próximo salto tem de ser alcançável</h3>
+      <p>O gateway <code>192.168.10.1</code> precisa estar na mesma sub-rede do host, senão a rota não funciona.</p>
     </div>
   </div>
-  <div class="note"><strong>No laboratório:</strong> a raiz pública é <code>/var/www/nexatech/public</code>. O <code>DocumentRoot</code> deve apontar exatamente para essa pasta, e não para o diretório pai.</div>
 </section>
 
 <section class="slide">
-  <span class="kicker">Instalação</span>
-  <h2>Pacotes necessários no APP01</h2>
-  <div class="code-box">sudo apt update
-sudo apt install -y apache2 php libapache2-mod-php php-mysql
-
-sudo systemctl status apache2
-apache2ctl -M | grep php
-php -v</div>
-  <div class="grid cols-3" style="margin-top:12px;">
-    <div class="card"><h3><code>apache2</code></h3><p>Servidor web e ferramentas de configuração como <code>a2ensite</code>.</p></div>
-    <div class="card"><h3><code>libapache2-mod-php</code></h3><p>Integra o PHP ao Apache para executar <code>.php</code> diretamente.</p></div>
-    <div class="card"><h3><code>php-mysql</code></h3><p>Driver que permitirá a conexão com o MariaDB do DB01.</p></div>
-  </div>
-  <p class="small" style="margin-top:8px;">Se o teste de módulo não mostrar PHP, confira se o pacote foi instalado e reinicie o Apache com <code>sudo systemctl restart apache2</code>.</p>
-</section>
-
-<section class="slide">
-  <span class="kicker">Página de teste</span>
-  <h2>Um <code>index.php</code> para validar o PHP</h2>
-  <p>Crie <code>/var/www/nexatech/public/index.php</code> com o conteúdo abaixo e salve:</p>
-  <div class="code-box">&lt;?php
-echo "&lt;h1&gt;Portal NexaTech - Servidor Web Operacional&lt;/h1&gt;";
-echo "&lt;p&gt;Hospedado no servidor: " . gethostname() . "&lt;/p&gt;";
-echo "&lt;p&gt;Data e Hora do Servidor: " . date("d/m/Y H:i:s") . "&lt;/p&gt;";
-?&gt;</div>
+  <span class="kicker">Encaminhamento</span>
+  <h2>O que é IP forwarding</h2>
+  <p class="lead">Por padrão, um computador descarta pacotes que não são para ele. Para agir como roteador, é preciso habilitar o encaminhamento entre interfaces.</p>
   <div class="grid cols-2" style="margin-top:12px;">
     <div class="card">
-      <h3>O que a página prova</h3>
-      <p>Que o Apache entregou o arquivo, que o PHP foi executado e que o hostname retornado é <code>app01</code>.</p>
+      <h3>Linux</h3>
+      <div class="code-box">
+        <span class="comment"># Ver o estado (1 = habilitado)</span><br>
+        sysctl net.ipv4.ip_forward<br><br>
+        <span class="comment"># Habilitar em tempo de execução</span><br>
+        sudo sysctl -w net.ipv4.ip_forward=1<br><br>
+        <span class="comment"># Persistir em /etc/sysctl.conf</span><br>
+        net.ipv4.ip_forward=1
+      </div>
     </div>
     <div class="card">
-      <h3>Se aparecer o código</h3>
-      <p>O PHP não está sendo processado. Verifique o módulo PHP, o pacote <code>libapache2-mod-php</code> e reinicie o Apache.</p>
+      <h3>Windows Server</h3>
+      <p>Instale a função <strong>Remote Access → Routing</strong> e habilite o <strong>RRAS</strong> como roteador de LAN.</p>
+      <ul>
+        <li>Adicione as duas interfaces (LAN e WAN).</li>
+        <li>Ative <em>LAN Routing</em>.</li>
+        <li>Confira o serviço <code>RemoteAccess</code> em execução.</li>
+      </ul>
     </div>
   </div>
+  <div class="note"><strong>Atenção:</strong> encaminhar sem firewall é perigoso. Habilite o forwarding junto com regras de filtro e NAT.</div>
 </section>
 
 <section class="slide">
-  <span class="kicker">Prática guiada</span>
-  <h2>Passo a passo do laboratório</h2>
+  <span class="kicker">NAT</span>
+  <h2>NAT, PAT e MASQUERADE</h2>
+  <p class="lead">O NAT traduz endereços entre redes. Na saída para a internet, o caso mais comum é o <strong>PAT</strong> (NAT com portas), que permite vários clientes compartilharem um único IP público.</p>
+  <table class="layers-table">
+    <thead><tr><th>Tipo</th><th>O que faz</th><th>Uso típico</th></tr></thead>
+    <tbody>
+      <tr><td><strong>NAT estático</strong></td><td>Mapeia 1 IP privado para 1 IP público.</td><td>Publicar um servidor.</td></tr>
+      <tr><td><strong>NAT dinâmico</strong></td><td>Traduz para um pool de IPs públicos.</td><td>Saída de muitos hosts.</td></tr>
+      <tr><td><strong>PAT / MASQUERADE</strong></td><td>Traduz IP <em>e porta</em> de origem para um único IP público.</td><td>Internet para a LAN.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>No Linux:</strong> <code>MASQUERADE</code> é o NAT de saída do iptables/nftables. No pfSense, é o <em>Outbound NAT</em> com <em>Automatic</em>.</div>
+  <p class="small" style="margin-top:8px;">Exemplo stateful: <code>192.168.10.100:54201</code> &rarr; <code>200.150.10.2:40001</code> &rarr; <code>8.8.8.8:443</code>. A resposta só volta porque o roteador guardou esse estado.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Configuração</span>
+  <h2>NAT de saída na interface WAN</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Linux (iptables)</h3>
+      <div class="code-box">
+        <span class="comment"># LAN = eth0, WAN = eth1</span><br>
+        sudo iptables -t nat -A POSTROUTING \<br>
+        &nbsp;&nbsp;-o eth1 -j MASQUERADE<br><br>
+        sudo iptables -A FORWARD -i eth0 -o eth1 -j ACCEPT<br>
+        sudo iptables -A FORWARD -i eth1 -o eth0 \<br>
+        &nbsp;&nbsp;-m state --state RELATED,ESTABLISHED -j ACCEPT
+      </div>
+    </div>
+    <div class="card">
+      <h3>Windows Server (RRAS)</h3>
+      <ol style="color:var(--muted); line-height:1.65; font-size:.9rem; margin:6px 0 0; padding-left:18px;">
+        <li>Abra o console <strong>Routing and Remote Access</strong>.</li>
+        <li>Habilite o <strong>NAT</strong> na interface WAN.</li>
+        <li>Marque a interface LAN como rede privada.</li>
+        <li>Defina o gateway dos clientes para o IP da LAN do servidor.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="note"><strong>No laboratório:</strong> o gateway dos clientes é <code>192.168.10.1</code>. Ajuste-o antes de testar a internet.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Laboratório</span>
+  <h2>Passo a passo no VirtualBox</h2>
   <div class="flow">
-    <div class="flow-step"><strong>1</strong>Instalar os pacotes</div>
+    <div class="flow-step"><strong>1</strong>route print -4</div>
     <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>2</strong>Criar a pasta e o index.php</div>
+    <div class="flow-step"><strong>2</strong>Identificar 0.0.0.0/0</div>
     <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>3</strong>Criar o VirtualHost</div>
+    <div class="flow-step"><strong>3</strong>Adicionar rota 10.50.0.0/24</div>
     <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>4</strong>Habilitar o site</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>5</strong>Testar no cliente</div>
+    <div class="flow-step"><strong>4</strong>tracert -d 8.8.8.8</div>
   </div>
-  <ol style="color:var(--muted); line-height:1.7; font-size:.94rem; margin-top:8px;">
-    <li>No <strong>APP01</strong>, instale <code>apache2</code>, <code>php</code>, <code>libapache2-mod-php</code> e <code>php-mysql</code>, e copie a pasta <code>aplicacao-teste/</code>.</li>
-    <li>Crie <code>/var/www/nexatech/public</code>, ajuste o dono para <code>www-data</code> e crie o <code>index.php</code> de teste.</li>
-    <li>Crie <code>/etc/apache2/sites-available/nexatech.conf</code> com o <code>DocumentRoot</code> apontando para a pasta pública.</li>
-    <li>Habilite o site, desabilite o padrão, valide a configuração e recarregue o Apache.</li>
-    <li>Acesse <code>http://app.nexatech.local</code> a partir do CLI01/CLI02 e registre as evidências.</li>
+  <ol style="color:var(--muted); line-height:1.75; font-size:.94rem; margin-top:8px;">
+    <li>Abra o <strong>Prompt de Comando</strong> no cliente Windows.</li>
+    <li>Execute <code>route print -4</code> e localize a rota padrão <code>0.0.0.0 | 0.0.0.0</code>.</li>
+    <li>Anote o gateway e a interface da rota padrão.</li>
+    <li>Adicione a rota da filial: <code>route add 10.50.0.0 mask 255.255.255.0 192.168.10.1 -p</code>.</li>
+    <li>Confira a nova entrada com <code>route print -4</code>.</li>
+    <li>Rastreie o caminho com <code>tracert -d 8.8.8.8</code> e observe o primeiro salto.</li>
   </ol>
-  <div class="note"><strong>Automação:</strong> o repositório também traz <code>deploy-app.sh</code>, que executa essas etapas, mas exige a variável <code>DB_PASS</code>. Como o banco só é criado na Aula 27, siga o roteiro manual nesta aula.</div>
+  <div class="note"><strong>Evidência:</strong> salve o print da tabela de rotas antes e depois e o resultado do <code>tracert</code>.</div>
 </section>
 
 <section class="slide">
-  <span class="kicker">Habilitar o site</span>
-  <h2>Ativar o VirtualHost e recarregar o Apache</h2>
-  <div class="code-box">sudo a2ensite nexatech.conf
-sudo a2dissite 000-default.conf
-sudo apache2ctl configtest
-sudo systemctl reload apache2
-sudo systemctl status apache2</div>
+  <span class="kicker">Testes e validação</span>
+  <h2>Provando que o caminho funciona</h2>
   <div class="grid cols-2" style="margin-top:12px;">
     <div class="card">
-      <h3>Ordem importa</h3>
-      <p>Rode <code>configtest</code> antes do reload. Se a sintaxe estiver errada, o Apache continua com a configuração antiga e o site novo não sobe.</p>
+      <h3>Comandos de teste</h3>
+      <div class="code-box">
+        ipconfig /all<br>
+        ping 192.168.10.1<br>
+        ping 8.8.8.8<br>
+        tracert -d 8.8.8.8<br>
+        curl -I https://www.microsoft.com<br>
+        route print -4
+      </div>
     </div>
     <div class="card">
-      <h3>Site padrão</h3>
-      <p>Desabilitar <code>000-default.conf</code> evita que o Apache entregue a página padrão quando o nome acessado não casar com o VirtualHost.</p>
+      <h3>O que conferir</h3>
+      <ul>
+        <li>Gateway = <code>192.168.10.1</code>.</li>
+        <li>Ping ao gateway responde.</li>
+        <li>Ping ao <code>8.8.8.8</code> responde após o NAT.</li>
+        <li>Primeiro salto do <code>tracert</code> é o gateway.</li>
+        <li><code>curl</code> retorna <code>HTTP/2 200</code> ou redirecionamento.</li>
+      </ul>
     </div>
   </div>
-  <div class="code-box"><span class="comment"># Conferir quais sites estão habilitados</span><br>ls -l /etc/apache2/sites-enabled/</div>
+  <p class="small" style="margin-top:8px;">Se o ping ao gateway funciona mas a internet não, o problema está no forwarding, no NAT ou na rota padrão — não no cabeamento.</p>
 </section>
 
 <section class="slide">
-  <span class="kicker">Teste no cliente</span>
-  <h2>Validar o acesso pelo CLI01 e CLI02</h2>
-  <div class="grid cols-2" style="margin-top:12px;">
-    <div class="card">
-      <h3>Apontar o nome no Windows</h3>
-      <p>Edite como administrador <code>C:\Windows\System32\drivers\etc\hosts</code> e adicione:</p>
-      <div class="code-box">192.168.10.20  app.nexatech.local</div>
-      <p class="small" style="margin-top:8px;">Depois acesse <code>http://app.nexatech.local</code> no navegador.</p>
-    </div>
-    <div class="card">
-      <h3>Testar pelo APP01</h3>
-      <div class="code-box">curl -H "Host: app.nexatech.local" \
-  http://127.0.0.1/health.php
-curl -I http://192.168.10.20/</div>
-      <p class="small" style="margin-top:8px;">O IP também funciona: <code>http://192.168.10.20</code>.</p>
-    </div>
-  </div>
-  <div class="note"><strong>Resultado esperado:</strong> a página mostra o hostname <code>app01</code> e a data/hora do servidor. O <code>health.php</code> devolve JSON com o status do PHP e do banco.</div>
-</section>
-
-<section class="slide">
-  <span class="kicker">Logs e troubleshooting</span>
-  <h2>Diagnosticar problemas do Apache e do PHP</h2>
+  <span class="kicker">Troubleshooting</span>
+  <h2>Problemas comuns de roteamento e NAT</h2>
   <table class="layers-table">
     <thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>
     <tbody>
-      <tr><td><strong>403 Forbidden</strong></td><td>Permissões ou <code>DocumentRoot</code> errados</td><td>Conferir dono <code>www-data</code>, modo <code>755</code> e caminho do site</td></tr>
-      <tr><td><strong>404 Not Found</strong></td><td>Arquivo fora da pasta pública</td><td>Conferir <code>DocumentRoot</code> e o nome do arquivo</td></tr>
-      <tr><td><strong>500 Internal Server Error</strong></td><td>Erro de sintaxe no PHP</td><td>Ler <code>/var/log/apache2/nexatech_error.log</code></td></tr>
-      <tr><td>Conexão recusada</td><td>Apache parado ou firewall bloqueando</td><td><code>systemctl status apache2</code> e liberar porta 80</td></tr>
-      <tr><td>Aparece o site padrão</td><td>VirtualHost não habilitado ou nome não confere</td><td><code>a2ensite</code>, <code>configtest</code> e conferir <code>ServerName</code></td></tr>
-      <tr><td>Nome não resolve no cliente</td><td>Entrada ausente no <code>hosts</code> ou DNS incorreto</td><td>Adicionar a linha e testar com <code>ping app.nexatech.local</code></td></tr>
+      <tr><td>Pinga o gateway, mas não a internet</td><td>IP forwarding desligado ou NAT ausente</td><td>Habilitar <code>ip_forward</code> / RRAS e criar a regra de NAT</td></tr>
+      <tr><td><code>Network is unreachable</code></td><td>Sem gateway padrão</td><td>Definir a rota <code>0.0.0.0/0</code> para <code>192.168.10.1</code></td></tr>
+      <tr><td>Rota da filial não funciona</td><td>Próximo salto fora da sub-rede ou máscara errada</td><td>Conferir gateway e máscara da rota</td></tr>
+      <tr><td>Rota some após reiniciar</td><td>Faltou o parâmetro <code>-p</code></td><td>Recriar com <code>-p</code> ou usar script de inicialização</td></tr>
+      <tr><td>Alguns sites abrem, outros não</td><td>MTU ou retorno do NAT incompleto</td><td>Revisar regra de <code>FORWARD</code> de retorno e MTU</td></tr>
+      <tr><td>Funciona no servidor, não no cliente</td><td>Gateway do cliente errado</td><td>Corrigir DHCP/estático e renovar a concessão</td></tr>
     </tbody>
   </table>
-  <p class="small" style="margin-top:8px;">Acompanhe em tempo real: <code>sudo tail -f /var/log/apache2/nexatech_error.log</code> e <code>sudo tail -f /var/log/apache2/nexatech_access.log</code>.</p>
+  <p class="small" style="margin-top:8px;">Diagnóstico: <code>ping</code> isola camada 3; <code>tracert</code> mostra em que salto o caminho para; <code>curl</code> valida aplicação e DNS.</p>
 </section>
 
 <section class="slide">
-  <span class="kicker">Boas práticas</span>
-  <h2>Publicação segura e sustentável</h2>
+  <span class="kicker">Boas práticas e fechamento</span>
+  <h2>Roteamento previsível e seguro</h2>
   <div class="grid cols-2">
     <div class="card highlight">
       <h3>Configuração</h3>
       <ul>
-        <li>Um VirtualHost por site, com logs próprios.</li>
-        <li>Desabilitar o site padrão em produção.</li>
-        <li>Permissões mínimas: <code>755</code> em pastas e <code>644</code> em arquivos.</li>
-        <li>Validar com <code>apache2ctl configtest</code> antes do reload.</li>
+        <li>Documente gateway, rotas e interfaces.</li>
+        <li>Use rotas persistentes só quando necessário.</li>
+        <li>Prefira rotas específicas à rota padrão.</li>
+        <li>Mantenha o NAT restrito à saída da LAN.</li>
       </ul>
     </div>
     <div class="card highlight">
       <h3>Operação</h3>
       <ul>
-        <li>Monitorar os logs de erro e acesso.</li>
-        <li>Manter PHP e Apache atualizados.</li>
-        <li>Não expor arquivos de configuração e credenciais.</li>
-        <li>Registrar versões e mudanças no projeto integrador.</li>
+        <li>Teste ping, traceroute e curl a cada mudança.</li>
+        <li>Tire snapshot da VM antes de alterar regras.</li>
+        <li>Registre as regras aplicadas e o horário.</li>
+        <li>Centralize tudo no firewall dedicado.</li>
       </ul>
-    </div>
-    <div class="card">
-      <h3>Próximo passo</h3>
-      <p>Com o site no ar, falta armazenar dados. O banco será criado no DB01 e conectado ao PHP na Aula 27.</p>
-    </div>
-    <div class="card">
-      <h3>Evidências da aula</h3>
-      <p>Salve o VirtualHost, a página carregada no cliente, a saída do <code>curl</code> e os logs do Apache.</p>
     </div>
   </div>
   <div class="next">
     <span>Próxima aula</span>
-    <strong>Aula 27 - Banco de dados e integração da aplicação</strong>
-    <p>Configurar o MariaDB no DB01, criar banco e usuário restrito e conectar a aplicação PHP ao banco.</p>
+    <strong>Aula 17 - pfSense: instalação e configuração inicial</strong>
+    <p>VM FW01-PFSENSE com WAN em NAT e LAN na <code>rede-nexatech</code>, IP <code>192.168.10.1/24</code> e primeiro acesso web.</p>
   </div>
 </section>
+
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

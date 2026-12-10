@@ -1,62 +1,33 @@
-# Laboratório VirtualBox - Aula 28: Segurança em servidores Linux
+# Roteiro Prático Passo a Passo — Aula 18: pfSense: Regras de Firewall, NAT e Liberação de Internet
 
-**Ambiente:** VirtualBox (criação manual das VMs)  
-**Base comum:** [`laboratorio_virtual/`](../../../../laboratorio_virtual/README.md)  
-**Entrega da aula:** Relatório de auditoria de segurança com antes, depois e justificativas.
+## 1. Identificação
+- **Tema:** Regras de Firewall e Tradução de Endereços (NAT de Saída)
+- **Console:** Interface Web do pfSense (`http://192.168.10.1`)
 
----
+## 2. Objetivos
+1. Criar regras de liberação de tráfego (Pass) e bloqueio (Block).
+2. Criar Aliases de rede para simplificar regras de segurança.
+3. Configurar o NAT de saída (Outbound NAT) para prover internet aos clientes da LAN.
+4. Monitorar logs de tráfego em tempo real no painel do pfSense.
 
-## Objetivo
-
-Aplicar hardening e controles de segurança em servidores Linux e seus serviços de rede.
-
-## VMs desta aula
-
-APP01 e DB01.
-
-## Antes de começar
-
-1. Abra o VirtualBox e confirme que as VMs da UC estão desligadas ou com snapshot.
-2. Verifique se a rede interna `rede-nexatech` existe e está ligada à VM correta.
-3. Registre o estado atual antes de alterar qualquer configuração.
-
-
-## Roteiro
-
-1. Endurecer a configuração do SSH no APP01 e no DB01
-2. Configurar firewall e fail2ban
-3. Auditar usuários, permissões e serviços ativos
-4. Comparar o antes e o depois com evidências
-
-## Testes e evidências
-
-- Registre prints ou saídas de comando de cada etapa.
-- Anote as decisões de configuração e os valores usados (IPs, nomes, escopos, permissões).
-- Teste o serviço de um cliente ou de outra VM sempre que possível.
-- Atualize o documento do projeto integrador com o que foi feito.
-
-## Comandos úteis
-
-```powershell
-VBoxManage list vms
-VBoxManage list runningvms
-VBoxManage snapshot "NOME_DA_VM" take "baseline-aula28"
-VBoxManage snapshot "NOME_DA_VM" restore "baseline-aula28"
-```
-
-
-## Observações
-
-- Mantenha o snapshot da aula anterior antes de iniciar novas configurações.
-- A rede interna não dá acesso à internet por si só; para isso use NAT/bridge ou o pfSense.
-
-
-## Relação com o projeto
-
-Protege os serviços publicados nas Aulas 24 a 27 e prepara a integração com Windows.
-
-**O que fica em aberto:** Protegido o servidor, ainda é preciso compartilhar arquivos e garantir recuperação.
-
----
-
-> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula28.html) e a [atividade](../atividade.md).
+## 3. Passo a Passo Detalhado
+1. **Configurar Aliases (Grupos de IPs/Portas):**
+   - Acesse **Firewall &rarr; Aliases &rarr; IP**.
+   - Clique em **+ Add**:
+     - **Name:** `Servidores_Criticos`
+     - **Type:** Host(s)
+     - **IPs:** `192.168.10.2` (DC01), `192.168.10.20` (APP01), `192.168.10.30` (DB01).
+     - Salve e clique em **Apply Changes**.
+2. **Criar Regra de Bloqueio de Ping Externo (ICMP):**
+   - Acesse **Firewall &rarr; Rules &rarr; LAN**.
+   - Clique no botão **Add (Seta para cima - prioridade alta)**:
+     - **Action:** Block
+     - **Protocol:** ICMP
+     - **Destination:** Any
+     - **Description:** `Bloquear ping para a Internet`
+   - Salve e aplique. Tente pingar `8.8.8.8` no cliente e comprove o bloqueio!
+3. **Liberar Navegação Web (HTTP/HTTPS e DNS):**
+   - Crie uma regra permitindo protocolo TCP/UDP nas portas `80, 443, 53`.
+4. **Auditoria de Logs em Tempo Real:**
+   - Acesse **Status &rarr; System Logs &rarr; Firewall**.
+   - Visualize os pacotes verdes (permitidos) e vermelhos (bloqueados) gerados pelo tráfego da rede.

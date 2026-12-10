@@ -1,26 +1,26 @@
-# Aula 28 - Segurança em servidores Linux
+# Aula 18 - pfSense: firewall, NAT e liberação de internet
 
-**Data sugerida:** 29/01/2027 (sexta-feira)
-**Bloco:** 4 - Linux Server e Segurança
+**Data sugerida:** 10/12/2026 (quinta-feira)
+**Bloco:** 3 - Redes, Roteamento e Firewall
 **Carga:** 3 horas
 
 ---
 
 ## Objetivo
 
-Aplicar hardening e controles de segurança em servidores Linux e seus serviços de rede.
+Configurar DHCP, regras de firewall e NAT no pfSense para liberar a navegação da LAN.
 
 ---
 
 ## Situação de aprendizagem
 
-A NexaTech sofreu tentativas de acesso SSH e precisa provar à diretoria que o servidor Linux está protegido. A auditoria vai verificar usuários, firewall, atualizações e logs.
+Com o pfSense no lugar, os clientes da rede interna precisam navegar sem expor a LAN.
 
 ## Dor da NexaTech e solução
 
 | Dor | Impacto | Exemplo de solução | Prioridade |
 | :--- | :--- | :--- | :--- |
-| A NexaTech sofreu tentativas de acesso SSH e precisa provar que o servidor Linux está protegido. | Uma auditoria reprovada expõe a empresa a riscos e perda de credibilidade. | Aplicar hardening: usuários, firewall, atualizações, SSH e revisão de logs. | Essencial |
+| Os clientes precisam navegar sem expor a LAN. | Sem regras de firewall e NAT, a saída para a internet é insegura ou não funciona. | Configurar regras de firewall, NAT e liberação de internet no pfSense. | Essencial |
 
 ---
 
@@ -28,8 +28,8 @@ A NexaTech sofreu tentativas de acesso SSH e precisa provar à diretoria que o s
 
 | Item | O que é |
 | :--- | :--- |
-| [`atividade.md`](atividade.md) | Entrega da aula: Relatório de auditoria de segurança com antes, depois e justificativas. |
-| [`apresentacao_aula28.html`](apresentacao_aula28.html) | Slides de conceito (abra no navegador) |
+| [`atividade.md`](atividade.md) | Entrega da aula: Relatório do laboratório com regras, NAT e teste de navegação pelo pfSense. |
+| [`apresentacao_aula18.html`](apresentacao_aula18.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -37,29 +37,28 @@ A NexaTech sofreu tentativas de acesso SSH e precisa provar à diretoria que o s
 
 | Tópico |
 | :--- |
-| Checklist de hardening e CIS Benchmarks |
-| Atualizações e remoção de serviços desnecessários |
-| sudo, menor privilégio e contas de serviço |
-| SSH seguro: chaves, root desabilitado e fail2ban |
-| Firewall com ufw, nftables ou firewalld |
-| SELinux e AppArmor |
-| TLS, gestão de segredos e auditd |
-| Resposta a incidentes e análise de logs |
+| Regras na interface LAN e política padrão |
+| NAT de saída e aliases |
+| DHCP e DNS no pfSense |
+| Logs e diagnóstico |
+| Bloqueio de tráfego indesejado |
+| Backup da configuração |
 
 ### Ferramentas
 
-SSH, ufw/nftables, fail2ban, auditd, Lynis
+pfSense, cliente Windows/Ubuntu, navegador, curl
 
 ---
 
 ## Prática em laboratório
 
-Servidor Linux endurecido e com tentativas de acesso bloqueadas.
+Laboratório de liberação de internet através do pfSense.
 
-1. Endurecer a configuração do SSH no APP01 e no DB01
-2. Configurar firewall e fail2ban
-3. Auditar usuários, permissões e serviços ativos
-4. Comparar o antes e o depois com evidências
+1. Configurar o DHCP da LAN em 192.168.10.100-200
+2. Criar regra na LAN permitindo web e DNS
+3. Conferir o NAT automático de saída
+4. Testar ping, curl e abrir um site no cliente
+5. Conferir os logs e exportar o backup da configuração
 
 > Registre evidências: prints, saídas de comando, configurações e testes. Elas serão exigidas no projeto integrador.
 
@@ -67,25 +66,25 @@ Servidor Linux endurecido e com tentativas de acesso bloqueadas.
 
 ## Atividade
 
-- **Entrega:** Relatório de auditoria de segurança com antes, depois e justificativas.
+- **Entrega:** Relatório do laboratório com regras, NAT e teste de navegação pelo pfSense.
 - **Enunciado:** [`atividade.md`](atividade.md)
-- **Pergunta de reflexão:** Qual controle de segurança teve maior impacto e como ele poderia ser contornado por erro de configuração?
+- **Pergunta de reflexão:** Se a regra padrão da LAN fosse liberar tudo, quais riscos apareceriam?
 
 ---
 
 ## Relação com o projeto
 
-Protege os serviços publicados nas Aulas 24 a 27 e prepara a integração com Windows.
+Prova que a LAN navega com controle e evidências.
 
-**O que fica em aberto:** Protegido o servidor, ainda é preciso compartilhar arquivos e garantir recuperação.
+**O que fica em aberto:** Integrar o firewall ao restante do ambiente e documentar o acesso remoto seguro.
 
-**Impacto de negócio:** Hardening reduz risco de invasão, multa e parada de operação.
+**Impacto de negócio:** Libera a navegação com regras explícitas, logs e possibilidade de auditoria.
 
 
 ## Próxima aula
 
-**Aula 29 - Backup, continuidade e recuperação de dados.** Definir e testar a rotina de backup, restauração e continuidade dos dados do ambiente.
+**Aula 19 - Serviços web (IIS), acesso remoto e administração.** Publicar serviços web no Windows Server e configurar administração remota segura.
 
 ---
 
-> Voltar para o [índice do Bloco 4](../README.md).
+> Voltar para o [índice do Bloco 3](../README.md).

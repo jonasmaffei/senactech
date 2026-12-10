@@ -1,6 +1,6 @@
-# Atividade - Aula 29: Backup, continuidade e recuperação de dados
+# Atividade - Aula 19: Serviços web (IIS), acesso remoto e administração
 
-**Entrega:** Plano de backup e continuidade com evidências de restauração e RPO/RTO.  
+**Entrega:** Catálogo de serviços web no IIS + checklist de acesso remoto seguro.  
 **Formato:** individual ou em dupla, conforme orientação do docente  
 **Peso sugerido:** atividade do bloco
 
@@ -8,31 +8,30 @@
 
 ## Objetivo
 
-Definir e testar a rotina de backup, restauração e continuidade dos dados do ambiente.
+Publicar serviços web no Windows Server e configurar administração remota segura.
 
 ## Contexto
 
-A NexaTech já compartilha arquivos no Windows Server; agora precisa garantir que esses dados sobrevivam a exclusões acidentais e falhas.
+Além do servidor Linux, a NexaTech quer comparar a publicação web no Windows e precisa administrar o servidor sem expor RDP ou HTTP sem proteção.
 
 ## Dor e solução
 
-**Dor:** Os arquivos compartilhados no Windows Server podem ser apagados ou perdidos em uma falha.  
-**Impacto:** Sem backup, a empresa perde contratos e documentos fiscais sem recuperação.  
-**Exemplo de solução:** Definir rotina de backup, testar a restauração e documentar a continuidade.  
-**Prioridade:** Essencial
+**Dor:** A empresa quer publicar serviços web no Windows e administrar o servidor sem expor RDP ou HTTP.  
+**Impacto:** Serviços publicados sem proteção e acesso remoto aberto aumentam o risco de invasão.  
+**Exemplo de solução:** Publicar o IIS e habilitar acesso remoto com regras restritas e HTTPS.  
+**Prioridade:** Importante
 
 ## O que deve ser entregue
 
-Plano de backup e continuidade com evidências de restauração e RPO/RTO.
+Catálogo de serviços web no IIS + checklist de acesso remoto seguro.
 
 ## Etapas
 
-1. Definir o que será copiado (pastas compartilhadas no Windows e dados do Linux)
-2. Criar uma rotina de backup com rsync
-3. Incluir o banco de dados do DB01 na rotina de backup
-4. Agendar a rotina com systemd timer
-5. Simular exclusão de arquivo e restaurar a versão anterior
-6. Definir RPO/RTO e documentar a retenção
+1. Publicar uma intranet simples no IIS
+2. Configurar HTTPS com certificado de teste
+3. Restringir o RDP por firewall
+4. Administrar por Windows Admin Center ou WinRM
+5. Documentar portas e acessos
 
 ## Evidências esperadas
 
@@ -42,7 +41,7 @@ Plano de backup e continuidade com evidências de restauração e RPO/RTO.
 
 ## Para refletir
 
-Se o backup nunca foi testado, ele realmente existe?
+Quais diferenças de operação e segurança existem entre publicar no IIS e no Apache?
 
 ---
 

@@ -1,26 +1,26 @@
-# Aula 19 - Serviços web (IIS), acesso remoto e administração
+# Aula 23 - SSH e administração remota
 
-**Data sugerida:** 11/12/2026 (sexta-feira)
-**Bloco:** 3 - Redes, Roteamento e Firewall
+**Data sugerida:** 17/12/2026 (quinta-feira)
+**Bloco:** 4 - Linux Server e Segurança
 **Carga:** 3 horas
 
 ---
 
 ## Objetivo
 
-Publicar serviços web no Windows Server e configurar administração remota segura.
+Habilitar e endurecer o SSH para administrar o servidor Linux remotamente.
 
 ---
 
 ## Situação de aprendizagem
 
-Além do servidor Linux, a NexaTech quer comparar a publicação web no Windows e precisa administrar o servidor sem expor RDP ou HTTP sem proteção.
+A equipe precisa administrar o servidor sem ir até o console; acesso remoto seguro é obrigatório.
 
 ## Dor da NexaTech e solução
 
 | Dor | Impacto | Exemplo de solução | Prioridade |
 | :--- | :--- | :--- | :--- |
-| A empresa quer publicar serviços web no Windows e administrar o servidor sem expor RDP ou HTTP. | Serviços publicados sem proteção e acesso remoto aberto aumentam o risco de invasão. | Publicar o IIS e habilitar acesso remoto com regras restritas e HTTPS. | Importante |
+| A equipe precisa administrar o servidor sem ir até o console. | Sem acesso remoto seguro, a manutenção depende de deslocamento e senhas expostas. | Habilitar SSH com chaves, restringir usuários e testar o acesso remoto. | Importante |
 
 ---
 
@@ -28,8 +28,8 @@ Além do servidor Linux, a NexaTech quer comparar a publicação web no Windows 
 
 | Item | O que é |
 | :--- | :--- |
-| [`atividade.md`](atividade.md) | Entrega da aula: Catálogo de serviços web no IIS + checklist de acesso remoto seguro. |
-| [`apresentacao_aula19.html`](apresentacao_aula19.html) | Slides de conceito (abra no navegador) |
+| [`atividade.md`](atividade.md) | Entrega da aula: Checklist de SSH seguro com testes de acesso e bloqueio de root. |
+| [`apresentacao_aula23.html`](apresentacao_aula23.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -37,28 +37,28 @@ Além do servidor Linux, a NexaTech quer comparar a publicação web no Windows 
 
 | Tópico |
 | :--- |
-| IIS: sites, bindings, permissões e logs |
-| HTTP, HTTPS e certificados TLS |
-| RDP: riscos e boas práticas |
-| VPN e acesso remoto seguro |
-| Windows Admin Center e PowerShell Remoting |
-| WinRM, firewall e menor privilégio |
+| openssh-server e sshd_config |
+| Autenticação por senha e por chave |
+| Porta, PermitRootLogin e AllowUsers |
+| Geração e cópia de chaves |
+| Fail2ban e firewall |
+| scp, sftp e boas práticas |
 
 ### Ferramentas
 
-IIS, Windows Admin Center, PowerShell e pfSense
+Ubuntu, OpenSSH, ssh-keygen, ufw, fail2ban
 
 ---
 
 ## Prática em laboratório
 
-Publicação web e administração remota no Windows Server.
+Acesso remoto seguro ao Ubuntu Server.
 
-1. Publicar uma intranet simples no IIS
-2. Configurar HTTPS com certificado de teste
-3. Restringir o RDP por firewall
-4. Administrar por Windows Admin Center ou WinRM
-5. Documentar portas e acessos
+1. Instalar o openssh-server
+2. Desabilitar login root e senhas vazias
+3. Criar par de chaves e copiar para o servidor
+4. Testar login e acesso negado
+5. Registrar a configuração final
 
 > Registre evidências: prints, saídas de comando, configurações e testes. Elas serão exigidas no projeto integrador.
 
@@ -66,25 +66,25 @@ Publicação web e administração remota no Windows Server.
 
 ## Atividade
 
-- **Entrega:** Catálogo de serviços web no IIS + checklist de acesso remoto seguro.
+- **Entrega:** Checklist de SSH seguro com testes de acesso e bloqueio de root.
 - **Enunciado:** [`atividade.md`](atividade.md)
-- **Pergunta de reflexão:** Quais diferenças de operação e segurança existem entre publicar no IIS e no Apache?
+- **Pergunta de reflexão:** Por que autenticação por chave é mais segura que senha para administração?
 
 ---
 
 ## Relação com o projeto
 
-Completa o espelhamento dos serviços web entre Windows e Linux.
+Habilita a operação remota segura do servidor Linux.
 
-**O que fica em aberto:** Com os serviços web e o acesso remoto entendidos, começa o servidor Linux da aplicação.
+**O que fica em aberto:** Endurecer o restante do servidor e revisar os serviços expostos.
 
-**Impacto de negócio:** Permite comparar as duas plataformas e escolher com critério.
+**Impacto de negócio:** Permite operação remota sem expor credenciais frágeis.
 
 
 ## Próxima aula
 
-**Aula 20 - Instalação e configuração inicial do Ubuntu Server.** Instalar o Ubuntu Server sem interface gráfica, particionar o disco e configurar rede, SSH e atualizações.
+**Aula 24 - DHCP no Linux.** Instalar e configurar o DHCP no Ubuntu Server para atender a LAN de laboratório.
 
 ---
 
-> Voltar para o [índice do Bloco 3](../README.md).
+> Voltar para o [índice do Bloco 4](../README.md).

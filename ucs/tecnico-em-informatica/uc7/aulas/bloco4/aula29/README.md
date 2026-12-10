@@ -1,26 +1,26 @@
-# Aula 29 - Backup, continuidade e recuperação de dados
+# Aula 19 - Serviços web (IIS), acesso remoto e administração
 
-**Data sugerida:** 01/02/2027 (segunda-feira)
-**Bloco:** 4 - Linux Server e Segurança
+**Data sugerida:** 11/12/2026 (sexta-feira)
+**Bloco:** 3 - Redes, Roteamento e Firewall
 **Carga:** 3 horas
 
 ---
 
 ## Objetivo
 
-Definir e testar a rotina de backup, restauração e continuidade dos dados do ambiente.
+Publicar serviços web no Windows Server e configurar administração remota segura.
 
 ---
 
 ## Situação de aprendizagem
 
-A NexaTech já compartilha arquivos no Windows Server; agora precisa garantir que esses dados sobrevivam a exclusões acidentais e falhas.
+Além do servidor Linux, a NexaTech quer comparar a publicação web no Windows e precisa administrar o servidor sem expor RDP ou HTTP sem proteção.
 
 ## Dor da NexaTech e solução
 
 | Dor | Impacto | Exemplo de solução | Prioridade |
 | :--- | :--- | :--- | :--- |
-| Os arquivos compartilhados no Windows Server podem ser apagados ou perdidos em uma falha. | Sem backup, a empresa perde contratos e documentos fiscais sem recuperação. | Definir rotina de backup, testar a restauração e documentar a continuidade. | Essencial |
+| A empresa quer publicar serviços web no Windows e administrar o servidor sem expor RDP ou HTTP. | Serviços publicados sem proteção e acesso remoto aberto aumentam o risco de invasão. | Publicar o IIS e habilitar acesso remoto com regras restritas e HTTPS. | Importante |
 
 ---
 
@@ -28,8 +28,8 @@ A NexaTech já compartilha arquivos no Windows Server; agora precisa garantir qu
 
 | Item | O que é |
 | :--- | :--- |
-| [`atividade.md`](atividade.md) | Entrega da aula: Plano de backup e continuidade com evidências de restauração e RPO/RTO. |
-| [`apresentacao_aula29.html`](apresentacao_aula29.html) | Slides de conceito (abra no navegador) |
+| [`atividade.md`](atividade.md) | Entrega da aula: Catálogo de serviços web no IIS + checklist de acesso remoto seguro. |
+| [`apresentacao_aula19.html`](apresentacao_aula19.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -37,29 +37,28 @@ A NexaTech já compartilha arquivos no Windows Server; agora precisa garantir qu
 
 | Tópico |
 | :--- |
-| Regra 3-2-1 e política de retenção |
-| Backup completo, incremental e diferencial |
-| rsync, tar e systemd timer |
-| RPO, RTO e continuidade de negócio |
-| Testes de restauração |
-| Cópia dos dados do Windows Server e do Linux |
+| IIS: sites, bindings, permissões e logs |
+| HTTP, HTTPS e certificados TLS |
+| RDP: riscos e boas práticas |
+| VPN e acesso remoto seguro |
+| Windows Admin Center e PowerShell Remoting |
+| WinRM, firewall e menor privilégio |
 
 ### Ferramentas
 
-rsync, tar, systemd timer e Windows Server
+IIS, Windows Admin Center, PowerShell e pfSense
 
 ---
 
 ## Prática em laboratório
 
-Rotina de backup e restauração no ambiente misto.
+Publicação web e administração remota no Windows Server.
 
-1. Definir o que será copiado (pastas compartilhadas no Windows e dados do Linux)
-2. Criar uma rotina de backup com rsync
-3. Incluir o banco de dados do DB01 na rotina de backup
-4. Agendar a rotina com systemd timer
-5. Simular exclusão de arquivo e restaurar a versão anterior
-6. Definir RPO/RTO e documentar a retenção
+1. Publicar uma intranet simples no IIS
+2. Configurar HTTPS com certificado de teste
+3. Restringir o RDP por firewall
+4. Administrar por Windows Admin Center ou WinRM
+5. Documentar portas e acessos
 
 > Registre evidências: prints, saídas de comando, configurações e testes. Elas serão exigidas no projeto integrador.
 
@@ -67,25 +66,25 @@ Rotina de backup e restauração no ambiente misto.
 
 ## Atividade
 
-- **Entrega:** Plano de backup e continuidade com evidências de restauração e RPO/RTO.
+- **Entrega:** Catálogo de serviços web no IIS + checklist de acesso remoto seguro.
 - **Enunciado:** [`atividade.md`](atividade.md)
-- **Pergunta de reflexão:** Se o backup nunca foi testado, ele realmente existe?
+- **Pergunta de reflexão:** Quais diferenças de operação e segurança existem entre publicar no IIS e no Apache?
 
 ---
 
 ## Relação com o projeto
 
-Protege os dados compartilhados no Windows Server e os serviços Linux.
+Completa o espelhamento dos serviços web entre Windows e Linux.
 
-**O que fica em aberto:** Validar o ambiente integrado e diagnosticar falhas de ponta a ponta.
+**O que fica em aberto:** Com os serviços web e o acesso remoto entendidos, começa o servidor Linux da aplicação.
 
-**Impacto de negócio:** Reduz perda de dados e tempo de recuperação em caso de falha.
+**Impacto de negócio:** Permite comparar as duas plataformas e escolher com critério.
 
 
 ## Próxima aula
 
-**Aula 30 - Monitoramento, automação e troubleshooting.** Monitorar servidores, automatizar rotinas e diagnosticar falhas no ambiente integrado.
+**Aula 20 - Instalação e configuração inicial do Ubuntu Server.** Instalar o Ubuntu Server sem interface gráfica, particionar o disco e configurar rede, SSH e atualizações.
 
 ---
 
-> Voltar para o [índice do Bloco 4](../README.md).
+> Voltar para o [índice do Bloco 3](../README.md).

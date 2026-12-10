@@ -1,26 +1,26 @@
-# Aula 27 - Banco de dados e integração da aplicação
+# Aula 17 - pfSense: instalação e configuração inicial
 
-**Data sugerida:** 28/01/2027 (quinta-feira)
-**Bloco:** 4 - Linux Server e Segurança
+**Data sugerida:** 09/12/2026 (quarta-feira)
+**Bloco:** 3 - Redes, Roteamento e Firewall
 **Carga:** 3 horas
 
 ---
 
 ## Objetivo
 
-Configurar o servidor de banco de dados e integrar a aplicação PHP ao DB01.
+Instalar o pfSense em uma VM com duas interfaces e configurar o acesso inicial.
 
 ---
 
 ## Situação de aprendizagem
 
-A aplicação está publicada, mas ainda não armazena dados; a NexaTech precisa de um banco dedicado e do fluxo completo funcionando.
+A NexaTech quer um firewall dedicado entre a LAN e a internet, com regras claras e administração centralizada.
 
 ## Dor da NexaTech e solução
 
 | Dor | Impacto | Exemplo de solução | Prioridade |
 | :--- | :--- | :--- | :--- |
-| A aplicação está publicada, mas ainda não armazena dados. | Sem banco dedicado, a intranet não registra informações e não atende ao negócio. | Criar o banco MariaDB/MySQL, o usuário da aplicação e a conexão PHP + banco. | Importante |
+| A NexaTech não tem um firewall dedicado entre a LAN e a internet. | A rede interna fica exposta e sem regras centralizadas de proteção. | Instalar o pfSense com WAN/NAT e LAN na rede interna e definir a administração. | Essencial |
 
 ---
 
@@ -28,38 +28,37 @@ A aplicação está publicada, mas ainda não armazena dados; a NexaTech precisa
 
 | Item | O que é |
 | :--- | :--- |
-| [`atividade.md`](atividade.md) | Entrega da aula: Aplicação integrada ao banco funcionando nos clientes, com evidências do fluxo completo. |
-| [`apresentacao_aula27.html`](apresentacao_aula27.html) | Slides de conceito (abra no navegador) |
+| [`atividade.md`](atividade.md) | Entrega da aula: pfSense instalado e acesso à interface web documentado. |
+| [`apresentacao_aula17.html`](apresentacao_aula17.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
-| [Aplicação de teste](../../../laboratorio_virtual/aplicacao-teste/README.md) | Código PHP, banco, scripts de deploy e testes |
 
 ### Tópicos
 
 | Tópico |
 | :--- |
-| MariaDB/MySQL no Ubuntu |
-| Banco, usuário e permissões |
-| Conexão PHP + MariaDB |
-| Testes de leitura e escrita |
-| Validação nos clientes CLI01 e CLI02 |
-| Logs do Apache e do banco |
+| pfSense como firewall e roteador baseado em FreeBSD |
+| Interfaces WAN e LAN |
+| Instalação e configuração inicial |
+| Endereçamento da LAN e da WAN |
+| Acesso web e credenciais |
+| Boas práticas de senha e atualização |
 
 ### Ferramentas
 
-DB01, APP01, CLI01, CLI02, MariaDB e PHP
+VirtualBox, ISO do pfSense, navegador
 
 ---
 
 ## Prática em laboratório
 
-Configuração do banco e integração ponta a ponta.
+Montagem da VM do firewall e primeiros passos.
 
-1. Executar install-db.sh no DB01
-2. Validar banco, usuário e permissões com check-db.sh
-3. Copiar a senha para o APP01 e executar deploy-app.sh
-4. Executar test-connection.sh e testar o fluxo nos clientes
-5. Registrar backup inicial e documentar a arquitetura
+1. Baixar a ISO e criar a VM FW01
+2. Adaptador 1 em NAT (WAN) e adaptador 2 na rede interna (LAN)
+3. Instalar e definir as interfaces
+4. Configurar o IP da LAN e acessar a interface web
+5. Atualizar o pfSense e tirar snapshot
 
 > Registre evidências: prints, saídas de comando, configurações e testes. Elas serão exigidas no projeto integrador.
 
@@ -67,25 +66,25 @@ Configuração do banco e integração ponta a ponta.
 
 ## Atividade
 
-- **Entrega:** Aplicação integrada ao banco funcionando nos clientes, com evidências do fluxo completo.
+- **Entrega:** pfSense instalado e acesso à interface web documentado.
 - **Enunciado:** [`atividade.md`](atividade.md)
-- **Pergunta de reflexão:** O que verificar primeiro quando a aplicação abre, mas não mostra os dados?
+- **Pergunta de reflexão:** Por que o firewall precisa de duas interfaces e de uma política padrão explícita?
 
 ---
 
 ## Relação com o projeto
 
-Valida o fluxo completo da aplicação da NexaTech.
+Entrega o perímetro de segurança da NexaTech.
 
-**O que fica em aberto:** Com a aplicação funcionando, é preciso endurecer a segurança.
+**O que fica em aberto:** Configurar DHCP, regras e NAT para liberar a navegação com segurança.
 
-**Impacto de negócio:** Entrega a aplicação funcional ponta a ponta.
+**Impacto de negócio:** Centraliza a proteção e a auditoria do tráfego da rede.
 
 
 ## Próxima aula
 
-**Aula 28 - Segurança em servidores Linux.** Aplicar hardening e controles de segurança em servidores Linux e seus serviços de rede.
+**Aula 18 - pfSense: firewall, NAT e liberação de internet.** Configurar DHCP, regras de firewall e NAT no pfSense para liberar a navegação da LAN.
 
 ---
 
-> Voltar para o [índice do Bloco 4](../README.md).
+> Voltar para o [índice do Bloco 3](../README.md).

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aula 27 - Banco de Dados e Integração da Aplicação | UC7</title>
+<title>Aula 17 - pfSense: Instalação e Configuração Inicial | UC7</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -62,9 +62,9 @@
   h1 { font-size: clamp(1.8rem, 3.8vw, 2.9rem); line-height: 1.1; margin: 0 0 14px; font-weight: 700; }
   h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); margin: 0 0 14px; line-height: 1.15; }
   h3 { font-size: 1.05rem; margin: 0 0 6px; color: var(--text); }
-  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 75ch; }
+  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 78ch; }
   p strong, li strong { color: var(--text); }
-  .lead { font-size: 1.12rem; color: var(--text); max-width: 75ch; }
+  .lead { font-size: 1.12rem; color: var(--text); max-width: 78ch; }
   .muted { color: var(--muted); font-weight: 400; }
   .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .pill {
@@ -84,6 +84,8 @@
   }
   .card h3 { line-height: 1.3; }
   .card p { font-size: .92rem; margin: 0; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .card li { margin-bottom: 4px; }
   .card-num {
     display: inline-block; font-size: .7rem; letter-spacing: .12em;
     color: var(--accent-2); font-weight: 700; margin-bottom: 4px;
@@ -100,61 +102,32 @@
     border-color: rgba(239,68,68,.5);
     background: linear-gradient(180deg, rgba(239,68,68,.12), var(--panel-2));
   }
-  .code-box {
-    background: #060913; border: 1px solid var(--border);
-    border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
-    font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
-    white-space: pre-wrap; line-height: 1.55;
-  }
-  .code-box span.comment { color: #64748b; }
-  .code-box span.green { color: var(--accent-2); }
-  .code-box span.orange { color: var(--accent-3); }
-
-  /* Tabela de Comparação de Camadas */
-  .layers-table {
-    width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: 8px;
-  }
-  .layers-table th, .layers-table td {
-    padding: 8px 12px; border: 1px solid var(--border); text-align: left;
-  }
-  .layers-table th {
-    background: var(--panel-2); color: var(--text); font-weight: 600;
-  }
-  .layers-table tr:nth-child(even) { background: rgba(255,255,255,.02); }
-  .badge {
-    display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: .75rem; font-weight: bold;
-  }
-  .b-app { background: #3b82f6; color: white; }
-  .b-trans { background: #8b5cf6; color: white; }
-  .b-net { background: #10b981; color: white; }
-  .b-link { background: #f59e0b; color: #1e1e1e; }
-  .b-phy { background: #64748b; color: white; }
-
-  /* Diagrama de Encapsulamento */
-  .encap-flow {
-    display: flex; flex-direction: column; gap: 8px; margin: 10px 0;
-  }
-  .encap-step {
-    display: flex; align-items: center; gap: 10px; font-size: .88rem;
-  }
-  .encap-layer {
-    width: 140px; padding: 6px 10px; border-radius: 6px; font-weight: bold; text-align: center;
-  }
-  .encap-pdu {
-    padding: 6px 12px; background: #060913; border: 1px dashed var(--border); border-radius: 6px;
-    font-family: monospace; color: var(--accent-2); flex: 1;
-  }
-
   code {
     font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
     color: #a5b4fc; background: rgba(99,102,241,.14);
     padding: 1px 5px; border-radius: 4px;
   }
-  .card ul, .card ol {
-    margin: 6px 0 0; padding-left: 18px; color: var(--muted);
-    font-size: .9rem; line-height: 1.5;
+  .code-box {
+    background: #060913; border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
+    font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
+    line-height: 1.6;
   }
-  .card li { margin-bottom: 4px; }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
+  .code-box span.comment { color: #64748b; }
+  .code-box span.green { color: var(--accent-2); }
+  .code-box span.orange { color: var(--accent-3); }
+
+  .layers-table {
+    width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: 8px;
+  }
+  .layers-table th, .layers-table td {
+    padding: 7px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top;
+  }
+  .layers-table th { background: var(--panel-2); color: var(--text); font-weight: 600; }
+  .layers-table tr:nth-child(even) { background: rgba(255,255,255,.02); }
+  .layers-table td code { white-space: nowrap; }
+
   .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
   .flow-step {
     background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
@@ -179,7 +152,6 @@
   .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
   .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
   .small { font-size: .82rem; }
-  .layers-table td code { white-space: nowrap; }
 
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
@@ -206,289 +178,287 @@
 <body>
 <div id="progress"></div>
 <header id="topbar">
-  <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 27</div>
+  <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 17</div>
   <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
+
 <section class="slide active">
-  <span class="kicker">UC7 · Bloco 4 · Aula 27</span>
-  <h1>Banco de Dados MariaDB e Integração</h1>
-  <p class="lead">Configure o MariaDB no DB01, crie o banco da aplicação e conecte o PHP do APP01 ao banco de dados com usuário restrito por IP.</p>
+  <span class="kicker">UC7 · Bloco 3 · Aula 17</span>
+  <h1>pfSense: instalação e configuração inicial</h1>
+  <p class="lead">Coloque em operação um firewall dedicado entre a LAN e a internet, com duas interfaces, IP fixo na LAN e administração pela interface web.</p>
   <div class="meta-row">
     <span class="pill">Carga: 3 horas</span>
-    <span class="pill">DB01 · 192.168.10.30</span>
-    <span class="pill">APP01 · 192.168.10.20</span>
-    <span class="pill">nexatech_db</span>
-    <span class="pill">Porta 3306</span>
+    <span class="pill">Firewall de borda</span>
+    <span class="pill">FreeBSD</span>
+    <span class="pill">VM FW01-PFSENSE</span>
   </div>
   <div class="grid cols-3" style="margin-top:20px;">
-    <div class="card highlight"><span class="card-num">01</span><h3>Persistir dados</h3><p>A aplicação deixa de ser apenas uma página e passa a registrar informações.</p></div>
-    <div class="card highlight"><span class="card-num">02</span><h3>Menor privilégio</h3><p>O usuário da aplicação só se conecta a partir do APP01.</p></div>
-    <div class="card highlight"><span class="card-num">03</span><h3>Fluxo completo</h3><p>Cliente → Apache/PHP → MariaDB, com evidências ponta a ponta.</p></div>
+    <div class="card highlight"><span class="card-num">01</span><h3>Montar</h3><p>VM com 2 adaptadores: WAN em NAT e LAN na <code>rede-nexatech</code>.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Instalar</h3><p>ISO do pfSense, particionamento e atribuição das interfaces.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Administrar</h3><p>IP <code>192.168.10.1/24</code> e acesso web a partir do cliente.</p></div>
   </div>
   <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
 </section>
 
 <section class="slide">
-  <span class="kicker">Arquitetura</span>
-  <h2>Separação entre aplicação e banco</h2>
-  <p class="lead">O APP01 executa a lógica e o Apache; o DB01 guarda os dados. A aplicação conversa com o banco pela rede interna <code>rede-nexatech</code>, na porta 3306.</p>
-  <div class="flow">
-    <div class="flow-step"><strong>1 · Cliente</strong>CLI01 acessa <code>http://app.nexatech.local</code>.</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>2 · APP01</strong>PHP executa a consulta SQL.</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>3 · DB01</strong>MariaDB recebe a conexão em <code>192.168.10.30:3306</code>.</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>4 · Resposta</strong>Os dados voltam e o PHP gera o HTML.</div>
-  </div>
-  <div class="grid cols-2" style="margin-top:10px;">
-    <div class="card">
-      <h3>Por que separar</h3>
-      <p>Cada servidor tem uma responsabilidade. O banco pode ser protegido, copiado e escalado sem reinstalar o site.</p>
+  <span class="kicker">Situação de aprendizagem</span>
+  <h2>Por que um firewall dedicado?</h2>
+  <p class="lead">A NexaTech quer regras claras, administração centralizada e auditoria do tráfego entre a LAN e a internet.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card danger">
+      <h3>Sem firewall dedicado</h3>
+      <ul>
+        <li>Rede interna exposta e sem política explícita.</li>
+        <li>Regras espalhadas em roteadores e servidores.</li>
+        <li>Difícil provar o que foi liberado ou bloqueado.</li>
+      </ul>
     </div>
-    <div class="card">
-      <h3>Requisito de rede</h3>
-      <p>O APP01 precisa alcançar o DB01 na porta 3306. Firewall e <code>bind-address</code> precisam permitir essa conexão específica.</p>
+    <div class="card highlight">
+      <h3>Com pfSense</h3>
+      <ul>
+        <li>Ponto único de filtro e NAT.</li>
+        <li>Logs e diagnóstico centralizados.</li>
+        <li>Base para VPN, DHCP e aliases.</li>
+        <li>Interface web de administração.</li>
+      </ul>
     </div>
   </div>
+  <div class="note"><strong>Pergunta da aula:</strong> por que o firewall precisa de duas interfaces e de uma política padrão explícita?</div>
 </section>
 
 <section class="slide">
-  <span class="kicker">Conceitos</span>
-  <h2>Banco, tabela, usuário e privilégio</h2>
+  <span class="kicker">Fundamentos</span>
+  <h2>O que é o pfSense</h2>
+  <p class="lead">É uma distribuição de firewall e roteador baseada em <strong>FreeBSD</strong>, instalada em hardware ou máquina virtual.</p>
+  <div class="grid cols-3" style="margin-top:12px;">
+    <div class="card">
+      <h3>Firewall stateful</h3>
+      <p>Inspeciona conexões e mantém uma tabela de estados. O tráfego de retorno é liberado automaticamente.</p>
+    </div>
+    <div class="card">
+      <h3>Roteador</h3>
+      <p>Encaminha pacotes entre WAN e LAN e aplica NAT de saída.</p>
+    </div>
+    <div class="card">
+      <h3>Serviços</h3>
+      <p>Pode oferecer DHCP, DNS resolver, VPN e portal cativo, entre outros.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:10px;">A administração é feita pelo console textual (instalação e interfaces) e pela interface web <em>webConfigurator</em>.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Arquitetura</span>
+  <h2>WAN e LAN no VirtualBox</h2>
   <table class="layers-table">
-    <thead><tr><th>Conceito</th><th>O que é</th><th>No laboratório</th></tr></thead>
+    <thead><tr><th>Adaptador</th><th>Modo no VirtualBox</th><th>Papel</th><th>Endereçamento</th></tr></thead>
     <tbody>
-      <tr><td><strong>Banco</strong></td><td>Conjunto de tabelas de uma aplicação.</td><td><code>nexatech_db</code></td></tr>
-      <tr><td><strong>Tabela</strong></td><td>Estrutura com colunas e linhas.</td><td><code>funcionarios</code></td></tr>
-      <tr><td><strong>Chave primária</strong></td><td>Identifica cada linha de forma única.</td><td><code>id INT AUTO_INCREMENT</code></td></tr>
-      <tr><td><strong>Usuário</strong></td><td>Credencial usada pela aplicação.</td><td><code>app_user</code></td></tr>
-      <tr><td><strong>Host do usuário</strong></td><td>Origem permitida para a conexão.</td><td><code>192.168.10.20</code> (APP01)</td></tr>
-      <tr><td><strong>Privilégio</strong></td><td>Operações autorizadas no banco.</td><td><code>GRANT</code> apenas no banco da aplicação</td></tr>
+      <tr><td>Adaptador 1</td><td><strong>NAT</strong></td><td>WAN / saída para a internet</td><td>Dinâmico, fornecido pelo VirtualBox</td></tr>
+      <tr><td>Adaptador 2</td><td><strong>Rede Interna</strong> <code>rede-nexatech</code></td><td>LAN / rede da NexaTech</td><td>Fixo <code>192.168.10.1/24</code></td></tr>
     </tbody>
   </table>
-  <div class="note"><strong>Menor privilégio:</strong> o usuário da aplicação não precisa ser administrador do SGBD. Crie um usuário específico e conceda apenas o necessário no banco <code>nexatech_db</code>.</div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card warning">
+      <h3>WAN</h3>
+      <p>É a periferia. Não deve aceitar administração vinda da internet sem regra explícita.</p>
+    </div>
+    <div class="card highlight">
+      <h3>LAN</h3>
+      <p>É o gateway padrão dos clientes e servidores. No laboratório, <code>192.168.10.1</code>.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Cuidado:</strong> trocar os adaptadores de posição faz o pfSense tratar WAN e LAN ao contrário.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Preparação da VM</span>
+  <h2>Criando a VM <code>FW01-PFSENSE</code></h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Especificações do laboratório</h3>
+      <ul>
+        <li><strong>Nome:</strong> <code>FW01-PFSENSE</code></li>
+        <li><strong>Tipo:</strong> BSD · <strong>Versão:</strong> FreeBSD (64-bit)</li>
+        <li><strong>RAM:</strong> 1024 MB</li>
+        <li><strong>Disco:</strong> 20 GB, alocado dinamicamente</li>
+        <li><strong>ISO:</strong> anexada em Armazenamento</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Sequência</h3>
+      <div class="flow" style="flex-direction:column; align-items:stretch;">
+        <div class="flow-step"><strong>1</strong>Novo &rarr; BSD / FreeBSD 64-bit</div>
+        <div class="flow-step"><strong>2</strong>RAM 1024 MB e disco 20 GB</div>
+        <div class="flow-step"><strong>3</strong>Adaptador 1 = NAT</div>
+        <div class="flow-step"><strong>4</strong>Adaptador 2 = Rede Interna <code>rede-nexatech</code></div>
+        <div class="flow-step"><strong>5</strong>Anexar a ISO e iniciar</div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="slide">
   <span class="kicker">Instalação</span>
-  <h2>Instalar e endurecer o MariaDB no DB01</h2>
-  <div class="code-box">sudo apt update
-sudo apt install -y mariadb-server
-sudo mysql_secure_installation
-sudo systemctl status mariadb
-sudo systemctl enable mariadb</div>
+  <h2>Instalando o pfSense no disco virtual</h2>
+  <ol style="color:var(--muted); line-height:1.75; font-size:.94rem;">
+    <li>Inicie a VM e pressione <strong>Enter</strong> para aceitar o Copyright.</li>
+    <li>Selecione <strong>Install pfSense</strong>.</li>
+    <li>Mantenha o teclado padrão: <strong>Continue with default keymap</strong>.</li>
+    <li>No particionamento, escolha <strong>Auto (ZFS)</strong> ou <strong>Auto (UFS)</strong>.</li>
+    <li>Ao final, responda <strong>No</strong> para não abrir o shell manual.</li>
+    <li>Selecione <strong>Reboot</strong> e remova a ISO para não reinstalar.</li>
+  </ol>
+  <div class="note"><strong>Evidência:</strong> registre a tela final da instalação e o menu textual após o reboot.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Console do pfSense</span>
+  <h2>Atribuindo as interfaces (Menu 1)</h2>
+  <p class="lead">No primeiro boot, o assistente pergunta quais interfaces serão WAN e LAN.</p>
+  <div class="code-box">
+    Should VLANs be set up now [y|n]? <span class="green">n</span><br>
+    Enter the WAN interface name: <span class="green">vtnet0</span> <span class="comment">(ou em0)</span><br>
+    Enter the LAN interface name: <span class="green">vtnet1</span> <span class="comment">(ou em1)</span><br>
+    <span class="comment"># Confirme com Enter</span>
+  </div>
   <div class="grid cols-2" style="margin-top:12px;">
     <div class="card">
-      <h3>O que o assistente faz</h3>
+      <h3><code>vtnet</code> ou <code>em</code>?</h3>
+      <p><code>vtnet</code> aparece em VMs com VirtIO; <code>em</code> é comum em adaptadores Intel emulados. Use o que o console listar.</p>
+    </div>
+    <div class="card warning">
+      <h3>Ordem importa</h3>
+      <p>O adaptador 1 (NAT) deve ser a WAN; o adaptador 2 (<code>rede-nexatech</code>) deve ser a LAN.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Endereçamento</span>
+  <h2>Configurando o IP da LAN (Menu 2)</h2>
+  <div class="code-box">
+    <span class="comment"># Opção 2 - Set interface(s) IP address</span><br>
+    Interface: <span class="green">2 (LAN)</span><br>
+    New LAN IPv4 address: <span class="green">192.168.10.1</span><br>
+    Subnet bit count: <span class="green">24</span><br>
+    Gateway IPv4: <span class="green">Enter (nenhum)</span><br>
+    IPv6: <span class="green">Enter (nenhum)</span><br>
+    Enable DHCP server on LAN? <span class="green">n</span><br>
+    Revert to HTTP? <span class="green">y</span><br><br>
+    <span class="comment"># Console confirma:</span> LAN -&gt; 192.168.10.1
+  </div>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Por que DHCP <code>n</code>?</h3>
+      <p>O DHCP oficial do domínio já roda no Windows Server. Evita dois servidores DHCP disputando a LAN.</p>
+    </div>
+    <div class="card">
+      <h3>Por que HTTP <code>y</code>?</h3>
+      <p>Permite o primeiro acesso em <code>http://192.168.10.1</code>. Depois o certificado e o HTTPS podem ser ajustados.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Primeiro acesso</span>
+  <h2>Abrindo o webConfigurator</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>No cliente Windows</h3>
+      <ol style="color:var(--muted); line-height:1.65; font-size:.9rem; margin:6px 0 0; padding-left:18px;">
+        <li>Ligue a VM <code>CLI-FIN</code> na <code>rede-nexatech</code>.</li>
+        <li>Abra o Edge ou Chrome.</li>
+        <li>Acesse <code>http://192.168.10.1</code>.</li>
+        <li>Entre com <code>admin</code> / <code>pfsense</code>.</li>
+      </ol>
+    </div>
+    <div class="card highlight">
+      <h3>Assistente inicial</h3>
       <ul>
-        <li>Remove usuários anônimos.</li>
-        <li>Bloqueia login remoto do <code>root</code>.</li>
-        <li>Remove o banco de teste.</li>
-        <li>Recarrega as tabelas de privilégios.</li>
+        <li><strong>Hostname:</strong> <code>fw01</code></li>
+        <li><strong>Domínio:</strong> <code>nexatech.local</code></li>
+        <li>Defina uma senha forte para o <code>admin</code>.</li>
+        <li>Revise fuso horário e WAN.</li>
       </ul>
     </div>
-    <div class="card warning">
-      <h3>Senha do root</h3>
-      <p>Defina uma senha forte e guarde-a no cofre de senhas do laboratório. Nunca grave credenciais no Git nem em arquivos públicos.</p>
-    </div>
   </div>
-  <p class="small" style="margin-top:8px;">Confirme a versão e o estado do serviço com <code>mariadb --version</code> e <code>systemctl is-active mariadb</code>.</p>
-</section>
-
-<section class="slide">
-  <span class="kicker">Rede e segurança</span>
-  <h2>Configurar o <code>bind-address</code></h2>
-  <p>Por padrão, o MariaDB escuta apenas em <code>127.0.0.1</code>. Para o APP01 conectar, ajuste o arquivo <code>/etc/mysql/mariadb.conf.d/50-server.cnf</code>:</p>
-  <div class="code-box">sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf
-
-<span class="comment"># No laboratório, o roteiro utiliza:</span>
-bind-address = 0.0.0.0
-
-sudo systemctl restart mariadb
-ss -tlnp | grep 3306</div>
-  <div class="note"><strong>Atenção:</strong> <code>0.0.0.0</code> faz o banco escutar em todas as interfaces. Em produção, prefira <code>bind-address = 192.168.10.30</code> e restrinja a porta 3306 no firewall apenas ao IP do APP01.</div>
-  <div class="code-box"><span class="comment"># Liberar somente o APP01 no firewall do DB01</span><br>sudo ufw allow from 192.168.10.20 to any port 3306 proto tcp<br>sudo ufw status numbered</div>
-</section>
-
-<section class="slide">
-  <span class="kicker">Banco e permissões</span>
-  <h2>Criar o banco e o usuário da aplicação</h2>
-  <div class="code-box">sudo mysql -u root -p
-
-CREATE DATABASE nexatech_db;
-
-CREATE USER 'app_user'@'192.168.10.20'
-  IDENTIFIED BY 'BancoSenha@123';
-
-GRANT ALL PRIVILEGES ON nexatech_db.*
-  TO 'app_user'@'192.168.10.20';
-
-FLUSH PRIVILEGES;</div>
-  <div class="grid cols-2" style="margin-top:12px;">
-    <div class="card">
-      <h3>O que cada comando faz</h3>
-      <p><code>CREATE DATABASE</code> cria o banco; <code>CREATE USER</code> define a credencial; <code>GRANT</code> autoriza o acesso; <code>FLUSH</code> recarrega os privilégios.</p>
-    </div>
-    <div class="card warning">
-      <h3>Restrição por host</h3>
-      <p>O trecho <code>@'192.168.10.20'</code> impede o login desse usuário a partir de outras máquinas. Um usuário com <code>@'%'</code> abriria a conexão para qualquer origem.</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide">
-  <span class="kicker">Modelagem</span>
-  <h2>Criar a tabela e inserir dados de teste</h2>
-  <div class="code-box">USE nexatech_db;
-
-CREATE TABLE funcionarios (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    cargo VARCHAR(50) NOT NULL
-);
-
-INSERT INTO funcionarios (nome, cargo) VALUES
-  ('João Silva', 'Analista Financeiro'),
-  ('Maria Souza', 'Gerente');
-
-EXIT;</div>
-  <div class="grid cols-2" style="margin-top:12px;">
-    <div class="card">
-      <h3>Conferir a estrutura</h3>
-      <div class="code-box" style="margin-top:4px;">DESCRIBE funcionarios;
-SELECT * FROM funcionarios;</div>
-    </div>
-    <div class="card">
-      <h3>Boas escolhas</h3>
-      <p><code>NOT NULL</code> evita registros incompletos; a chave primária garante unicidade; <code>VARCHAR</code> limita o tamanho dos textos.</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide">
-  <span class="kicker">Integração PHP</span>
-  <h2>Conectar o APP01 ao DB01</h2>
-  <p>No APP01, crie <code>/var/www/nexatech/public/dados.php</code> com a conexão apontando para o IP do DB01:</p>
-  <div class="code-box">&lt;?php
-$conn = new mysqli("192.168.10.30", "app_user", "BancoSenha@123", "nexatech_db");
-if ($conn-&gt;connect_error) {
-    die("Falha na conexão: " . $conn-&gt;connect_error);
-}
-echo "&lt;h2&gt;Conexão com o Banco DB01 realizada com Sucesso!&lt;/h2&gt;";
-$res = $conn-&gt;query("SELECT * FROM funcionarios");
-while ($row = $res-&gt;fetch_assoc()) {
-    echo "&lt;p&gt;ID: " . $row["id"] . " | Nome: " . $row["nome"] .
-         " | Cargo: " . $row["cargo"] . "&lt;/p&gt;";
-}
-?&gt;</div>
-  <p class="small" style="margin-top:8px;">Acesse no cliente: <code>http://app.nexatech.local/dados.php</code>. Em produção, as credenciais devem ficar em variável de ambiente ou arquivo protegido, não no código.</p>
-</section>
-
-<section class="slide">
-  <span class="kicker">Prática guiada</span>
-  <h2>Passo a passo do laboratório</h2>
-  <div class="flow">
-    <div class="flow-step"><strong>1</strong>install-db.sh no DB01</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>2</strong>check-db.sh</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>3</strong>Senha para o APP01</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>4</strong>deploy-app.sh</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>5</strong>test-connection.sh</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>6</strong>Backup inicial</div>
-  </div>
-  <ol style="color:var(--muted); line-height:1.7; font-size:.94rem; margin-top:8px;">
-    <li>No <strong>DB01</strong>, execute <code>sudo ./scripts/install-db.sh</code>.</li>
-    <li>Valide banco, usuário e permissões com <code>sudo ./scripts/check-db.sh</code>.</li>
-    <li>Copie a senha gerada em <code>/root/nexatech-db-credentials.txt</code> para o APP01.</li>
-    <li>No <strong>APP01</strong>, execute <code>sudo DB_PASS='senha' ./scripts/deploy-app.sh</code>.</li>
-    <li>Rode <code>sudo ./scripts/test-connection.sh</code> e teste o fluxo nos clientes.</li>
-    <li>Registre o backup inicial e documente a arquitetura no projeto.</li>
-  </ol>
+  <div class="note"><strong>Troque a senha padrão imediatamente.</strong> <code>admin/pfsense</code> é de fábrica e não pode permanecer em produção.</div>
 </section>
 
 <section class="slide">
   <span class="kicker">Testes e validação</span>
-  <h2>Provar que o fluxo completo funciona</h2>
+  <h2>Confirmando que o firewall está no ar</h2>
   <div class="grid cols-2" style="margin-top:12px;">
     <div class="card">
-      <h3>No DB01</h3>
-      <div class="code-box">mysql -h 192.168.10.30 -u app_user -p \
-  -e "SELECT * FROM funcionarios;" nexatech_db
-sudo ss -tlnp | grep 3306</div>
-      <p class="small" style="margin-top:8px;">A consulta deve retornar João Silva e Maria Souza.</p>
+      <h3>No cliente</h3>
+      <div class="code-box">
+        ipconfig /all<br>
+        ping 192.168.10.1<br>
+        <span class="comment"># Navegador</span><br>
+        http://192.168.10.1
+      </div>
     </div>
     <div class="card">
-      <h3>No APP01 e no cliente</h3>
-      <div class="code-box">curl -H "Host: app.nexatech.local" \
-  http://127.0.0.1/dados.php
-curl http://192.168.10.20/health.php</div>
-      <p class="small" style="margin-top:8px;">No navegador: <code>http://app.nexatech.local/dados.php</code>.</p>
+      <h3>O que conferir</h3>
+      <ul>
+        <li>Cliente na rede <code>192.168.10.0/24</code>.</li>
+        <li>Gateway = <code>192.168.10.1</code>.</li>
+        <li>Ping ao pfSense responde.</li>
+        <li>Login web funciona.</li>
+        <li>WAN recebeu IP do VirtualBox.</li>
+      </ul>
     </div>
   </div>
-  <div class="code-box"><span class="comment"># Conferir os privilégios concedidos</span><br>SHOW GRANTS FOR 'app_user'@'192.168.10.20';</div>
-  <div class="note"><strong>Evidência esperada:</strong> página com a mensagem de sucesso e os registros da tabela, além da saída dos testes de conexão.</div>
+  <p class="small" style="margin-top:8px;">Se o cliente ainda usa DHCP do Windows Server, confirme que o gateway entregue é o pfSense, não o roteador antigo.</p>
 </section>
 
 <section class="slide">
   <span class="kicker">Troubleshooting</span>
-  <h2>Problemas comuns de conexão e dados</h2>
+  <h2>Problemas comuns na instalação</h2>
   <table class="layers-table">
     <thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>
     <tbody>
-      <tr><td><strong>Access denied</strong></td><td>Usuário, senha ou host incorretos</td><td>Conferir <code>'app_user'@'192.168.10.20'</code> e a senha</td></tr>
-      <tr><td><strong>Can't connect to server</strong></td><td>MariaDB parado, <code>bind-address</code> ou firewall</td><td><code>systemctl status mariadb</code>, revisar bind e liberar 3306</td></tr>
-      <tr><td><strong>Unknown database</strong></td><td>Banco com nome diferente</td><td>Conferir <code>SHOW DATABASES;</code> e o nome no PHP</td></tr>
-      <tr><td>Tabela não encontrada</td><td>Tabela criada em outro banco</td><td>Executar <code>USE nexatech_db;</code> antes de criar</td></tr>
-      <tr><td>Página em branco</td><td>Erro de PHP oculto</td><td>Ler <code>/var/log/php/nexatech-error.log</code></td></tr>
-      <tr><td>Site abre, mas sem dados</td><td>Falha na conexão com o banco</td><td>Testar primeiro o <code>health.php</code> e a conexão direta</td></tr>
+      <tr><td>Volta para o instalador</td><td>ISO ainda conectada</td><td>Remover a ISO e reiniciar</td></tr>
+      <tr><td>Console não lista interface</td><td>Adaptador desabilitado na VM</td><td>Habilitar os 2 adaptadores nas configurações</td></tr>
+      <tr><td>WAN e LAN invertidas</td><td>Ordem dos adaptadores trocada</td><td>Reatribuir no Menu 1</td></tr>
+      <tr><td>Não abre <code>192.168.10.1</code></td><td>Cliente em rede errada ou IP não aplicado</td><td>Conferir <code>rede-nexatech</code> e o console (Menu 2)</td></tr>
+      <tr><td>Login recusado</td><td>Senha padrão já alterada</td><td>Usar a senha definida ou resetar pelo console</td></tr>
+      <tr><td>Sem internet no pfSense</td><td>Adaptador WAN não está em NAT</td><td>Ajustar o modo do adaptador 1</td></tr>
     </tbody>
   </table>
-  <p class="small" style="margin-top:8px;">Ordem de diagnóstico: serviço do MariaDB → <code>bind-address</code> → firewall → usuário/host → banco/tabela → código PHP.</p>
 </section>
 
 <section class="slide">
-  <span class="kicker">Boas práticas</span>
-  <h2>Banco seguro, documentado e recuperável</h2>
+  <span class="kicker">Boas práticas e fechamento</span>
+  <h2>Firewall pronto para evoluir</h2>
   <div class="grid cols-2">
     <div class="card highlight">
       <h3>Segurança</h3>
       <ul>
-        <li>Usuário dedicado e restrito ao IP do APP01.</li>
-        <li>Conceder apenas os privilégios necessários.</li>
-        <li>Não expor a porta 3306 para a rede inteira.</li>
-        <li>Guardar credenciais fora do código e do Git.</li>
+        <li>Trocar a senha padrão do <code>admin</code>.</li>
+        <li>Não expor a administração na WAN.</li>
+        <li>Manter o pfSense atualizado.</li>
+        <li>Documentar interfaces, IPs e acessos.</li>
       </ul>
     </div>
     <div class="card highlight">
       <h3>Operação</h3>
       <ul>
-        <li>Registrar a versão do MariaDB e o esquema do banco.</li>
-        <li>Fazer backup antes de alterações estruturais.</li>
-        <li>Monitorar espaço em disco e logs do SGBD.</li>
-        <li>Testar a restauração, não apenas o backup.</li>
+        <li>Tirar snapshot após validar o acesso web.</li>
+        <li>Registrar hostname <code>fw01</code> e domínio.</li>
+        <li>Anotar o IP da WAN e o gateway.</li>
+        <li>Planejar backup da configuração.</li>
       </ul>
-    </div>
-    <div class="card">
-      <h3>Desempenho</h3>
-      <p>Use índices nas colunas consultadas com frequência e evite <code>SELECT *</code> em tabelas grandes. Nesta prática, o volume é pequeno, mas o hábito começa cedo.</p>
-    </div>
-    <div class="card">
-      <h3>Evidências da aula</h3>
-      <p>Salve o SQL executado, o resultado do <code>check-db.sh</code>, a página <code>dados.php</code> no cliente e a saída do <code>test-connection.sh</code>.</p>
     </div>
   </div>
   <div class="next">
     <span>Próxima aula</span>
-    <strong>Aula 28 - Segurança em servidores Linux</strong>
-    <p>Hardening de SSH, firewall, fail2ban e auditoria dos serviços publicados nas aulas anteriores.</p>
+    <strong>Aula 18 - pfSense: firewall, NAT e liberação de internet</strong>
+    <p>Aliases, regras de bloqueio e liberação, NAT de saída, DHCP <code>192.168.10.100-200</code> e logs.</p>
   </div>
 </section>
+
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

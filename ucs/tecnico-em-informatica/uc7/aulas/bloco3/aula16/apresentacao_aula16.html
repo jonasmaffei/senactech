@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aula 16 - Roteamento e NAT | UC7</title>
+<title>Aula 20 - Instalação e Configuração Inicial do Ubuntu Server | UC7</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -62,9 +62,9 @@
   h1 { font-size: clamp(1.8rem, 3.8vw, 2.9rem); line-height: 1.1; margin: 0 0 14px; font-weight: 700; }
   h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); margin: 0 0 14px; line-height: 1.15; }
   h3 { font-size: 1.05rem; margin: 0 0 6px; color: var(--text); }
-  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 78ch; }
+  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 75ch; }
   p strong, li strong { color: var(--text); }
-  .lead { font-size: 1.12rem; color: var(--text); max-width: 78ch; }
+  .lead { font-size: 1.12rem; color: var(--text); max-width: 75ch; }
   .muted { color: var(--muted); font-weight: 400; }
   .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .pill {
@@ -84,8 +84,6 @@
   }
   .card h3 { line-height: 1.3; }
   .card p { font-size: .92rem; margin: 0; }
-  .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
-  .card li { margin-bottom: 4px; }
   .card-num {
     display: inline-block; font-size: .7rem; letter-spacing: .12em;
     color: var(--accent-2); font-weight: 700; margin-bottom: 4px;
@@ -102,32 +100,22 @@
     border-color: rgba(239,68,68,.5);
     background: linear-gradient(180deg, rgba(239,68,68,.12), var(--panel-2));
   }
+  .code-box {
+    background: #060913; border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
+    font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
+  }
+  .code-box span.comment { color: #64748b; }
+  .code-box span.green { color: var(--accent-2); }
+  .code-box span.orange { color: var(--accent-3); }
   code {
     font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
     color: #a5b4fc; background: rgba(99,102,241,.14);
     padding: 1px 5px; border-radius: 4px;
   }
-  .code-box {
-    background: #060913; border: 1px solid var(--border);
-    border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
-    font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
-    line-height: 1.6;
-  }
   .code-box code { background: transparent; padding: 0; color: inherit; }
-  .code-box span.comment { color: #64748b; }
-  .code-box span.green { color: var(--accent-2); }
-  .code-box span.orange { color: var(--accent-3); }
 
-  .layers-table {
-    width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: 8px;
-  }
-  .layers-table th, .layers-table td {
-    padding: 7px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top;
-  }
-  .layers-table th { background: var(--panel-2); color: var(--text); font-weight: 600; }
-  .layers-table tr:nth-child(even) { background: rgba(255,255,255,.02); }
-  .layers-table td code { white-space: nowrap; }
-
+  /* Fluxo de passos */
   .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
   .flow-step {
     background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
@@ -138,6 +126,8 @@
     letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px;
   }
   .flow-arrow { color: var(--accent-2); font-weight: 700; }
+
+  /* Aviso e fechamento */
   .note {
     border-left: 3px solid var(--accent-3); background: rgba(249,115,22,.08);
     padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .88rem;
@@ -152,6 +142,41 @@
   .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
   .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
   .small { font-size: .82rem; }
+
+  /* Tabela de Comparação de Camadas */
+  .layers-table {
+    width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: 8px;
+  }
+  .layers-table th, .layers-table td {
+    padding: 8px 12px; border: 1px solid var(--border); text-align: left;
+  }
+  .layers-table th {
+    background: var(--panel-2); color: var(--text); font-weight: 600;
+  }
+  .layers-table tr:nth-child(even) { background: rgba(255,255,255,.02); }
+  .badge {
+    display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: .75rem; font-weight: bold;
+  }
+  .b-app { background: #3b82f6; color: white; }
+  .b-trans { background: #8b5cf6; color: white; }
+  .b-net { background: #10b981; color: white; }
+  .b-link { background: #f59e0b; color: #1e1e1e; }
+  .b-phy { background: #64748b; color: white; }
+
+  /* Diagrama de Encapsulamento */
+  .encap-flow {
+    display: flex; flex-direction: column; gap: 8px; margin: 10px 0;
+  }
+  .encap-step {
+    display: flex; align-items: center; gap: 10px; font-size: .88rem;
+  }
+  .encap-layer {
+    width: 140px; padding: 6px 10px; border-radius: 6px; font-weight: bold; text-align: center;
+  }
+  .encap-pdu {
+    padding: 6px 12px; background: #060913; border: 1px dashed var(--border); border-radius: 6px;
+    font-family: monospace; color: var(--accent-2); flex: 1;
+  }
 
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
@@ -178,298 +203,256 @@
 <body>
 <div id="progress"></div>
 <header id="topbar">
-  <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 16</div>
+  <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 20</div>
   <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
-
 <section class="slide active">
-  <span class="kicker">UC7 · Bloco 3 · Aula 16</span>
-  <h1>Roteamento IP e NAT</h1>
-  <p class="lead">Entenda como um gateway encaminha pacotes entre redes diferentes e usa NAT/PAT para liberar a internet sem expor os endereços privados da LAN.</p>
-  <div class="meta-row">
-    <span class="pill">Carga: 3 horas</span>
-    <span class="pill">Camada 3 (Rede)</span>
-    <span class="pill">Gateway padrão</span>
-    <span class="pill">NAT / PAT</span>
-  </div>
-  <div class="grid cols-3" style="margin-top:20px;">
-    <div class="card highlight"><span class="card-num">01</span><h3>Encaminhar</h3><p>Levar o pacote da LAN <code>192.168.10.0/24</code> até outra rede.</p></div>
-    <div class="card highlight"><span class="card-num">02</span><h3>Traduzir</h3><p>Trocar o IP privado pelo IP público na saída para a internet.</p></div>
-    <div class="card highlight"><span class="card-num">03</span><h3>Testar</h3><p>Provar o caminho com <code>ping</code>, <code>tracert</code> e <code>curl</code>.</p></div>
-  </div>
-  <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
-</section>
+              <span class="kicker">UC7 · Bloco 4 · Aula 20</span>
+              <h1>Instalação e configuração inicial do Ubuntu Server</h1>
+              <p class="lead">Instale o Ubuntu Server 24.04 LTS sem interface gráfica nas VMs <strong>APP01</strong> e <strong>DB01</strong>, com particionamento planejado, IP fixo, SSH e atualizações.</p>
+              <div class="meta-row">
+                <span class="pill">Carga: 3 horas</span>
+                <span class="pill">Ubuntu Server 24.04 LTS</span>
+                <span class="pill">VirtualBox</span>
+                <span class="pill">Netplan</span>
+              </div>
+              <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
+            </section>
 
 <section class="slide">
-  <span class="kicker">Situação de aprendizagem</span>
-  <h2>A LAN da NexaTech está sem saída</h2>
-  <p class="lead">Os clientes têm IP, mas não alcançam a internet. Antes de instalar o firewall dedicado, é preciso configurar gateway, roteamento e NAT.</p>
-  <div class="grid cols-2" style="margin-top:12px;">
-    <div class="card danger">
-      <h3>Problema</h3>
-      <ul>
-        <li>Clientes sem acesso a atualizações e serviços externos.</li>
-        <li>Rede interna isolada do restante da empresa.</li>
-        <li>Sem regras claras de saída.</li>
-      </ul>
-    </div>
-    <div class="card highlight">
-      <h3>Resultado esperado</h3>
-      <ul>
-        <li>Gateway padrão apontando para o roteador.</li>
-        <li>Encaminhamento de pacotes habilitado.</li>
-        <li>NAT de saída na interface WAN.</li>
-        <li>Teste de internet documentado no cliente.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="note"><strong>Foco da aula:</strong> entender a mecânica. O pfSense, na próxima aula, assume esse papel de forma centralizada e auditável.</div>
-</section>
+              <span class="kicker">Contexto</span>
+              <h2>Por que um servidor sem interface gráfica?</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>Menos superfície de ataque</h3>
+                  <p>Sem ambiente gráfico, há menos pacotes, serviços e portas expostas. O servidor faz apenas o que precisa fazer.</p>
+                </div>
+                <div class="card">
+                  <h3>Menos consumo de recursos</h3>
+                  <p>RAM e CPU ficam disponíveis para DNS, web e monitoramento — ideal para as VMs de 2 GB do laboratório.</p>
+                </div>
+                <div class="card">
+                  <h3>Administração remota</h3>
+                  <p>O acesso é feito por SSH e terminal. É o modelo usado em nuvem e em servidores corporativos.</p>
+                </div>
+                <div class="card highlight">
+                  <h3>Instalação documentada</h3>
+                  <p>A NexaTech precisa do servidor Linux base: tudo o que for decidido na instalação deve virar evidência no portfólio.</p>
+                </div>
+              </div>
+            </section>
 
 <section class="slide">
-  <span class="kicker">Fundamentos</span>
-  <h2>Rede interna, rede externa e gateway padrão</h2>
-  <p class="lead">Um host só entrega pacotes diretamente a quem está na <strong>mesma sub-rede</strong>. Para qualquer destino fora dela, usa o <strong>gateway padrão</strong>.</p>
-  <div class="flow">
-    <div class="flow-step"><strong>Cliente</strong><code>192.168.10.100/24</code></div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>Gateway</strong><code>192.168.10.1</code></div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>Internet</strong>Rede externa / WAN</div>
-  </div>
-  <div class="grid cols-2">
-    <div class="card">
-      <h3>Decisão local</h3>
-      <p>O cliente compara o destino com a própria máscara. Se estiver na mesma rede, envia direto via ARP; se não, entrega ao gateway.</p>
-    </div>
-    <div class="card">
-      <h3>Rota padrão</h3>
-      <p>É a rota <code>0.0.0.0/0</code>: "quando não houver rota mais específica, envie por aqui". Sem ela, não há saída para a internet.</p>
-    </div>
-  </div>
-</section>
+              <span class="kicker">Planejamento</span>
+              <h2>As VMs da aula: APP01 e DB01</h2>
+              <table class="layers-table">
+                <thead>
+                  <tr><th>VM</th><th>Papel</th><th>RAM</th><th>Disco</th><th>IP interno</th><th>Hostname</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>APP01</strong></td><td>Aplicação, web, DNS/DHCP de prática</td><td>2 GB</td><td>50 GB</td><td><code>192.168.10.20/24</code></td><td><code>app01</code></td></tr>
+                  <tr><td><strong>DB01</strong></td><td>Banco de dados e serviços de apoio</td><td>2 GB</td><td>50 GB</td><td><code>192.168.10.30/24</code></td><td><code>db01</code></td></tr>
+                </tbody>
+              </table>
+              <div class="note"><strong>Rede interna:</strong> todas as VMs usam o segmento <code>rede-nexatech</code> em <code>192.168.10.0/24</code>, com gateway <code>192.168.10.1</code> (FW01) e DNS <code>192.168.10.2</code> (DC01).</div>
+              <p class="small">Cada VM leva dois adaptadores: <strong>Adaptador 1 — NAT</strong> (internet/atualizações) e <strong>Adaptador 2 — Rede Interna rede-nexatech</strong>.</p>
+            </section>
 
 <section class="slide">
-  <span class="kicker">Tabela de rotas</span>
-  <h2>Lendo a tabela com <code>route print -4</code></h2>
-  <p>No Windows, o comando mostra as rotas ativas. Localize a linha <code>0.0.0.0 | 0.0.0.0</code> e confira o gateway e a interface usados.</p>
-  <table class="layers-table">
-    <thead><tr><th>Destino</th><th>Máscara</th><th>Gateway</th><th>Interface</th><th>Métrica</th></tr></thead>
-    <tbody>
-      <tr><td><code>0.0.0.0</code></td><td><code>0.0.0.0</code></td><td><code>192.168.10.1</code></td><td>LAN</td><td>25</td></tr>
-      <tr><td><code>192.168.10.0</code></td><td><code>255.255.255.0</code></td><td>On-link</td><td>LAN</td><td>281</td></tr>
-      <tr><td><code>127.0.0.0</code></td><td><code>255.0.0.0</code></td><td>On-link</td><td>Loopback</td><td>331</td></tr>
-    </tbody>
-  </table>
-  <div class="grid cols-2" style="margin-top:12px;">
-    <div class="card">
-      <h3>Métrica</h3>
-      <p>Quanto menor o valor, mais preferida é a rota. Empates são resolvidos pela rota mais específica.</p>
-    </div>
-    <div class="card highlight">
-      <h3>Encaixe mais longo</h3>
-      <p>Uma rota <code>/24</code> vence a rota padrão <code>0.0.0.0/0</code>, mesmo que a métrica da padrão seja menor.</p>
-    </div>
-  </div>
-</section>
+              <span class="kicker">Particionamento</span>
+              <h2>Um disco, quatro decisões</h2>
+              <table class="layers-table">
+                <thead>
+                  <tr><th>Ponto de montagem</th><th>Tamanho</th><th>Sistema de arquivos</th><th>Por quê</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>/boot/efi</code></td><td>200 MB</td><td>FAT32</td><td>Inicialização UEFI da VM</td></tr>
+                  <tr><td><code>/</code></td><td>20 GB</td><td>ext4</td><td>Sistema, pacotes e configurações</td></tr>
+                  <tr><td><code>/home</code></td><td>25 GB</td><td>ext4</td><td>Separa dados de usuários do sistema</td></tr>
+                  <tr><td><code>swap</code></td><td>2 GB</td><td>swap</td><td>Reserva para pressão de memória</td></tr>
+                </tbody>
+              </table>
+              <div class="grid cols-2" style="margin-top:12px;">
+                <div class="card"><h3>Por que separar <code>/home</code>?</h3><p>Permite reinstalar o sistema sem apagar os dados e aplicar cotas ou backups só no diretório de usuários.</p></div>
+                <div class="card warning"><h3>Atenção ao apagar</h3><p>O instalador apaga o disco virtual escolhido. Confirme que está na VM correta antes de prosseguir.</p></div>
+              </div>
+            </section>
 
 <section class="slide">
-  <span class="kicker">Rota estática</span>
-  <h2>Alcançar a rede da filial <code>10.50.0.0/24</code></h2>
-  <p class="lead">Quando a rede de destino não está diretamente conectada, adiciona-se uma rota apontando para o próximo salto.</p>
-  <div class="code-box">
-    <span class="comment"># Windows: rota persistente para a filial via gateway local</span><br>
-    route add 10.50.0.0 mask 255.255.255.0 192.168.10.1 -p<br><br>
-    <span class="comment"># Conferir</span><br>
-    route print -4<br><br>
-    <span class="comment"># Remover, se necessário</span><br>
-    route delete 10.50.0.0
-  </div>
-  <div class="grid cols-2" style="margin-top:12px;">
-    <div class="card">
-      <h3>O que significa <code>-p</code></h3>
-      <p>Torna a rota <strong>persistente</strong>: ela sobrevive à reinicialização do Windows. Sem <code>-p</code>, a rota some ao reiniciar.</p>
-    </div>
-    <div class="card warning">
-      <h3>Próximo salto tem de ser alcançável</h3>
-      <p>O gateway <code>192.168.10.1</code> precisa estar na mesma sub-rede do host, senão a rota não funciona.</p>
-    </div>
-  </div>
-</section>
+              <span class="kicker">Instalação</span>
+              <h2>Passo a passo no instalador</h2>
+              <div class="flow">
+                <div class="flow-step"><strong>01</strong>Criar a VM</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>02</strong>Anexar a ISO</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>03</strong>Idioma e teclado</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>04</strong>Disco manual</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>05</strong>Usuário e hostname</div>
+              </div>
+              <div class="grid cols-2" style="margin-top:10px;">
+                <div class="card">
+                  <h3>Escolhas do laboratório</h3>
+                  <p>Instalação <strong>Ubuntu Server</strong> padrão (não a minimizada), sem snaps opcionais e <strong>com OpenSSH server</strong> marcado.</p>
+                </div>
+                <div class="card">
+                  <h3>Contas</h3>
+                  <p>Crie o usuário administrativo da equipe no grupo <code>sudo</code>. O usuário <code>root</code> permanece sem login direto.</p>
+                </div>
+              </div>
+              <div class="note"><strong>Snapshot:</strong> ao terminar a instalação e validar a rede, desligue a VM e crie o snapshot <code>baseline-uc7</code> no VirtualBox.</div>
+            </section>
 
 <section class="slide">
-  <span class="kicker">Encaminhamento</span>
-  <h2>O que é IP forwarding</h2>
-  <p class="lead">Por padrão, um computador descarta pacotes que não são para ele. Para agir como roteador, é preciso habilitar o encaminhamento entre interfaces.</p>
-  <div class="grid cols-2" style="margin-top:12px;">
-    <div class="card">
-      <h3>Linux</h3>
-      <div class="code-box">
-        <span class="comment"># Ver o estado (1 = habilitado)</span><br>
-        sysctl net.ipv4.ip_forward<br><br>
-        <span class="comment"># Habilitar em tempo de execução</span><br>
-        sudo sysctl -w net.ipv4.ip_forward=1<br><br>
-        <span class="comment"># Persistir em /etc/sysctl.conf</span><br>
-        net.ipv4.ip_forward=1
-      </div>
-    </div>
-    <div class="card">
-      <h3>Windows Server</h3>
-      <p>Instale a função <strong>Remote Access → Routing</strong> e habilite o <strong>RRAS</strong> como roteador de LAN.</p>
-      <ul>
-        <li>Adicione as duas interfaces (LAN e WAN).</li>
-        <li>Ative <em>LAN Routing</em>.</li>
-        <li>Confira o serviço <code>RemoteAccess</code> em execução.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="note"><strong>Atenção:</strong> encaminhar sem firewall é perigoso. Habilite o forwarding junto com regras de filtro e NAT.</div>
-</section>
+              <span class="kicker">Rede</span>
+              <h2>IP fixo com Netplan</h2>
+              <p>No Ubuntu Server 24.04 a rede é declarada em YAML no arquivo <code>/etc/netplan/50-cloud-init.yaml</code>.</p>
+              <div class="code-box">
+                <span class="comment"># /etc/netplan/50-cloud-init.yaml — APP01</span><br>
+                network:<br>
+                &nbsp;&nbsp;version: 2<br>
+                &nbsp;&nbsp;ethernets:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;enp0s3:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dhcp4: false<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;addresses: [<span class="green">192.168.10.20/24</span>]<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;routes:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- to: default<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;via: <span class="orange">192.168.10.1</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nameservers:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;addresses: [<span class="green">192.168.10.2</span>, 1.1.1.1]
+              </div>
+              <p class="hint">Confirme os nomes das interfaces com <code>ip -br address</code>. Valide com <code>sudo netplan try</code> e aplique com <code>sudo netplan apply</code>. No DB01, use <code>192.168.10.30</code>.</p>
+            </section>
 
 <section class="slide">
-  <span class="kicker">NAT</span>
-  <h2>NAT, PAT e MASQUERADE</h2>
-  <p class="lead">O NAT traduz endereços entre redes. Na saída para a internet, o caso mais comum é o <strong>PAT</strong> (NAT com portas), que permite vários clientes compartilharem um único IP público.</p>
-  <table class="layers-table">
-    <thead><tr><th>Tipo</th><th>O que faz</th><th>Uso típico</th></tr></thead>
-    <tbody>
-      <tr><td><strong>NAT estático</strong></td><td>Mapeia 1 IP privado para 1 IP público.</td><td>Publicar um servidor.</td></tr>
-      <tr><td><strong>NAT dinâmico</strong></td><td>Traduz para um pool de IPs públicos.</td><td>Saída de muitos hosts.</td></tr>
-      <tr><td><strong>PAT / MASQUERADE</strong></td><td>Traduz IP <em>e porta</em> de origem para um único IP público.</td><td>Internet para a LAN.</td></tr>
-    </tbody>
-  </table>
-  <div class="note"><strong>No Linux:</strong> <code>MASQUERADE</code> é o NAT de saída do iptables/nftables. No pfSense, é o <em>Outbound NAT</em> com <em>Automatic</em>.</div>
-  <p class="small" style="margin-top:8px;">Exemplo stateful: <code>192.168.10.100:54201</code> &rarr; <code>200.150.10.2:40001</code> &rarr; <code>8.8.8.8:443</code>. A resposta só volta porque o roteador guardou esse estado.</p>
-</section>
+              <span class="kicker">Identidade e acesso</span>
+              <h2>Hostname, SSH e horário</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>Nome do servidor</h3>
+                  <div class="code-box">
+                    sudo hostnamectl set-hostname app01<br>
+                    hostnamectl<br><br>
+                    <span class="comment"># /etc/hosts</span><br>
+                    127.0.1.1 app01.nexatech.local app01<br>
+                    192.168.10.20 app01
+                  </div>
+                </div>
+                <div class="card highlight">
+                  <h3>SSH e sincronização</h3>
+                  <div class="code-box">
+                    sudo systemctl status ssh<br>
+                    sudo systemctl enable --now ssh<br><br>
+                    timedatectl<br>
+                    sudo timedatectl set-timezone America/Sao_Paulo
+                  </div>
+                </div>
+              </div>
+              <p class="small">O SSH permite administrar o servidor sem o console do VirtualBox. O horário correto é essencial para logs e certificados.</p>
+            </section>
 
 <section class="slide">
-  <span class="kicker">Configuração</span>
-  <h2>NAT de saída na interface WAN</h2>
-  <div class="grid cols-2" style="margin-top:12px;">
-    <div class="card">
-      <h3>Linux (iptables)</h3>
-      <div class="code-box">
-        <span class="comment"># LAN = eth0, WAN = eth1</span><br>
-        sudo iptables -t nat -A POSTROUTING \<br>
-        &nbsp;&nbsp;-o eth1 -j MASQUERADE<br><br>
-        sudo iptables -A FORWARD -i eth0 -o eth1 -j ACCEPT<br>
-        sudo iptables -A FORWARD -i eth1 -o eth0 \<br>
-        &nbsp;&nbsp;-m state --state RELATED,ESTABLISHED -j ACCEPT
-      </div>
-    </div>
-    <div class="card">
-      <h3>Windows Server (RRAS)</h3>
-      <ol style="color:var(--muted); line-height:1.65; font-size:.9rem; margin:6px 0 0; padding-left:18px;">
-        <li>Abra o console <strong>Routing and Remote Access</strong>.</li>
-        <li>Habilite o <strong>NAT</strong> na interface WAN.</li>
-        <li>Marque a interface LAN como rede privada.</li>
-        <li>Defina o gateway dos clientes para o IP da LAN do servidor.</li>
-      </ol>
-    </div>
-  </div>
-  <div class="note"><strong>No laboratório:</strong> o gateway dos clientes é <code>192.168.10.1</code>. Ajuste-o antes de testar a internet.</div>
-</section>
+              <span class="kicker">Atualizações e firewall</span>
+              <h2>Fechar a instalação com segurança</h2>
+              <div class="grid cols-2" style="margin-top:14px;">
+                <div class="card">
+                  <h3>APT</h3>
+                  <div class="code-box">
+                    sudo apt update<br>
+                    sudo apt upgrade -y<br>
+                    sudo apt install -y ufw<br>
+                    sudo reboot
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>ufw</h3>
+                  <div class="code-box">
+                    sudo ufw default deny incoming<br>
+                    sudo ufw default allow outgoing<br>
+                    sudo ufw allow OpenSSH<br>
+                    sudo ufw enable<br>
+                    sudo ufw status verbose
+                  </div>
+                </div>
+              </div>
+              <div class="note"><strong>Ordem importa:</strong> libere o SSH antes de ativar o ufw, senão você perde o acesso remoto ao servidor.</div>
+            </section>
 
 <section class="slide">
-  <span class="kicker">Laboratório</span>
-  <h2>Passo a passo no VirtualBox</h2>
-  <div class="flow">
-    <div class="flow-step"><strong>1</strong>route print -4</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>2</strong>Identificar 0.0.0.0/0</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>3</strong>Adicionar rota 10.50.0.0/24</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>4</strong>tracert -d 8.8.8.8</div>
-  </div>
-  <ol style="color:var(--muted); line-height:1.75; font-size:.94rem; margin-top:8px;">
-    <li>Abra o <strong>Prompt de Comando</strong> no cliente Windows.</li>
-    <li>Execute <code>route print -4</code> e localize a rota padrão <code>0.0.0.0 | 0.0.0.0</code>.</li>
-    <li>Anote o gateway e a interface da rota padrão.</li>
-    <li>Adicione a rota da filial: <code>route add 10.50.0.0 mask 255.255.255.0 192.168.10.1 -p</code>.</li>
-    <li>Confira a nova entrada com <code>route print -4</code>.</li>
-    <li>Rastreie o caminho com <code>tracert -d 8.8.8.8</code> e observe o primeiro salto.</li>
-  </ol>
-  <div class="note"><strong>Evidência:</strong> salve o print da tabela de rotas antes e depois e o resultado do <code>tracert</code>.</div>
-</section>
+              <span class="kicker">Laboratório</span>
+              <h2>Sequência prática da aula</h2>
+              <div class="flow">
+                <div class="flow-step"><strong>Etapa 1</strong>Criar APP01 e DB01 com NAT + rede interna</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 2</strong>Particionar EFI, /, /home e swap</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 3</strong>Instalar sem GUI, com OpenSSH</div>
+              </div>
+              <div class="flow">
+                <div class="flow-step"><strong>Etapa 4</strong>Configurar IP fixo e hostname</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 5</strong>Atualizar, ativar ufw e testar SSH</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step"><strong>Etapa 6</strong>Snapshot e evidências</div>
+              </div>
+              <div class="grid cols-2" style="margin-top:8px;">
+                <div class="card"><h3>APP01</h3><p><code>192.168.10.20</code> · hostname <code>app01</code></p></div>
+                <div class="card"><h3>DB01</h3><p><code>192.168.10.30</code> · hostname <code>db01</code></p></div>
+              </div>
+            </section>
 
 <section class="slide">
-  <span class="kicker">Testes e validação</span>
-  <h2>Provando que o caminho funciona</h2>
-  <div class="grid cols-2" style="margin-top:12px;">
-    <div class="card">
-      <h3>Comandos de teste</h3>
-      <div class="code-box">
-        ipconfig /all<br>
-        ping 192.168.10.1<br>
-        ping 8.8.8.8<br>
-        tracert -d 8.8.8.8<br>
-        curl -I https://www.microsoft.com<br>
-        route print -4
-      </div>
-    </div>
-    <div class="card">
-      <h3>O que conferir</h3>
-      <ul>
-        <li>Gateway = <code>192.168.10.1</code>.</li>
-        <li>Ping ao gateway responde.</li>
-        <li>Ping ao <code>8.8.8.8</code> responde após o NAT.</li>
-        <li>Primeiro salto do <code>tracert</code> é o gateway.</li>
-        <li><code>curl</code> retorna <code>HTTP/2 200</code> ou redirecionamento.</li>
-      </ul>
-    </div>
-  </div>
-  <p class="small" style="margin-top:8px;">Se o ping ao gateway funciona mas a internet não, o problema está no forwarding, no NAT ou na rota padrão — não no cabeamento.</p>
-</section>
+              <span class="kicker">Validação</span>
+              <h2>Como provar que a instalação funcionou</h2>
+              <div class="code-box">
+                <span class="comment"># Endereços e rotas</span><br>
+                ip -br address<br>
+                ip route<br><br>
+                <span class="comment"># Conectividade com gateway e DC01</span><br>
+                ping -c 3 192.168.10.1<br>
+                ping -c 3 192.168.10.2<br><br>
+                <span class="comment"># Serviços e firewall</span><br>
+                systemctl status ssh --no-pager<br>
+                sudo ufw status verbose<br>
+                hostnamectl
+              </div>
+              <p class="small">Registre as saídas no checklist. No cliente, teste <code>ssh usuario@192.168.10.20</code> e confirme o hostname exibido no prompt.</p>
+            </section>
 
 <section class="slide">
-  <span class="kicker">Troubleshooting</span>
-  <h2>Problemas comuns de roteamento e NAT</h2>
-  <table class="layers-table">
-    <thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>
-    <tbody>
-      <tr><td>Pinga o gateway, mas não a internet</td><td>IP forwarding desligado ou NAT ausente</td><td>Habilitar <code>ip_forward</code> / RRAS e criar a regra de NAT</td></tr>
-      <tr><td><code>Network is unreachable</code></td><td>Sem gateway padrão</td><td>Definir a rota <code>0.0.0.0/0</code> para <code>192.168.10.1</code></td></tr>
-      <tr><td>Rota da filial não funciona</td><td>Próximo salto fora da sub-rede ou máscara errada</td><td>Conferir gateway e máscara da rota</td></tr>
-      <tr><td>Rota some após reiniciar</td><td>Faltou o parâmetro <code>-p</code></td><td>Recriar com <code>-p</code> ou usar script de inicialização</td></tr>
-      <tr><td>Alguns sites abrem, outros não</td><td>MTU ou retorno do NAT incompleto</td><td>Revisar regra de <code>FORWARD</code> de retorno e MTU</td></tr>
-      <tr><td>Funciona no servidor, não no cliente</td><td>Gateway do cliente errado</td><td>Corrigir DHCP/estático e renovar a concessão</td></tr>
-    </tbody>
-  </table>
-  <p class="small" style="margin-top:8px;">Diagnóstico: <code>ping</code> isola camada 3; <code>tracert</code> mostra em que salto o caminho para; <code>curl</code> valida aplicação e DNS.</p>
-</section>
+              <span class="kicker">Troubleshooting</span>
+              <h2>Problemas comuns na instalação</h2>
+              <table class="layers-table">
+                <thead>
+                  <tr><th>Sintoma</th><th>Causa provável</th><th>Solução</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>VM não inicia</td><td>VT-x/AMD-V desabilitada</td><td>Habilitar virtualização na BIOS/UEFI</td></tr>
+                  <tr><td>Sem IP em <code>enp0s3</code></td><td>Adaptador ausente ou rede interna com outro nome</td><td>Conferir <code>rede-nexatech</code> nas configurações da VM</td></tr>
+                  <tr><td><code>netplan apply</code> falha</td><td>Erro de indentação no YAML</td><td>Validar com <code>sudo netplan try</code> e corrigir espaços</td></tr>
+                  <tr><td>Sem internet</td><td>NAT ausente ou DNS inacessível</td><td>Conferir Adaptador 1 e testar <code>ping 1.1.1.1</code></td></tr>
+                  <tr><td>SSH recusado</td><td>Serviço parado ou ufw bloqueando</td><td><code>systemctl status ssh</code> e <code>ufw allow OpenSSH</code></td></tr>
+                </tbody>
+              </table>
+            </section>
 
 <section class="slide">
-  <span class="kicker">Boas práticas e fechamento</span>
-  <h2>Roteamento previsível e seguro</h2>
-  <div class="grid cols-2">
-    <div class="card highlight">
-      <h3>Configuração</h3>
-      <ul>
-        <li>Documente gateway, rotas e interfaces.</li>
-        <li>Use rotas persistentes só quando necessário.</li>
-        <li>Prefira rotas específicas à rota padrão.</li>
-        <li>Mantenha o NAT restrito à saída da LAN.</li>
-      </ul>
-    </div>
-    <div class="card highlight">
-      <h3>Operação</h3>
-      <ul>
-        <li>Teste ping, traceroute e curl a cada mudança.</li>
-        <li>Tire snapshot da VM antes de alterar regras.</li>
-        <li>Registre as regras aplicadas e o horário.</li>
-        <li>Centralize tudo no firewall dedicado.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="next">
-    <span>Próxima aula</span>
-    <strong>Aula 17 - pfSense: instalação e configuração inicial</strong>
-    <p>VM FW01-PFSENSE com WAN em NAT e LAN na <code>rede-nexatech</code>, IP <code>192.168.10.1/24</code> e primeiro acesso web.</p>
-  </div>
-</section>
-
+              <span class="kicker">Fechamento</span>
+              <h2>Boas práticas e próxima aula</h2>
+              <div class="grid cols-3" style="margin-top:10px;">
+                <div class="card"><span class="card-num">01</span><h3>Documente</h3><p>Guarde IPs, partições, versões e prints no portfólio do projeto integrador.</p></div>
+                <div class="card"><span class="card-num">02</span><h3>Padronize</h3><p>Use os mesmos nomes, IPs e hostnames em todas as VMs da equipe.</p></div>
+                <div class="card"><span class="card-num">03</span><h3>Proteja</h3><p>SSH liberado no ufw, root sem login e sistema atualizado antes de seguir.</p></div>
+              </div>
+              <div class="next">
+                <span>Próxima Aula</span>
+                <strong>Aula 21 - Administração e operação do Linux</strong>
+                <p>APT, systemd, journalctl, processos, disco, cron e systemd timers para operar o servidor com rotina.</p>
+              </div>
+            </section>
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

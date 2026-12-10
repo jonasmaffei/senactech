@@ -1,26 +1,26 @@
-# Aula 18 - pfSense: firewall, NAT e liberação de internet
+# Aula 22 - Usuários, grupos e permissões no Linux
 
-**Data sugerida:** 10/12/2026 (quinta-feira)
-**Bloco:** 3 - Redes, Roteamento e Firewall
+**Data sugerida:** 16/12/2026 (quarta-feira)
+**Bloco:** 4 - Linux Server e Segurança
 **Carga:** 3 horas
 
 ---
 
 ## Objetivo
 
-Configurar DHCP, regras de firewall e NAT no pfSense para liberar a navegação da LAN.
+Gerenciar usuários, grupos, permissões e sudo no Ubuntu Server.
 
 ---
 
 ## Situação de aprendizagem
 
-Com o pfSense no lugar, os clientes da rede interna precisam navegar sem expor a LAN.
+O servidor Linux terá vários serviços; é preciso separar contas e limitar acessos.
 
 ## Dor da NexaTech e solução
 
 | Dor | Impacto | Exemplo de solução | Prioridade |
 | :--- | :--- | :--- | :--- |
-| Os clientes precisam navegar sem expor a LAN. | Sem regras de firewall e NAT, a saída para a internet é insegura ou não funciona. | Configurar regras de firewall, NAT e liberação de internet no pfSense. | Essencial |
+| O servidor Linux terá vários serviços e as contas não estão separadas. | Usuários com privilégios demais ampliam o impacto de erros e invasões. | Criar usuários e grupos, aplicar permissões e usar sudo com o menor privilégio. | Essencial |
 
 ---
 
@@ -28,8 +28,8 @@ Com o pfSense no lugar, os clientes da rede interna precisam navegar sem expor a
 
 | Item | O que é |
 | :--- | :--- |
-| [`atividade.md`](atividade.md) | Entrega da aula: Relatório do laboratório com regras, NAT e teste de navegação pelo pfSense. |
-| [`apresentacao_aula18.html`](apresentacao_aula18.html) | Slides de conceito (abra no navegador) |
+| [`atividade.md`](atividade.md) | Entrega da aula: Relatório de contas, grupos e permissões, com testes de sudo. |
+| [`apresentacao_aula22.html`](apresentacao_aula22.html) | Slides de conceito (abra no navegador) |
 | [`laboratorio_virtual/`](laboratorio_virtual/README.md) | Roteiro prático com VirtualBox |
 | `scripts/` | Automação e apoio (a produzir, quando necessário) |
 
@@ -37,28 +37,28 @@ Com o pfSense no lugar, os clientes da rede interna precisam navegar sem expor a
 
 | Tópico |
 | :--- |
-| Regras na interface LAN e política padrão |
-| NAT de saída e aliases |
-| DHCP e DNS no pfSense |
-| Logs e diagnóstico |
-| Bloqueio de tráfego indesejado |
-| Backup da configuração |
+| useradd/adduser, passwd e grupos |
+| chmod simbólico e octal |
+| chown, chgrp e umask |
+| sudo e menor privilégio |
+| /etc/passwd, /etc/group e /etc/shadow |
+| Permissões de dono, grupo e outros |
 
 ### Ferramentas
 
-pfSense, cliente Windows/Ubuntu, navegador, curl
+Ubuntu, useradd, groupadd, chmod, chown, sudo
 
 ---
 
 ## Prática em laboratório
 
-Laboratório de liberação de internet através do pfSense.
+Separação de contas e permissões no servidor Linux.
 
-1. Configurar o DHCP da LAN em 192.168.10.100-200
-2. Criar regra na LAN permitindo web e DNS
-3. Conferir o NAT automático de saída
-4. Testar ping, curl e abrir um site no cliente
-5. Conferir os logs e exportar o backup da configuração
+1. Criar o grupo dev e os usuários devfrontend e devbackend
+2. Ajustar home e permissões de /var/www/html
+3. Testar leitura e escrita com cada usuário
+4. Configurar sudo restrito
+5. Documentar o antes e o depois
 
 > Registre evidências: prints, saídas de comando, configurações e testes. Elas serão exigidas no projeto integrador.
 
@@ -66,25 +66,25 @@ Laboratório de liberação de internet através do pfSense.
 
 ## Atividade
 
-- **Entrega:** Relatório do laboratório com regras, NAT e teste de navegação pelo pfSense.
+- **Entrega:** Relatório de contas, grupos e permissões, com testes de sudo.
 - **Enunciado:** [`atividade.md`](atividade.md)
-- **Pergunta de reflexão:** Se a regra padrão da LAN fosse liberar tudo, quais riscos apareceriam?
+- **Pergunta de reflexão:** Por que conceder sudo total a todos os usuários é um risco?
 
 ---
 
 ## Relação com o projeto
 
-Prova que a LAN navega com controle e evidências.
+Define quem pode fazer o quê no servidor Linux da NexaTech.
 
-**O que fica em aberto:** Integrar o firewall ao restante do ambiente e documentar o acesso remoto seguro.
+**O que fica em aberto:** Habilitar administração remota segura para operar o servidor.
 
-**Impacto de negócio:** Libera a navegação com regras explícitas, logs e possibilidade de auditoria.
+**Impacto de negócio:** Reduz o impacto de erros e de contas comprometidas.
 
 
 ## Próxima aula
 
-**Aula 19 - Serviços web (IIS), acesso remoto e administração.** Publicar serviços web no Windows Server e configurar administração remota segura.
+**Aula 23 - SSH e administração remota.** Habilitar e endurecer o SSH para administrar o servidor Linux remotamente.
 
 ---
 
-> Voltar para o [índice do Bloco 3](../README.md).
+> Voltar para o [índice do Bloco 4](../README.md).

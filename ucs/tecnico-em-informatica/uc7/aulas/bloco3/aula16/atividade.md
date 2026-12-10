@@ -1,6 +1,6 @@
-# Atividade - Aula 16: Roteamento e NAT
+# Atividade - Aula 20: Instalação e configuração inicial do Ubuntu Server
 
-**Entrega:** Configuração de NAT aplicada e teste de internet a partir do cliente.  
+**Entrega:** Checklist de instalação do Ubuntu (APP01 e DB01) com particionamento, rede, SSH e evidências.  
 **Formato:** individual ou em dupla, conforme orientação do docente  
 **Peso sugerido:** atividade do bloco
 
@@ -8,30 +8,30 @@
 
 ## Objetivo
 
-Entender como um servidor ou firewall encaminha pacotes entre redes e aplica NAT para liberar internet.
+Instalar o Ubuntu Server sem interface gráfica nas VMs APP01 e DB01, particionar o disco e configurar rede, SSH e atualizações.
 
 ## Contexto
 
-A rede interna não tem acesso à internet; é preciso configurar o gateway e o NAT antes de instalar o firewall dedicado.
+A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e monitoramento; a instalação precisa nascer documentada e segura.
 
 ## Dor e solução
 
-**Dor:** A rede interna não tem acesso à internet.  
-**Impacto:** Atualizações e serviços externos ficam indisponíveis para os clientes.  
-**Exemplo de solução:** Configurar gateway, roteamento e NAT antes de instalar o firewall dedicado.  
+**Dor:** A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e monitoramento.  
+**Impacto:** Uma instalação sem documentação e sem rede configurada compromete todos os serviços.  
+**Exemplo de solução:** Instalar o Ubuntu Server sem interface gráfica, com particionamento, IP fixo, SSH e atualizações.  
 **Prioridade:** Importante
 
 ## O que deve ser entregue
 
-Configuração de NAT aplicada e teste de internet a partir do cliente.
+Checklist de instalação do Ubuntu (APP01 e DB01) com particionamento, rede, SSH e evidências.
 
 ## Etapas
 
-1. Habilitar ip_forward no Linux ou RRAS no Windows
-2. Configurar NAT de saída na interface WAN
-3. Ajustar o gateway no cliente
-4. Testar internet e registrar as regras
-5. Tirar snapshot da configuração
+1. Criar as VMs com dois adaptadores (NAT e rede interna)
+2. Particionar: EFI 200 MB, / 20 GB ext4, /home 25 GB ext4 e swap
+3. Instalar sem ambiente gráfico
+4. Configurar IP estático 192.168.10.20 no APP01 e 192.168.10.30 no DB01, com hostname
+5. Instalar SSH, atualizar o sistema e configurar o ufw
 
 ## Evidências esperadas
 
@@ -41,7 +41,7 @@ Configuração de NAT aplicada e teste de internet a partir do cliente.
 
 ## Para refletir
 
-Qual a diferença entre dar internet à LAN e expor serviços da LAN para a internet?
+Por que separar /home e usar ext4 pode facilitar a operação do servidor?
 
 ---
 

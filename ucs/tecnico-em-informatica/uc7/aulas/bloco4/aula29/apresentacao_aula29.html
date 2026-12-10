@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aula 29 - Backup, Continuidade e Recuperação de Dados | UC7</title>
+<title>Aula 19 - Serviços Web (IIS), Acesso Remoto e Administração | UC7</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -62,9 +62,9 @@
   h1 { font-size: clamp(1.8rem, 3.8vw, 2.9rem); line-height: 1.1; margin: 0 0 14px; font-weight: 700; }
   h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); margin: 0 0 14px; line-height: 1.15; }
   h3 { font-size: 1.05rem; margin: 0 0 6px; color: var(--text); }
-  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 75ch; }
+  p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; max-width: 78ch; }
   p strong, li strong { color: var(--text); }
-  .lead { font-size: 1.12rem; color: var(--text); max-width: 75ch; }
+  .lead { font-size: 1.12rem; color: var(--text); max-width: 78ch; }
   .muted { color: var(--muted); font-weight: 400; }
   .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .pill {
@@ -84,6 +84,8 @@
   }
   .card h3 { line-height: 1.3; }
   .card p { font-size: .92rem; margin: 0; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .card li { margin-bottom: 4px; }
   .card-num {
     display: inline-block; font-size: .7rem; letter-spacing: .12em;
     color: var(--accent-2); font-weight: 700; margin-bottom: 4px;
@@ -100,61 +102,32 @@
     border-color: rgba(239,68,68,.5);
     background: linear-gradient(180deg, rgba(239,68,68,.12), var(--panel-2));
   }
-  .code-box {
-    background: #060913; border: 1px solid var(--border);
-    border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
-    font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
-    white-space: pre-wrap; line-height: 1.55;
-  }
-  .code-box span.comment { color: #64748b; }
-  .code-box span.green { color: var(--accent-2); }
-  .code-box span.orange { color: var(--accent-3); }
-
-  /* Tabela de Comparação de Camadas */
-  .layers-table {
-    width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: 8px;
-  }
-  .layers-table th, .layers-table td {
-    padding: 8px 12px; border: 1px solid var(--border); text-align: left;
-  }
-  .layers-table th {
-    background: var(--panel-2); color: var(--text); font-weight: 600;
-  }
-  .layers-table tr:nth-child(even) { background: rgba(255,255,255,.02); }
-  .badge {
-    display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: .75rem; font-weight: bold;
-  }
-  .b-app { background: #3b82f6; color: white; }
-  .b-trans { background: #8b5cf6; color: white; }
-  .b-net { background: #10b981; color: white; }
-  .b-link { background: #f59e0b; color: #1e1e1e; }
-  .b-phy { background: #64748b; color: white; }
-
-  /* Diagrama de Encapsulamento */
-  .encap-flow {
-    display: flex; flex-direction: column; gap: 8px; margin: 10px 0;
-  }
-  .encap-step {
-    display: flex; align-items: center; gap: 10px; font-size: .88rem;
-  }
-  .encap-layer {
-    width: 140px; padding: 6px 10px; border-radius: 6px; font-weight: bold; text-align: center;
-  }
-  .encap-pdu {
-    padding: 6px 12px; background: #060913; border: 1px dashed var(--border); border-radius: 6px;
-    font-family: monospace; color: var(--accent-2); flex: 1;
-  }
-
   code {
     font-family: "Cascadia Code", Consolas, monospace; font-size: .88em;
     color: #a5b4fc; background: rgba(99,102,241,.14);
     padding: 1px 5px; border-radius: 4px;
   }
-  .card ul, .card ol {
-    margin: 6px 0 0; padding-left: 18px; color: var(--muted);
-    font-size: .9rem; line-height: 1.5;
+  .code-box {
+    background: #060913; border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px; font-family: "Cascadia Code", Consolas, monospace;
+    font-size: .82rem; color: #a5b4fc; overflow-x: auto; margin-top: 8px;
+    line-height: 1.6;
   }
-  .card li { margin-bottom: 4px; }
+  .code-box code { background: transparent; padding: 0; color: inherit; }
+  .code-box span.comment { color: #64748b; }
+  .code-box span.green { color: var(--accent-2); }
+  .code-box span.orange { color: var(--accent-3); }
+
+  .layers-table {
+    width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: 8px;
+  }
+  .layers-table th, .layers-table td {
+    padding: 7px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top;
+  }
+  .layers-table th { background: var(--panel-2); color: var(--text); font-weight: 600; }
+  .layers-table tr:nth-child(even) { background: rgba(255,255,255,.02); }
+  .layers-table td code { white-space: nowrap; }
+
   .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
   .flow-step {
     background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
@@ -179,7 +152,6 @@
   .next span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
   .next strong { display: block; font-size: 1.15rem; margin: 6px 0 8px; }
   .small { font-size: .82rem; }
-  .layers-table td code { white-space: nowrap; }
 
   #nav {
     position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 60;
@@ -206,260 +178,312 @@
 <body>
 <div id="progress"></div>
 <header id="topbar">
-  <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 29</div>
+  <div class="brand"><span class="dot"></span> UC7 · Redes Locais · Aula 19</div>
   <div id="counter">1 / 12</div>
 </header>
 <main id="deck">
+
 <section class="slide active">
-  <span class="kicker">UC7 · Bloco 4 · Aula 29</span>
-  <h1>Backup, Continuidade e Recuperação</h1>
-  <p class="lead">Garanta que os arquivos compartilhados no DC01 e os dados do Linux sobrevivam a exclusões, falhas e desastres — com restauração testada.</p>
+  <span class="kicker">UC7 · Bloco 3 · Aula 19</span>
+  <h1>Serviços web (IIS) e acesso remoto seguro</h1>
+  <p class="lead">Publique uma intranet no Windows Server, configure HTTPS com certificado de teste e administre a máquina sem expor RDP ou WinRM.</p>
   <div class="meta-row">
     <span class="pill">Carga: 3 horas</span>
-    <span class="pill">DC01 · APP01 · DB01</span>
-    <span class="pill">rsync · tar · mysqldump</span>
-    <span class="pill">RPO e RTO</span>
+    <span class="pill">IIS</span>
+    <span class="pill">HTTPS / TLS</span>
+    <span class="pill">RDP e WinRM</span>
   </div>
   <div class="grid cols-3" style="margin-top:20px;">
-    <div class="card highlight"><span class="card-num">01</span><h3>Copiar com método</h3><p>Aplicar a regra 3-2-1 e definir retenção, destino e frequência.</p></div>
-    <div class="card highlight"><span class="card-num">02</span><h3>Automatizar</h3><p>Agendar a rotina com systemd timer e registrar a execução.</p></div>
-    <div class="card highlight"><span class="card-num">03</span><h3>Restaurar de verdade</h3><p>Simular uma perda e provar que o arquivo e o banco voltam.</p></div>
+    <div class="card highlight"><span class="card-num">01</span><h3>Publicar</h3><p>Intranet simples no IIS com binding e permissões.</p></div>
+    <div class="card highlight"><span class="card-num">02</span><h3>Proteger</h3><p>HTTPS na porta 443 e RDP restrito por firewall.</p></div>
+    <div class="card highlight"><span class="card-num">03</span><h3>Administrar</h3><p>Windows Admin Center ou WinRM com menor privilégio.</p></div>
   </div>
   <p class="hint">Navegue com <span class="kbd">←</span> <span class="kbd">→</span> ou utilize os botões no canto inferior direito.</p>
 </section>
 
 <section class="slide">
-  <span class="kicker">Escopo</span>
-  <h2>O que precisa sobreviver na NexaTech</h2>
-  <p class="lead">Backup não é copiar uma pasta qualquer: é proteger os dados que param o negócio. No laboratório, o escopo cobre Windows e Linux.</p>
-  <table class="layers-table">
-    <thead><tr><th>Origem</th><th>O que proteger</th><th>Por quê</th></tr></thead>
-    <tbody>
-      <tr><td><strong>DC01</strong></td><td>Pastas compartilhadas por setor</td><td>Contratos, documentos fiscais e arquivos de trabalho.</td></tr>
-      <tr><td><strong>APP01</strong></td><td><code>/var/www/nexatech</code> e <code>/etc/apache2</code></td><td>Código da aplicação, VirtualHost e configurações.</td></tr>
-      <tr><td><strong>DB01</strong></td><td>Banco <code>nexatech_app</code></td><td>Dados dos chamados e registros da aplicação.</td></tr>
-      <tr><td><strong>Configurações</strong></td><td><code>/etc</code> relevante e credenciais protegidas</td><td>Permitir reconstruir o servidor sem adivinhar ajustes.</td></tr>
-    </tbody>
-  </table>
-  <div class="note"><strong>Escopo explícito:</strong> documente o que entra e o que não entra no backup. “Fazer backup de tudo” costuma significar “não sei o que estou protegendo”.</div>
-</section>
-
-<section class="slide">
-  <span class="kicker">Estratégia</span>
-  <h2>A regra 3-2-1</h2>
-  <div class="grid cols-3" style="margin-top:14px;">
-    <div class="card highlight"><span class="card-num">3</span><h3>Três cópias</h3><p>O original e mais duas cópias dos dados. Uma única cópia não é backup; é esperança.</p></div>
-    <div class="card highlight"><span class="card-num">2</span><h3>Dois meios</h3><p>Guardar em mídias ou sistemas diferentes, como disco local e armazenamento externo.</p></div>
-    <div class="card highlight"><span class="card-num">1</span><h3>Uma fora</h3><p>Pelo menos uma cópia fora do local principal, para sobreviver a incêndio, roubo ou ransomware.</p></div>
-  </div>
-  <div class="flow">
-    <div class="flow-step"><strong>Original</strong>DC01 / APP01 / DB01</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>Cópia local</strong>Disco de backup no laboratório</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>Cópia externa</strong>Pendrive, NAS ou nuvem</div>
-  </div>
-  <div class="note"><strong>No laboratório:</strong> simule as duas cópias com pastas distintas e registre no plano qual seria o destino externo em produção.</div>
-</section>
-
-<section class="slide">
-  <span class="kicker">Tipos de backup</span>
-  <h2>Completo, incremental e diferencial</h2>
-  <table class="layers-table">
-    <thead><tr><th>Tipo</th><th>Como funciona</th><th>Vantagem</th><th>Cuidado</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Completo</strong></td><td>Copia todos os dados selecionados.</td><td>Restauração simples e rápida.</td><td>Ocupa mais espaço e demora mais.</td></tr>
-      <tr><td><strong>Incremental</strong></td><td>Copia o que mudou desde o último backup, de qualquer tipo.</td><td>Economiza espaço e tempo.</td><td>Restaurar exige o completo e toda a cadeia.</td></tr>
-      <tr><td><strong>Diferencial</strong></td><td>Copia o que mudou desde o último completo.</td><td>Restauração mais simples que a incremental.</td><td>Cresce a cada dia até o próximo completo.</td></tr>
-    </tbody>
-  </table>
-  <div class="note"><strong>Estratégia comum:</strong> um backup completo por semana e incrementais diários, com retenção definida. Teste a restauração de uma cadeia completa, não apenas do último arquivo.</div>
-</section>
-
-<section class="slide">
-  <span class="kicker">Métricas</span>
-  <h2>RPO e RTO: quanto posso perder e quanto posso esperar?</h2>
-  <div class="grid cols-2" style="margin-top:14px;">
-    <div class="card highlight">
-      <h3>RPO — Recovery Point Objective</h3>
-      <p>Quanto de dados a empresa aceita perder, medido em tempo. Se o backup roda a cada 24 horas, o RPO é de até 24 horas.</p>
-      <p class="small" style="margin-top:8px;">Pergunta: “qual a última versão aceitável dos dados?”</p>
+  <span class="kicker">Situação de aprendizagem</span>
+  <h2>Publicar no Windows sem abrir a porta de casa</h2>
+  <p class="lead">A NexaTech quer comparar a publicação web no Windows com o servidor Linux e administrar o servidor sem expor RDP ou HTTP sem proteção.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card danger">
+      <h3>Riscos comuns</h3>
+      <ul>
+        <li>RDP aberto para qualquer origem.</li>
+        <li>Site publicado apenas em HTTP.</li>
+        <li>Permissões amplas demais na pasta do site.</li>
+        <li>Contas administrativas compartilhadas.</li>
+      </ul>
     </div>
     <div class="card highlight">
-      <h3>RTO — Recovery Time Objective</h3>
-      <p>Quanto tempo o serviço pode ficar indisponível até ser restaurado. Um RTO de 4 horas exige um processo de recuperação testado.</p>
-      <p class="small" style="margin-top:8px;">Pergunta: “em quanto tempo precisamos voltar a operar?”</p>
+      <h3>Entrega da aula</h3>
+      <ul>
+        <li>Catálogo de serviços web no IIS.</li>
+        <li>Checklist de acesso remoto seguro.</li>
+        <li>HTTPS validado no cliente.</li>
+        <li>Portas e regras documentadas.</li>
+      </ul>
     </div>
   </div>
-  <div class="note"><strong>Exemplo do laboratório:</strong> backup diário às 02:00 define RPO de até 24 h. Se a restauração testada leva 40 minutos, esse é o RTO medido — e ele precisa ser aceito pelo negócio.</div>
+  <div class="note"><strong>Pergunta da aula:</strong> quais diferenças de operação e segurança existem entre publicar no IIS e no Apache?</div>
 </section>
 
 <section class="slide">
-  <span class="kicker">Cópia de arquivos</span>
-  <h2>Rotina com <code>rsync</code></h2>
-  <div class="code-box">sudo mkdir -p /backup/nexatech /backup/diario
-
-<span class="comment"># Simular primeiro, sem alterar nada</span>
-sudo rsync -avn /var/www/nexatech/ /backup/nexatech/
-
-<span class="comment"># Copiar de verdade, preservando permissões</span>
-sudo rsync -av /var/www/nexatech/ /backup/nexatech/
-
-<span class="comment"># Cópia remota por SSH</span>
-sudo rsync -av -e ssh /var/www/nexatech/ \
-  admin@192.168.10.30:/backup/app01/</div>
-  <div class="grid cols-2" style="margin-top:10px;">
+  <span class="kicker">Fundamentos</span>
+  <h2>O que é o IIS</h2>
+  <p class="lead">O <strong>Internet Information Services</strong> é a função de servidor web do Windows Server. Ele atende HTTP/HTTPS e hospeda sites e aplicações.</p>
+  <div class="grid cols-3" style="margin-top:12px;">
     <div class="card">
-      <h3>A barra no final importa</h3>
-      <p><code>/origem/</code> copia o conteúdo; <code>/origem</code> copia a pasta. Um detalhe que já causou muitos backups vazios.</p>
+      <h3>Servidor web</h3>
+      <p>Escuta nas portas <code>80</code> e <code>443</code> e entrega conteúdo estático ou aplicações dinâmicas.</p>
     </div>
-    <div class="card warning">
-      <h3><code>--delete</code> com cuidado</h3>
-      <p>O parâmetro remove no destino o que não existe na origem. Use com <code>-n</code> antes e só em rotinas bem entendidas.</p>
+    <div class="card">
+      <h3>Plataforma</h3>
+      <p>Integra-se ao Windows, ao Active Directory e à autenticação do sistema operacional.</p>
+    </div>
+    <div class="card">
+      <h3>Gerenciável</h3>
+      <p>Administração pelo <strong>IIS Manager</strong> (<code>inetmgr</code>) e por PowerShell.</p>
     </div>
   </div>
+  <p class="small" style="margin-top:10px;">Comparando com o Linux: o IIS faz o papel do Apache ou Nginx; a lógica de sites e bindings é equivalente.</p>
 </section>
 
 <section class="slide">
-  <span class="kicker">Backup do banco</span>
-  <h2>Dump consistente do MariaDB</h2>
-  <p>Copiar os arquivos do banco com <code>rsync</code> pode gerar um backup inconsistente. Para o MariaDB, use <code>mysqldump</code>:</p>
-  <div class="code-box">sudo mkdir -p /root/backups
-sudo mysqldump -u root nexatech_app \
-  &gt; /root/backups/nexatech_app_$(date +%F).sql
+  <span class="kicker">Estrutura</span>
+  <h2>Sites, bindings e application pools</h2>
+  <table class="layers-table">
+    <thead><tr><th>Conceito</th><th>O que é</th><th>Exemplo no laboratório</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Site</strong></td><td>Unidade de publicação com raiz e nome.</td><td><code>Intranet</code> ou <em>Default Web Site</em></td></tr>
+      <tr><td><strong>Binding</strong></td><td>IP, porta e hostname que o site atende.</td><td><code>http</code> porta <code>80</code>; <code>https</code> porta <code>443</code></td></tr>
+      <tr><td><strong>Application Pool</strong></td><td>Processo isolado que executa a aplicação.</td><td><code>DefaultAppPool</code> ou pool próprio</td></tr>
+      <tr><td><strong>Raiz física</strong></td><td>Pasta com os arquivos publicados.</td><td><code>C:\inetpub\wwwroot</code></td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Boa prática:</strong> um pool por aplicação isola falhas e permite reciclar sem derrubar os outros sites.</div>
+</section>
 
-<span class="comment"># Conferir o arquivo gerado</span>
-ls -lh /root/backups/
-head -20 /root/backups/nexatech_app_*.sql</div>
+<section class="slide">
+  <span class="kicker">Instalação e publicação</span>
+  <h2>Publicando a intranet</h2>
   <div class="grid cols-2" style="margin-top:12px;">
     <div class="card">
-      <h3>Restauração</h3>
-      <div class="code-box" style="margin-top:4px;">sudo mysql -u root nexatech_app \
-  &lt; /root/backups/nexatech_app_2027-02-01.sql</div>
+      <h3>Instalar a função</h3>
+      <ol style="color:var(--muted); line-height:1.65; font-size:.9rem; margin:6px 0 0; padding-left:18px;">
+        <li><strong>Gerenciador do Servidor &rarr; Adicionar Funções</strong>.</li>
+        <li>Marque <strong>Web Server (IIS)</strong>.</li>
+        <li>Inclua <strong>Management Tools</strong>.</li>
+        <li>Conclua e abra <code>inetmgr</code>.</li>
+      </ol>
     </div>
     <div class="card">
-      <h3>Por que funciona</h3>
-      <p>O dump gera comandos SQL que reconstroem a estrutura e os dados. É portátil e pode ser versionado com segurança.</p>
+      <h3>Publicar o conteúdo</h3>
+      <div class="code-box">
+        <span class="comment"># PowerShell: criar a pasta do site</span><br>
+        New-Item -ItemType Directory C:\inetpub\wwwroot\intranet<br><br>
+        <span class="comment"># Copiar o index.html para a pasta</span><br>
+        copy C:\temp\index.html C:\inetpub\wwwroot\intranet\
+      </div>
     </div>
   </div>
+  <p class="small" style="margin-top:8px;">No IIS Manager: <strong>Sites &rarr; Add Website</strong>, nome <code>Intranet</code>, caminho físico e binding HTTP na porta <code>80</code>.</p>
 </section>
 
 <section class="slide">
-  <span class="kicker">Automação</span>
-  <h2>Agendar com systemd timer</h2>
-  <div class="code-box"><span class="comment"># /etc/systemd/system/backup-nexatech.service</span>
-[Unit]
-Description=Backup NexaTech
-
-[Service]
-Type=oneshot
-ExecStart=/usr/local/bin/backup-nexatech.sh</div>
-  <div class="code-box"><span class="comment"># /etc/systemd/system/backup-nexatech.timer</span>
-[Unit]
-Description=Executa o backup diariamente
-
-[Timer]
-OnCalendar=*-*-* 02:00:00
-Persistent=true
-
-[Install]
-WantedBy=timers.target</div>
-  <div class="code-box">sudo systemctl daemon-reload
-sudo systemctl enable --now backup-nexatech.timer
-systemctl list-timers backup-nexatech.timer</div>
-  <p class="small" style="margin-top:8px;">O script deve registrar data, origem, destino e resultado. <code>Persistent=true</code> executa o backup atrasado se a VM estava desligada no horário.</p>
-</section>
-
-<section class="slide">
-  <span class="kicker">Teste de restauração</span>
-  <h2>Simular a perda e recuperar</h2>
-  <div class="flow">
-    <div class="flow-step"><strong>1</strong>Copiar um arquivo de teste</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>2</strong>Apagar o original</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>3</strong>Restaurar do backup</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>4</strong>Comparar conteúdo</div>
-    <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>5</strong>Registrar o tempo</div>
+  <span class="kicker">HTTPS</span>
+  <h2>Certificado de teste e binding 443</h2>
+  <p class="lead">Para o laboratório, um certificado autoassinado é suficiente. Em produção, use um certificado emitido por uma CA confiável.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Criar no IIS Manager</h3>
+      <ol style="color:var(--muted); line-height:1.65; font-size:.9rem; margin:6px 0 0; padding-left:18px;">
+        <li>Selecione o servidor e abra <strong>Server Certificates</strong>.</li>
+        <li>Clique em <strong>Create Self-Signed Certificate</strong>.</li>
+        <li>Dê um nome, como <code>intranet-teste</code>.</li>
+        <li>No site, <strong>Bindings &rarr; Add &rarr; https</strong> porta <code>443</code>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Validar no cliente</h3>
+      <div class="code-box">
+        <span class="comment"># Teste de cabeçalhos</span><br>
+        curl -I http://192.168.10.2<br>
+        curl -k -I https://192.168.10.2<br><br>
+        <span class="comment"># No navegador</span><br>
+        https://192.168.10.2
+      </div>
+    </div>
   </div>
-  <div class="code-box">echo "teste de restauração" | sudo tee /var/www/nexatech/public/teste.txt
-sudo rm /var/www/nexatech/public/teste.txt
-sudo rsync -av /backup/nexatech/teste.txt /var/www/nexatech/public/
-cat /var/www/nexatech/public/teste.txt</div>
-  <div class="note"><strong>Regra de ouro:</strong> se o backup nunca foi restaurado, ele ainda não é um backup confiável. O teste de restauração é a evidência mais importante desta aula.</div>
+  <div class="note"><strong>Aviso esperado:</strong> o navegador alerta que o certificado não é confiável. É normal em certificado autoassinado de laboratório.</div>
 </section>
 
 <section class="slide">
-  <span class="kicker">Prática guiada</span>
-  <h2>Passo a passo do laboratório</h2>
-  <ol style="color:var(--muted); line-height:1.7; font-size:.94rem; margin-top:8px;">
-    <li>Defina o que será copiado: compartilhamentos do <strong>DC01</strong>, <code>/var/www/nexatech</code> e o banco do <strong>DB01</strong>.</li>
-    <li>Crie a rotina com <code>rsync</code> e teste com <code>-n</code> antes de executar.</li>
-    <li>Inclua o dump do MariaDB com <code>mysqldump</code> no script de backup.</li>
-    <li>Agende a execução com um <strong>systemd timer</strong> diário.</li>
-    <li>Simule a exclusão de um arquivo e restaure a versão anterior.</li>
-    <li>Defina RPO/RTO e documente a retenção no plano de continuidade.</li>
-  </ol>
-  <div class="note"><strong>Antes de começar:</strong> confirme as VMs <strong>DC01</strong>, <strong>APP01</strong> e <strong>DB01</strong>, a rede <code>rede-nexatech</code> e o snapshot da aula anterior. Registre o estado inicial.</div>
-  <p class="small" style="margin-top:8px;">O compartilhamento oficial da empresa fica no Windows Server (DC01); a rotina Linux complementa a cópia dos serviços.</p>
+  <span class="kicker">Permissões e logs</span>
+  <h2>Quem lê os arquivos e o que fica registrado</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Permissões</h3>
+      <ul>
+        <li>NTFS + permissões do IIS atuam em conjunto.</li>
+        <li>A identidade do pool precisa de <strong>leitura</strong> na pasta.</li>
+        <li>Evite <code>Everyone</code> com controle total.</li>
+        <li>Separe conteúdo por site e por finalidade.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Logs</h3>
+      <p>Por padrão, ficam em <code>C:\inetpub\logs\LogFiles</code>.</p>
+      <ul>
+        <li>Registram IP, data, método, URL e status.</li>
+        <li>Ajudam a identificar erros <code>403</code> e <code>404</code>.</li>
+        <li>Devem ser monitorados e retidos conforme a política.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top:8px;">Um <code>403 Forbidden</code> costuma indicar permissão; um <code>404</code>, caminho ou arquivo inexistente.</p>
 </section>
 
 <section class="slide">
-  <span class="kicker">Validação e troubleshooting</span>
-  <h2>Conferir se o backup realmente funciona</h2>
-  <table class="layers-table">
-    <thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>
-    <tbody>
-      <tr><td>Backup vazio</td><td>Caminho errado ou barra final no <code>rsync</code></td><td>Conferir origem/destino e testar com <code>-n</code></td></tr>
-      <tr><td>Permissão negada</td><td>Usuário sem acesso ou chave SSH ausente</td><td>Executar com <code>sudo</code> e configurar chave</td></tr>
-      <tr><td>Dump do banco falha</td><td>Credenciais ou nome do banco incorretos</td><td>Testar <code>mysql</code> e conferir <code>SHOW DATABASES;</code></td></tr>
-      <tr><td>Timer não dispara</td><td>Serviço não habilitado ou unidade inválida</td><td><code>systemctl status</code>, <code>daemon-reload</code> e <code>list-timers</code></td></tr>
-      <tr><td>Restaura versão errada</td><td>Arquivo antigo ou cadeia incompleta</td><td>Conferir data e escolher o ponto correto</td></tr>
-      <tr><td>Disco cheio</td><td>Retenção mal definida</td><td>Definir política de retenção e monitorar espaço</td></tr>
-    </tbody>
-  </table>
-  <p class="small" style="margin-top:8px;">Valide com <code>ls -lh</code>, <code>du -sh</code>, <code>systemctl list-timers</code>, <code>journalctl -u backup-nexatech</code> e, principalmente, uma restauração real.</p>
+  <span class="kicker">Acesso remoto</span>
+  <h2>RDP: risco e restrição</h2>
+  <p class="lead">O RDP (<code>3389/TCP</code>) dá controle gráfico do servidor. Exposto à internet, é alvo constante de força bruta.</p>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card danger">
+      <h3>Nunca faça</h3>
+      <ul>
+        <li>Publicar <code>3389</code> direto na WAN.</li>
+        <li>Usar senhas fracas ou contas compartilhadas.</li>
+        <li>Deixar o RDP sem NLA.</li>
+        <li>Liberar para <code>Any</code> sem necessidade.</li>
+      </ul>
+    </div>
+    <div class="card highlight">
+      <h3>Faça assim</h3>
+      <ul>
+        <li>Restringir por firewall ao escopo da LAN.</li>
+        <li>Exigir <strong>Network Level Authentication</strong>.</li>
+        <li>Usar VPN para acesso externo.</li>
+        <li>Registrar e monitorar logons.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="code-box">
+    <span class="comment"># Firewall: permitir RDP somente da rede interna</span><br>
+    New-NetFirewallRule -DisplayName "RDP-LAN" -Direction Inbound `<br>
+    &nbsp;&nbsp;-Protocol TCP -LocalPort 3389 -RemoteAddress 192.168.10.0/24 -Action Allow
+  </div>
 </section>
 
 <section class="slide">
-  <span class="kicker">Boas práticas</span>
-  <h2>Continuidade começa antes do desastre</h2>
+  <span class="kicker">Administração remota</span>
+  <h2>Windows Admin Center e WinRM</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Windows Admin Center</h3>
+      <p>Console web moderno para administrar servidores.</p>
+      <ul>
+        <li>Acesso via navegador, com HTTPS.</li>
+        <li>Gerencia serviços, discos, rede e atualizações.</li>
+        <li>Pode ser publicado atrás de VPN ou rede restrita.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>WinRM / PowerShell Remoting</h3>
+      <p>Administração por linha de comando e scripts.</p>
+      <ul>
+        <li><code>5985/TCP</code> para HTTP e <code>5986/TCP</code> para HTTPS.</li>
+        <li>Habilite com <code>Enable-PSRemoting -Force</code>.</li>
+        <li>Restrinja por firewall e use HTTPS quando possível.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Menor privilégio:</strong> use contas administrativas específicas e grupos restritos. Não compartilhe a conta <code>Administrator</code>.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Laboratório</span>
+  <h2>Passo a passo no Windows Server</h2>
+  <div class="flow">
+    <div class="flow-step"><strong>1</strong>Instalar IIS</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>2</strong>Publicar intranet</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>3</strong>HTTPS 443</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>4</strong>Restringir RDP</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><strong>5</strong>WAC ou WinRM</div>
+  </div>
+  <ul style="color:var(--muted); line-height:1.7; font-size:.94rem; margin-top:6px;">
+    <li>Use as VMs <strong>DC01</strong> (<code>192.168.10.2</code>) e <strong>CLI01/CLI02</strong> na <code>rede-nexatech</code>.</li>
+    <li>Mantenha o snapshot da aula anterior antes de alterar.</li>
+    <li>Publique um <code>index.html</code> simples na intranet.</li>
+    <li>Configure o certificado de teste e o binding <code>https/443</code>.</li>
+    <li>Crie a regra de firewall do RDP limitada à LAN.</li>
+    <li>Documente portas <code>80</code>, <code>443</code>, <code>3389</code>, <code>5985</code>/<code>5986</code>.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <span class="kicker">Testes e troubleshooting</span>
+  <h2>Validando e corrigindo</h2>
+  <div class="grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h3>Testes</h3>
+      <div class="code-box">
+        curl -I http://192.168.10.2<br>
+        curl -k -I https://192.168.10.2<br>
+        Test-NetConnection 192.168.10.2 -Port 443<br>
+        Test-NetConnection 192.168.10.2 -Port 3389<br>
+        Get-Website<br>
+        Get-WebBinding
+      </div>
+    </div>
+    <div class="card">
+      <h3>Falhas comuns</h3>
+      <ul>
+        <li><strong>403:</strong> permissão NTFS ou identidade do pool.</li>
+        <li><strong>404:</strong> caminho físico ou arquivo padrão.</li>
+        <li><strong>Site não abre:</strong> binding, firewall ou serviço W3SVC parado.</li>
+        <li><strong>HTTPS falha:</strong> binding sem certificado.</li>
+        <li><strong>RDP recusado:</strong> regra de firewall ou NLA.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top:8px;">Confira o serviço <code>W3SVC</code> e os logs em <code>C:\inetpub\logs\LogFiles</code>.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker">Boas práticas e fechamento</span>
+  <h2>Serviços publicados com controle</h2>
   <div class="grid cols-2">
     <div class="card highlight">
-      <h3>Política</h3>
+      <h3>Web</h3>
       <ul>
-        <li>Definir escopo, frequência e retenção.</li>
-        <li>Documentar RPO e RTO aceitos pelo negócio.</li>
-        <li>Manter cópias fora do servidor original.</li>
-        <li>Proteger o backup contra ransomware e exclusão.</li>
+        <li>HTTPS obrigatório em produção.</li>
+        <li>Certificado de CA confiável.</li>
+        <li>Permissões mínimas na pasta.</li>
+        <li>Logs monitorados e retidos.</li>
       </ul>
     </div>
     <div class="card highlight">
-      <h3>Operação</h3>
+      <h3>Acesso remoto</h3>
       <ul>
-        <li>Monitorar o resultado de cada execução.</li>
-        <li>Testar restaurações periodicamente.</li>
-        <li>Registrar data, tamanho e tempo de recuperação.</li>
-        <li>Revisar a rotina quando o ambiente mudar.</li>
+        <li>RDP só pela LAN ou VPN.</li>
+        <li>NLA e senhas fortes.</li>
+        <li>WinRM restrito e, se possível, HTTPS.</li>
+        <li>Documentar portas, contas e regras.</li>
       </ul>
-    </div>
-    <div class="card">
-      <h3>Erros comuns</h3>
-      <p>Guardar o backup apenas no mesmo disco, nunca testar a restauração, não incluir o banco, esquecer a retenção ou deixar credenciais expostas no script.</p>
-    </div>
-    <div class="card">
-      <h3>Evidências da aula</h3>
-      <p>Salve o script, o timer, a listagem dos arquivos, o dump SQL, o teste de restauração e a planilha com RPO/RTO e retenção.</p>
     </div>
   </div>
   <div class="next">
     <span>Próxima aula</span>
-    <strong>Aula 30 - Monitoramento, automação e troubleshooting</strong>
-    <p>Monitorar servidores, automatizar rotinas e diagnosticar falhas no ambiente integrado do Bloco 5.</p>
+    <strong>Aula 20 - Instalação e configuração inicial do Ubuntu Server</strong>
+    <p>Instalação sem interface gráfica, particionamento, rede com Netplan, SSH e atualizações.</p>
   </div>
 </section>
+
 </main>
 <nav id="nav" aria-label="Navegação da apresentação">
   <button id="prev" type="button" aria-label="Slide anterior">←</button>

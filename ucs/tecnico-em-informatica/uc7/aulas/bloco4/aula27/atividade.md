@@ -1,6 +1,6 @@
-# Atividade - Aula 27: Banco de dados e integração da aplicação
+# Atividade - Aula 17: pfSense: instalação e configuração inicial
 
-**Entrega:** Aplicação integrada ao banco funcionando nos clientes, com evidências do fluxo completo.  
+**Entrega:** pfSense instalado e acesso à interface web documentado.  
 **Formato:** individual ou em dupla, conforme orientação do docente  
 **Peso sugerido:** atividade do bloco
 
@@ -8,30 +8,30 @@
 
 ## Objetivo
 
-Configurar o servidor de banco de dados e integrar a aplicação PHP ao DB01.
+Instalar o pfSense em uma VM com duas interfaces e configurar o acesso inicial.
 
 ## Contexto
 
-A aplicação está publicada, mas ainda não armazena dados; a NexaTech precisa de um banco dedicado e do fluxo completo funcionando.
+A NexaTech quer um firewall dedicado entre a LAN e a internet, com regras claras e administração centralizada.
 
 ## Dor e solução
 
-**Dor:** A aplicação está publicada, mas ainda não armazena dados.  
-**Impacto:** Sem banco dedicado, a intranet não registra informações e não atende ao negócio.  
-**Exemplo de solução:** Criar o banco MariaDB/MySQL, o usuário da aplicação e a conexão PHP + banco.  
-**Prioridade:** Importante
+**Dor:** A NexaTech não tem um firewall dedicado entre a LAN e a internet.  
+**Impacto:** A rede interna fica exposta e sem regras centralizadas de proteção.  
+**Exemplo de solução:** Instalar o pfSense com WAN/NAT e LAN na rede interna e definir a administração.  
+**Prioridade:** Essencial
 
 ## O que deve ser entregue
 
-Aplicação integrada ao banco funcionando nos clientes, com evidências do fluxo completo.
+pfSense instalado e acesso à interface web documentado.
 
 ## Etapas
 
-1. Executar install-db.sh no DB01
-2. Validar banco, usuário e permissões com check-db.sh
-3. Copiar a senha para o APP01 e executar deploy-app.sh
-4. Executar test-connection.sh e testar o fluxo nos clientes
-5. Registrar backup inicial e documentar a arquitetura
+1. Baixar a ISO e criar a VM FW01
+2. Adaptador 1 em NAT (WAN) e adaptador 2 na rede interna (LAN)
+3. Instalar e definir as interfaces
+4. Configurar o IP da LAN e acessar a interface web
+5. Atualizar o pfSense e tirar snapshot
 
 ## Evidências esperadas
 
@@ -41,7 +41,7 @@ Aplicação integrada ao banco funcionando nos clientes, com evidências do flux
 
 ## Para refletir
 
-O que verificar primeiro quando a aplicação abre, mas não mostra os dados?
+Por que o firewall precisa de duas interfaces e de uma política padrão explícita?
 
 ---
 

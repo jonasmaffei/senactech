@@ -1,33 +1,63 @@
-# Roteiro Prático Passo a Passo — Aula 18: pfSense: Regras de Firewall, NAT e Liberação de Internet
+# Laboratório VirtualBox - Aula 22: Usuários, grupos e permissões no Linux
 
-## 1. Identificação
-- **Tema:** Regras de Firewall e Tradução de Endereços (NAT de Saída)
-- **Console:** Interface Web do pfSense (`http://192.168.10.1`)
+**Ambiente:** VirtualBox (criação manual das VMs)  
+**Base comum:** [`laboratorio_virtual/`](../../../../laboratorio_virtual/README.md)  
+**Entrega da aula:** Relatório de contas, grupos e permissões, com testes de sudo.
 
-## 2. Objetivos
-1. Criar regras de liberação de tráfego (Pass) e bloqueio (Block).
-2. Criar Aliases de rede para simplificar regras de segurança.
-3. Configurar o NAT de saída (Outbound NAT) para prover internet aos clientes da LAN.
-4. Monitorar logs de tráfego em tempo real no painel do pfSense.
+---
 
-## 3. Passo a Passo Detalhado
-1. **Configurar Aliases (Grupos de IPs/Portas):**
-   - Acesse **Firewall &rarr; Aliases &rarr; IP**.
-   - Clique em **+ Add**:
-     - **Name:** `Servidores_Criticos`
-     - **Type:** Host(s)
-     - **IPs:** `192.168.10.2` (DC01), `192.168.10.20` (APP01), `192.168.10.30` (DB01).
-     - Salve e clique em **Apply Changes**.
-2. **Criar Regra de Bloqueio de Ping Externo (ICMP):**
-   - Acesse **Firewall &rarr; Rules &rarr; LAN**.
-   - Clique no botão **Add (Seta para cima - prioridade alta)**:
-     - **Action:** Block
-     - **Protocol:** ICMP
-     - **Destination:** Any
-     - **Description:** `Bloquear ping para a Internet`
-   - Salve e aplique. Tente pingar `8.8.8.8` no cliente e comprove o bloqueio!
-3. **Liberar Navegação Web (HTTP/HTTPS e DNS):**
-   - Crie uma regra permitindo protocolo TCP/UDP nas portas `80, 443, 53`.
-4. **Auditoria de Logs em Tempo Real:**
-   - Acesse **Status &rarr; System Logs &rarr; Firewall**.
-   - Visualize os pacotes verdes (permitidos) e vermelhos (bloqueados) gerados pelo tráfego da rede.
+## Objetivo
+
+Gerenciar usuários, grupos, permissões e sudo no Ubuntu Server.
+
+## VMs desta aula
+
+APP01. Mantenha o snapshot da aula anterior.
+
+## Antes de começar
+
+1. Abra o VirtualBox e confirme que as VMs da UC estão desligadas ou com snapshot.
+2. Verifique se a rede interna `rede-nexatech` existe e está ligada à VM correta.
+3. Registre o estado atual antes de alterar qualquer configuração.
+
+
+## Roteiro
+
+1. Criar o grupo dev e os usuários devfrontend e devbackend
+2. Ajustar home e permissões de /var/www/html
+3. Testar leitura e escrita com cada usuário
+4. Configurar sudo restrito
+5. Documentar o antes e o depois
+
+## Testes e evidências
+
+- Registre prints ou saídas de comando de cada etapa.
+- Anote as decisões de configuração e os valores usados (IPs, nomes, escopos, permissões).
+- Teste o serviço de um cliente ou de outra VM sempre que possível.
+- Atualize o documento do projeto integrador com o que foi feito.
+
+## Comandos úteis
+
+```powershell
+VBoxManage list vms
+VBoxManage list runningvms
+VBoxManage snapshot "NOME_DA_VM" take "baseline-aula22"
+VBoxManage snapshot "NOME_DA_VM" restore "baseline-aula22"
+```
+
+
+## Observações
+
+- Mantenha o snapshot da aula anterior antes de iniciar novas configurações.
+- A rede interna não dá acesso à internet por si só; para isso use NAT/bridge ou o pfSense.
+
+
+## Relação com o projeto
+
+Define quem pode fazer o quê no servidor Linux da NexaTech.
+
+**O que fica em aberto:** Habilitar administração remota segura para operar o servidor.
+
+---
+
+> Consulte também o [guia da aula](../README.md), a [apresentação](../apresentacao_aula22.html) e a [atividade](../atividade.md).

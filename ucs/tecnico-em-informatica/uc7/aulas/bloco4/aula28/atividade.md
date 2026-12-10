@@ -1,6 +1,6 @@
-# Atividade - Aula 28: Segurança em servidores Linux
+# Atividade - Aula 18: pfSense: firewall, NAT e liberação de internet
 
-**Entrega:** Relatório de auditoria de segurança com antes, depois e justificativas.  
+**Entrega:** Relatório do laboratório com regras, NAT e teste de navegação pelo pfSense.  
 **Formato:** individual ou em dupla, conforme orientação do docente  
 **Peso sugerido:** atividade do bloco
 
@@ -8,29 +8,30 @@
 
 ## Objetivo
 
-Aplicar hardening e controles de segurança em servidores Linux e seus serviços de rede.
+Configurar DHCP, regras de firewall e NAT no pfSense para liberar a navegação da LAN.
 
 ## Contexto
 
-A NexaTech sofreu tentativas de acesso SSH e precisa provar à diretoria que o servidor Linux está protegido. A auditoria vai verificar usuários, firewall, atualizações e logs.
+Com o pfSense no lugar, os clientes da rede interna precisam navegar sem expor a LAN.
 
 ## Dor e solução
 
-**Dor:** A NexaTech sofreu tentativas de acesso SSH e precisa provar que o servidor Linux está protegido.  
-**Impacto:** Uma auditoria reprovada expõe a empresa a riscos e perda de credibilidade.  
-**Exemplo de solução:** Aplicar hardening: usuários, firewall, atualizações, SSH e revisão de logs.  
+**Dor:** Os clientes precisam navegar sem expor a LAN.  
+**Impacto:** Sem regras de firewall e NAT, a saída para a internet é insegura ou não funciona.  
+**Exemplo de solução:** Configurar regras de firewall, NAT e liberação de internet no pfSense.  
 **Prioridade:** Essencial
 
 ## O que deve ser entregue
 
-Relatório de auditoria de segurança com antes, depois e justificativas.
+Relatório do laboratório com regras, NAT e teste de navegação pelo pfSense.
 
 ## Etapas
 
-1. Endurecer a configuração do SSH no APP01 e no DB01
-2. Configurar firewall e fail2ban
-3. Auditar usuários, permissões e serviços ativos
-4. Comparar o antes e o depois com evidências
+1. Configurar o DHCP da LAN em 192.168.10.100-200
+2. Criar regra na LAN permitindo web e DNS
+3. Conferir o NAT automático de saída
+4. Testar ping, curl e abrir um site no cliente
+5. Conferir os logs e exportar o backup da configuração
 
 ## Evidências esperadas
 
@@ -40,7 +41,7 @@ Relatório de auditoria de segurança com antes, depois e justificativas.
 
 ## Para refletir
 
-Qual controle de segurança teve maior impacto e como ele poderia ser contornado por erro de configuração?
+Se a regra padrão da LAN fosse liberar tudo, quais riscos apareceriam?
 
 ---
 
