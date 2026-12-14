@@ -100,15 +100,28 @@ Rede interna: `intnet` (`192.168.10.0/24`).
 7. Inicie a VM e conclua a instalação.
 8. Desligue a VM e tire um **snapshot**.
 
-### Particionamento do Ubuntu (APP01 e DB01)
+### Particionamento do APP01
 
-Siga o padrão do laboratório:
+O APP01 usa o **disco inteiro, sem LVM**:
 
-- **EFI:** 200 MB
-- **/:** 9 GB, sistema de arquivos **ext4**
-- **/home:** restante do disco (cerca de 1,8 GB), sistema de arquivos **ext4**
+- **Use an entire disk** com **Set up this disk as an LVM group desmarcado**;
+- a ESP é criada automaticamente em `/boot/efi` (~0,5 a 1 GB, FAT32);
+- a raiz ext4 ocupa o restante do disco (~11 GB) em `/`;
+- **não há `/home` separado**.
+
+### Particionamento do DB01
+
+O DB01 usa **Custom storage layout** com partições manuais:
+
+- **EFI:** cerca de 0,5 a 1 GB, criada automaticamente ao marcar o disco como **boot device**; FAT32
 - **swap:** 1 GB
+- **/:** 8 GB, ext4
+- **/home:** restante do disco (cerca de 2 GB), ext4
 - **Sem ambiente gráfico**
+
+> No Ubuntu Server 24.04.4, o menu **Add GPT Partition** não oferece `fat32` nem `vfat`. Não crie a
+> partição EFI manualmente: marque o disco como boot device e o instalador cria a ESP e a monta em
+> `/boot/efi`.
 
 Rede estática no Ubuntu com **netplan** (exemplo em `/etc/netplan/50-cloud-init.yaml`):
 

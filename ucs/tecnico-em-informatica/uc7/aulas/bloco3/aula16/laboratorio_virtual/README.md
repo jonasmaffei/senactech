@@ -38,7 +38,7 @@
 
 1. Criar a VM no VirtualBox com disco virtual de **12 GB**.
 2. Instalar o Ubuntu Server 24.04 LTS **completo** (não minimizado), sem interface gráfica.
-3. Particionar o disco com EFI, `swap`, `/` e `/home`.
+3. Instalar o **APP01** com disco inteiro sem LVM e o **DB01** com particionamento manual (EFI, `swap`, `/` e `/home`).
 4. Criar o usuário `suporte` com `sudo` e a senha `Senha@2026`.
 5. Instalar o OpenSSH server e configurar a rede estática com Netplan.
 6. Atualizar o sistema, ativar o firewall e criar o snapshot `baseline-uc7`.
@@ -133,7 +133,7 @@ Com a VM `APP01` selecionada, abra **Configurações**:
 
 ---
 
-## 5. Instalar o Ubuntu Server 24.04
+## 5. Instalar o APP01 com disco inteiro (sem LVM)
 
 1. Selecione a VM `APP01` e clique em **Iniciar**.
 2. No menu do GRUB, escolha **Try or install Ubuntu Server**.
@@ -155,94 +155,41 @@ Com a VM `APP01` selecionada, abra **Configurações**:
 7. **Proxy HTTP:** deixe em branco.
 8. **Mirror do apt:** mantenha o padrão ou use um mirror brasileiro, por exemplo
    `http://br.archive.ubuntu.com/ubuntu`.
-9. **Armazenamento:** escolha **Custom storage layout** (particionamento manual).
+9. **Armazenamento:** escolha **Use an entire disk** e **desmarque o LVM** (detalhes abaixo).
 
-### 5.1 Entender como o disco será dividido
+### 5.1 Layout do APP01
 
-O disco da VM tem **12 GB**. O instalador pode mostrar o tamanho como `12.0G`, `11.9G` ou um valor
-próximo: a diferença é apenas arredondamento entre GB e GiB.
+O APP01 usa o **disco inteiro, sem LVM**. O instalador cria automaticamente:
 
-Neste laboratório, o disco será dividido em **quatro partições**:
+| Ordem | Partição | Tamanho | Formato | Montagem |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | EFI (automática) | ~0,5 a 1 GB | FAT32 | `/boot/efi` |
+| 2 | raiz | restante (~11 GB) | ext4 | `/` |
 
-| Partição | Tamanho | Formato | Ponto de montagem | Para que serve |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 | `200 MB` | `fat32` | `/boot/efi` | Inicialização UEFI |
-| 2 | `1 GB` | `swap` | — | Reserva para pressão de memória |
-| 3 | `9 GB` | `ext4` | `/` | Sistema, pacotes e configurações |
-| 4 | restante (~`1,8 GB`) | `ext4` | `/home` | Dados dos usuários |
+- **Não haverá `/home` separado** no APP01.
+- **Não crie partições manualmente** no APP01.
+- Em algumas versões, o instalador pode criar também uma partição `/boot`; isso não é erro.
+  O que não deve existir no APP01 é um `/home` separado.
+- O **DB01** usará o particionamento manual detalhado na **seção 10**.
 
-**Por que esse desenho?**
-
-- `/boot/efi` é obrigatório porque a VM foi criada com **EFI** habilitado. Sem essa partição, o
-  Ubuntu não instala o carregador de inicialização.
-- A `swap` funciona como uma reserva de memória em disco. Com 1024 MB de RAM na VM, 1 GB de swap é
-  suficiente para a prática.
-- `/` recebe o sistema operacional, os pacotes e os serviços das próximas aulas. Os 9 GB comportam
-  a instalação **completa** do Ubuntu Server e as atualizações.
-- `/home` recebe os arquivos dos usuários e fica separado para facilitar backup, reinstalação e
-  aplicação de cotas no futuro.
-
-> Neste laboratório **não** usaremos LVM nem uma partição `/boot` separada. O objetivo é visualizar
-> o particionamento de forma simples em um disco de 12 GB. O esquema com EFI, `swap`, `/` e `/home`
-> já permite praticar a separação de dados sem complicar a instalação.
-
-### 5.2 Criar as partições no instalador
+### 5.2 Passo a passo no instalador (APP01)
 
 Na tela **Storage configuration**:
 
-1. Selecione **Custom storage layout** e pressione **Enter**.
-2. Em **AVAILABLE DEVICES**, selecione o disco da VM. Ele deve aparecer como um disco de
-   aproximadamente **12 GB**, normalmente `VBOX HARDDISK` ou `/dev/sda`.
-3. Confirme que esse é o **disco virtual da VM** e não um disco físico do host. O arquivo do disco
-   no host é o `APP01.vdi`.
-4. Se o disco já tiver partições de uma tentativa anterior, remova-as ou escolha a opção de
-   reformatar. Em uma VM nova, o disco aparece vazio.
-5. Com o disco selecionado, escolha **Add GPT Partition**. Será aberta uma tela com os campos
-   **Size**, **Format**, **Mount** e, em algumas versões, **Name**.
-6. Crie a **partição EFI**:
-   - **Size:** `200M`
-   - **Format:** `fat32`
-   - **Mount:** `/boot/efi`
-   - **Name:** `EFI` (opcional)
-   - Se aparecer a opção de marcar a partição como **boot/ESP**, marque.
-   - Selecione **Create**.
-7. Crie a **partição swap**:
-   - **Size:** `1G`
-   - **Format:** `swap`
-   - **Mount:** deixe **vazio**
-   - **Name:** `swap` (opcional)
-   - Selecione **Create**.
-8. Crie a **partição raiz**:
-   - **Size:** `9G`
-   - **Format:** `ext4`
-   - **Mount:** `/`
-   - **Name:** `root` (opcional)
-   - Selecione **Create**.
-9. Crie a **partição home**:
-   - **Size:** deixe vazio para usar o restante do disco ou digite `max`
-   - **Format:** `ext4`
-   - **Mount:** `/home`
-   - **Name:** `home` (opcional)
-   - Selecione **Create**.
-10. Confira a tabela **File system summary**. Ela deve mostrar, nesta ordem:
-    - `/boot/efi` com cerca de 200 MB em `fat32`;
-    - `swap` com cerca de 1 GB;
-    - `/` com cerca de 9 GB em `ext4`;
-    - `/home` com o espaço restante em `ext4`.
-11. Se o espaço de `/home` não for preenchido automaticamente, volte na partição e use `max` ou o
-    valor restante mostrado pelo instalador (aproximadamente `2,8G`).
-12. Selecione **Done** e depois **Continue**.
-13. Na tela de confirmação de ação destrutiva, escolha **Continue** para confirmar a formatação do
-    disco virtual.
-14. Se o instalador pedir o dispositivo do carregador de inicialização, selecione o disco virtual
-    (`/dev/sda`). Nunca selecione um disco físico do host.
+1. Selecione **Use an entire disk**.
+2. Selecione o disco virtual de **12 GB** (`VBOX HARDDISK` ou `/dev/sda`).
+3. **Desmarque** a opção **Set up this disk as an LVM group**.
+4. Confira o resumo: o instalador deve mostrar a **ESP** em `/boot/efi` e a **raiz ext4** em `/`
+   usando o restante do disco.
+5. Selecione **Done**.
+6. Selecione **Continue**.
+7. Na confirmação de ação destrutiva, selecione **Continue**.
+8. Se o instalador pedir o dispositivo do carregador de inicialização, selecione o disco virtual
+   (`/dev/sda`). Nunca selecione um disco físico do host.
 
-**Cálculo do espaço:** 12 GB equivalem a aproximadamente 12.288 MB. A soma de 200 MB + 1.024 MB +
-9.216 MB deixa cerca de 1.848 MB para `/home`. Se o instalador mostrar o disco como 11,9 GB, use o
-restante para `/home` e registre as medidas reais na ficha.
-
-> **Se faltar espaço:** se o instalador recusar a partição raiz de 9 GB, reduza para `8G` e deixe
-> `/home` com o restante. O importante é manter as quatro partições e registrar a alteração.
+> **Não escolha Custom storage layout no APP01.** O particionamento manual é exclusivo do DB01.
+> Se a tela não mostrar “Use an entire disk”, escolha a opção de usar o disco inteiro e mantenha o
+> LVM desmarcado.
 
 ### 5.3 Configurar usuário e serviços
 
@@ -272,16 +219,14 @@ app01 login: suporte
 Password: Senha@2026
 ```
 
-### 6.1 Conferir o particionamento
+### 6.1 Conferir o particionamento do APP01
 
-Antes de atualizar, confirme que o disco ficou dividido como planejado:
+Antes de atualizar, confirme que o disco ficou com o layout guiado (ESP + raiz):
 
 ```bash
 lsblk -f
 df -hT
-swapon --show
 findmnt /
-findmnt /home
 findmnt /boot/efi
 ```
 
@@ -289,24 +234,21 @@ O resultado esperado é semelhante a este:
 
 | Comando | O que deve mostrar |
 | :--- | :--- |
-| `lsblk -f` | Quatro partições: `vfat` em `/boot/efi`, `swap` em `[SWAP]`, `ext4` em `/` e `ext4` em `/home` |
-| `df -hT` | Sistemas de arquivos `/` e `/home` montados, com os tamanhos próximos de 9 GB e 1,8 GB |
-| `swapon --show` | A partição swap ativa, com cerca de 1 GB |
-| `findmnt /`, `findmnt /home` e `findmnt /boot/efi` | Os três pontos de montagem com o dispositivo correto |
+| `lsblk -f` | ESP em `/boot/efi` e raiz `ext4` em `/`; se houver `/boot` separado, também é aceitável |
+| `df -hT` | Sistema de arquivos `/` montado com cerca de 11 GB |
+| `findmnt /` e `findmnt /boot/efi` | Os dois pontos de montagem com o dispositivo correto |
 
 Exemplo de saída do `lsblk -f`:
 
 ```text
 NAME   FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
 sda
-├─sda1 vfat   FAT32       1A2B-3C4D                             180M     1% /boot/efi
-├─sda2 swap   1           9E8D-7C6B                              [SWAP]
-├─sda3 ext4   1.0         1234abcd-5678-90ef-1234-567890abcdef    7G    12% /
-└─sda4 ext4   1.0         abcdef12-3456-7890-abcd-ef1234567890  1,5G     5% /home
+├─sda1 vfat   FAT32       1A2B-3C4D                             900M     1% /boot/efi
+└─sda2 ext4   1.0         1234abcd-5678-90ef-1234-567890abcdef  9,5G    12% /
 ```
 
-> Se `/home` não aparecer montado, revise o particionamento no instalador. Se a swap não estiver
-> ativa, confira se a partição foi formatada como `swap` e reinicie a VM.
+> No APP01, **não** deve existir `/home` separado: o modo **Use an entire disk** cria apenas a ESP
+> e a raiz. O particionamento com `/home` é feito no **DB01**, na seção 10.
 
 Confira o hostname e atualize o sistema:
 
@@ -475,9 +417,9 @@ VBoxManage snapshot "APP01" list
 
 ---
 
-## 10. Repetir para o DB01
+## 10. Instalar o DB01 com particionamento manual
 
-O processo é o mesmo. Crie a segunda VM com os dados abaixo:
+O DB01 é a segunda VM e usa o **particionamento manual**. As diferenças em relação ao APP01 são:
 
 | Item | APP01 | DB01 |
 | :--- | :--- | :--- |
@@ -485,16 +427,213 @@ O processo é o mesmo. Crie a segunda VM com os dados abaixo:
 | Nome do servidor | `app01` | `db01` |
 | IP interno | `192.168.10.20/24` | `192.168.10.30/24` |
 | Disco virtual | 12 GB | 12 GB |
+| Armazenamento | **Use an entire disk**, sem LVM | **Custom storage layout** |
+| Partições | ESP + raiz ext4 | ESP automática + swap + `/` + `/home` |
 | Usuário | `suporte` | `suporte` |
 | Senha | `Senha@2026` | `Senha@2026` |
 | OpenSSH | instalado | instalado |
 | Snapshot | `baseline-uc7` | `baseline-uc7` |
 
-No Netplan do DB01, troque apenas o endereço:
+### 10.1 Criar a VM DB01 no VirtualBox
+
+Repita a criação da VM da **seção 4**, usando:
+
+| Item | Valor |
+| :--- | :--- |
+| Nome da VM | `DB01` |
+| Sistema | Ubuntu Server 24.04 LTS (64 bits) |
+| RAM | **1024 MB** |
+| vCPU | **1** |
+| Disco | VDI de **12 GB**, alocação dinâmica |
+| Firmware | **EFI habilitado** |
+| Adaptador 1 | **NAT** |
+| Adaptador 2 | **Rede Interna** `intnet` |
+| ISO | Ubuntu Server 24.04.4 |
+
+### 10.2 Layout final do DB01 (12 GB)
+
+> **REGRA DE OURO — Ubuntu Server 24.04.4:** no DB01, a partição EFI **não é criada no menu Add
+> GPT Partition**. Esse menu não oferece `fat32` nem `vfat`. Marque o disco como **boot device** e
+> o instalador cria a ESP automaticamente.
+>
+> **Não crie a EFI manualmente. Não procure fat32/vfat no menu. Não avance sem a ESP em
+> `/boot/efi`.**
+
+Fluxo resumido:
+
+```text
+Custom storage layout
+  → marcar o disco de 12 GB como boot device
+  → ESP criada automaticamente
+  → Add GPT Partition: swap 1G
+  → Add GPT Partition: / 8G
+  → Add GPT Partition: /home com o restante
+  → Done → Continue → confirmar ação destrutiva
+```
+
+| Ordem | Partição | Tamanho | Formato | Montagem |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | EFI (automática) | ~0,5 a 1 GB | FAT32 | `/boot/efi` |
+| 2 | swap | 1 GB | swap | — |
+| 3 | raiz | 8 GB | ext4 | `/` |
+| 4 | home | restante (~2 GB) | ext4 | `/home` |
+
+**Não faça:**
+
+- não tente criar a EFI em **Add GPT Partition**;
+- não escolha `fat32` nem `vfat` no campo **Format** — essas opções não existem no instalador;
+- não use LVM nem `/boot` separado neste laboratório;
+- não avance enquanto a tabela **File system summary** não estiver igual à tabela acima.
+
+### 10.3 Passo a passo no instalador (DB01)
+
+1. Selecione a VM `DB01` e clique em **Iniciar**.
+2. No menu do GRUB, escolha **Try or install Ubuntu Server**.
+3. **Idioma:** `English`; **teclado:** `Portuguese (Brazil)`.
+4. **Tipo de instalação:** **Ubuntu Server** padrão/completo, **não** a minimizada.
+5. **Rede:** deixe o adaptador NAT em DHCP; o IP fixo será configurado depois.
+6. **Proxy:** em branco. **Mirror:** padrão ou `http://br.archive.ubuntu.com/ubuntu`.
+7. Na tela **Storage configuration**, selecione **Custom storage layout** e pressione **Enter**.
+8. Em **AVAILABLE DEVICES**, selecione o disco de **12 GB** (`VBOX HARDDISK` ou `/dev/sda`).
+9. Confirme que é o **disco virtual da VM** (`DB01.vdi`), não um disco físico do host.
+10. Se houver partições de uma tentativa anterior, remova todas ou reformate o disco.
+11. Marque o disco como **boot device**: procure **Use as Boot Device** (ou “usar como dispositivo
+    de boot”). Em algumas versões o primeiro disco já vem marcado; apenas confirme.
+12. Confirme que o instalador criou a **ESP**:
+    - tamanho aproximado: **538 MiB a 1 GB**;
+    - formato: **FAT32** (`vfat`);
+    - montagem: **`/boot/efi`**.
+    > Se a ESP não aparecer, o disco não foi marcado como boot device. Corrija isso antes de
+    > continuar. Se o instalador exibir “No EFI System Partition”, volte ao passo 11.
+13. Selecione o espaço livre restante e crie a **swap** com **Add GPT Partition**:
+    - **Size:** `1G`
+    - **Format:** `swap`
+    - **Mount:** deixe **vazio**
+    - **Name:** `swap` (opcional)
+    - **Create**.
+14. Crie a **raiz** com **Add GPT Partition**:
+    - **Size:** `8G`
+    - **Format:** `ext4`
+    - **Mount:** `/`
+    - **Name:** `root` (opcional)
+    - **Create**.
+15. Crie a **home** com **Add GPT Partition**:
+    - **Size:** deixe vazio ou digite `max` para usar todo o restante
+    - **Format:** `ext4`
+    - **Mount:** `/home`
+    - **Name:** `home` (opcional)
+    - **Create**.
+16. Confira a tabela **File system summary**. Ela deve mostrar exatamente:
+
+    | Ordem | Montagem | Tamanho esperado | Formato |
+    | :---: | :--- | :--- | :--- |
+    | 1 | `/boot/efi` | 0,5 a 1 GB | FAT32 |
+    | 2 | — (swap) | 1 GB | swap |
+    | 3 | `/` | 8 GB | ext4 |
+    | 4 | `/home` | restante (~2 GB) | ext4 |
+
+    Se faltar qualquer uma das quatro linhas, volte e corrija **antes** de continuar.
+
+17. Selecione **Done** e depois **Continue**.
+18. Na confirmação de ação destrutiva, selecione **Continue** para formatar o disco virtual.
+19. Se o instalador pedir o dispositivo do carregador de inicialização, selecione `/dev/sda`.
+20. Continue a instalação.
+
+**Cálculo do espaço:** 12 GB equivalem a aproximadamente 12.288 MB. Com ESP de 1 GB, swap de 1 GB e
+raiz de 8 GB, sobram cerca de 2 GB para `/home`. Se a ESP for criada com 538 MiB, `/home` fica um
+pouco maior. Registre as medidas reais na ficha.
+
+> **Se faltar espaço:** se o instalador recusar a raiz de 8 GB, reduza para `7G` e deixe `/home`
+> com o restante. Mantenha as quatro partições e registre a alteração.
+
+### 10.4 Configurar usuário e serviços do DB01
+
+1. **Seu nome:** `Suporte`
+2. **Nome do servidor:** `db01`
+3. **Nome de usuário:** `suporte`
+4. **Senha:** `Senha@2026`
+5. **Confirmar senha:** `Senha@2026`
+6. **Ubuntu Pro:** **Skip for now**.
+7. **OpenSSH server:** **Install OpenSSH server**.
+8. **Featured Server Snaps:** não marque nenhum snap opcional.
+9. Aguarde a instalação, selecione **Reboot Now** e remova a ISO quando solicitado.
+
+### 10.5 Conferir o particionamento do DB01
+
+Faça login no DB01 (`suporte` / `Senha@2026`) e confira:
+
+```bash
+lsblk -f
+df -hT
+swapon --show
+findmnt /
+findmnt /home
+findmnt /boot/efi
+```
+
+O resultado esperado é semelhante a este:
+
+| Comando | O que deve mostrar |
+| :--- | :--- |
+| `lsblk -f` | Quatro partições: `vfat` em `/boot/efi`, `swap` em `[SWAP]`, `ext4` em `/` e `ext4` em `/home` |
+| `df -hT` | `/` com cerca de 8 GB e `/home` com cerca de 2 GB |
+| `swapon --show` | A partição swap ativa, com cerca de 1 GB |
+| `findmnt /`, `findmnt /home` e `findmnt /boot/efi` | Os três pontos de montagem corretos |
+
+Exemplo de saída do `lsblk -f`:
+
+```text
+NAME   FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+sda
+├─sda1 vfat   FAT32       1A2B-3C4D                             900M     1% /boot/efi
+├─sda2 swap   1           9E8D-7C6B                              [SWAP]
+├─sda3 ext4   1.0         1234abcd-5678-90ef-1234-567890abcdef  6,5G    12% /
+└─sda4 ext4   1.0         abcdef12-3456-7890-abcd-ef1234567890  1,8G     5% /home
+```
+
+> Se `/home` não aparecer montado, revise o particionamento no instalador. Se a swap não estiver
+> ativa, confira se a partição foi formatada como `swap` e reinicie a VM.
+
+### 10.6 Configurar a rede do DB01
+
+Repita a seção 7 no DB01, trocando apenas o endereço e o hostname:
 
 ```yaml
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: true
+    enp0s8:
+      dhcp4: false
       addresses:
         - 192.168.10.30/24
+      nameservers:
+        addresses: [192.168.10.2, 1.1.1.1]
+```
+
+Aplique e teste:
+
+```bash
+sudo chmod 600 /etc/netplan/50-cloud-init.yaml
+sudo netplan generate
+sudo netplan apply
+ip -br a
+ping -c 3 192.168.10.2
+ping -c 3 1.1.1.1
+```
+
+### 10.7 Snapshot do DB01
+
+Desligue a VM e crie o snapshot:
+
+```bash
+sudo poweroff
+```
+
+```powershell
+VBoxManage snapshot "DB01" take "baseline-uc7"
+VBoxManage snapshot "DB01" list
 ```
 
 > Se o host tiver apenas 8 GB de RAM, instale e configure uma VM por vez. Não mantenha APP01 e
@@ -506,16 +645,17 @@ No Netplan do DB01, troque apenas o endereço:
 
 Registre no documento do projeto integrador:
 
-- Print da tela de criação da VM com o disco de **12 GB**.
+- Print da tela de criação das VMs com o disco de **12 GB**.
 - Print das configurações de rede (dois adaptadores: NAT e `intnet`).
-- Print do particionamento com `/boot/efi`, `swap`, `/` e `/home`.
-- Print da tela de perfil com o hostname `app01`.
-- Print do OpenSSH marcado durante a instalação.
-- Saída de `ip -br a`, `ip route`, `lsblk -f`, `df -hT` e `swapon --show`.
-- Saída de `ping` para o DC01 e para `1.1.1.1`.
+- **APP01:** print da opção **Use an entire disk** com o **LVM desmarcado**.
+- **APP01:** saída de `lsblk -f` mostrando apenas `vfat` em `/boot/efi` e `ext4` em `/`.
+- **DB01:** print da tabela **File system summary** com as quatro partições (`/boot/efi`, swap, `/` e `/home`).
+- **DB01:** saída de `lsblk -f`, `df -hT` e `swapon --show` mostrando as quatro partições.
+- Print da tela de perfil com os hostnames `app01` e `db01`.
+- Print do OpenSSH marcado durante as duas instalações.
+- Saída de `ip -br a`, `ip route`, `ping` para o DC01 e `ping 1.1.1.1`.
 - Saída de `sudo ufw status verbose`.
-- Print do snapshot `baseline-uc7` no VirtualBox.
-- Ficha do DB01 com as mesmas evidências e o IP `192.168.10.30`.
+- Print dos snapshots `baseline-uc7` do APP01 e do DB01.
 
 ---
 
@@ -526,6 +666,9 @@ Registre no documento do projeto integrador:
 | A VM não inicia pela ISO | ISO não anexada ou ordem de boot errada | Confira **Armazenamento** e a ordem de boot |
 | Tela preta com EFI | ISO ou modo de firmware incompatível | Confira se a ISO é a de 64 bits; teste desmarcar EFI apenas se necessário |
 | Instalador não encontra o disco | Controlador ou VDI não anexado | Confira **Armazenamento → Controlador SATA/IDE** |
+| APP01 criou LVM | Opção LVM ficou marcada | Refaça a instalação com **Use an entire disk** e LVM desmarcado |
+| DB01 sem ESP ou erro “No EFI System Partition” | Disco não foi marcado como boot device | Volte ao passo 11 da seção 10.3 e marque **Use as Boot Device** |
+| DB01 sem `/home` | Partição não criada com mount `/home` | Recrie com **Add GPT Partition**, ext4 e mount `/home` |
 | Falta espaço durante o `apt` | Snaps opcionais ou cache acumulado | `sudo apt clean`; não instale snaps opcionais; confira `df -h` |
 | `netplan apply` falha | Indentação com TAB ou nomes de interface errados | Use 2 espaços, confira `ip -br a` e rode `sudo netplan --debug apply` |
 | Sem internet na VM | Adaptador NAT desconectado | Confira **Adaptador 1 = NAT** e **Cabo conectado** |
@@ -534,8 +677,8 @@ Registre no documento do projeto integrador:
 | Teclado com teclas trocadas | Layout incorreto no instalador | `sudo dpkg-reconfigure keyboard-configuration` |
 
 > **Se o disco de 12 GB ficar muito apertado** para o seu conjunto de pacotes, aumente o VDI para
-> 16 GB e refaça o particionamento. O importante é manter a instalação **completa**, com
-> `/boot/efi`, `swap`, `/` e `/home`, e registrar as medidas usadas na ficha.
+> 16 GB e repita o modo correspondente: APP01 com disco inteiro sem LVM; DB01 com as quatro
+> partições manuais. Registre as medidas usadas na ficha.
 
 ---
 

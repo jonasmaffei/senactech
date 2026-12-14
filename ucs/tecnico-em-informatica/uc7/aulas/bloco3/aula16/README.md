@@ -38,7 +38,7 @@ A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e banco de da
 | Tópico |
 | :--- |
 | Ubuntu Server 24.04 LTS sem ambiente gráfico |
-| Particionamento EFI, /, /home e swap |
+| Particionamento guiado do APP01 (disco inteiro sem LVM) e manual do DB01 (EFI, /, /home e swap) |
 | Usuários, root e sudo |
 | Rede estática em /etc/netplan/50-cloud-init.yaml |
 | Hostname, SSH e NTP |
@@ -55,9 +55,9 @@ VirtualBox, ISO do Ubuntu, SSH e ufw
 Instalação do Ubuntu Server nas VMs APP01 e DB01.
 
 1. Criar as VMs com 1 vCPU, 1024 MB de RAM e dois adaptadores (NAT e rede interna)
-2. Particionar o disco de 12 GB: EFI 200 MB, / 9 GB ext4, /home com o restante e swap 1 GB (detalhes no roteiro do laboratório)
-3. Instalar sem ambiente gráfico
-4. Criar o usuário `suporte` com `sudo` e a senha `Senha@2026`
+2. Instalar o **APP01** com **Use an entire disk** e **LVM desmarcado** (ESP + raiz ext4, sem `/home` separado)
+3. Instalar o **DB01** com **Custom storage layout**: ESP automática, swap 1 GB, `/` 8 GB e `/home` com o restante (detalhes no roteiro do laboratório)
+4. Criar o usuário `suporte` com `sudo` e a senha `Senha@2026` nas duas VMs
 5. Configurar IP estático 192.168.10.20 no APP01 e 192.168.10.30 no DB01, com hostname
 6. Instalar SSH, atualizar o sistema e configurar o ufw
 

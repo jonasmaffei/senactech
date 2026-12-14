@@ -521,10 +521,12 @@ GPOs aplicadas em OUs específicas e validadas em clientes.
 Instalação do Ubuntu Server nas VMs APP01 e DB01.
 
 1. Criar as VMs com dois adaptadores (NAT e rede interna)
-2. Particionar o disco de 12 GB: EFI 200 MB, / 9 GB ext4, /home com o restante e swap 1 GB
-3. Instalar sem ambiente gráfico
-4. Configurar IP estático 192.168.10.20 no APP01 e 192.168.10.30 no DB01, com hostname
-5. Instalar SSH, atualizar o sistema e configurar o ufw
+2. Instalar o APP01 com **Use an entire disk** e **LVM desmarcado** (ESP + raiz ext4, sem `/home` separado)
+3. Instalar o DB01 com **Custom storage layout**: ESP automática, swap 1 GB, `/` 8 GB e `/home` com o restante
+4. Instalar sem ambiente gráfico
+5. Criar o usuário `suporte` com `sudo` e a senha `Senha@2026`
+6. Configurar IP estático 192.168.10.20 no APP01 e 192.168.10.30 no DB01, com hostname
+7. Instalar SSH, atualizar o sistema e configurar o ufw
 
 **Entrega:** Checklist de instalação do Ubuntu (APP01 e DB01) com particionamento, rede, SSH e evidências.
 
