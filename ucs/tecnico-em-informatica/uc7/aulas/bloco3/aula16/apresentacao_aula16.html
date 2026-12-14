@@ -255,8 +255,8 @@
                   <tr><td><strong>DB01</strong></td><td>Banco de dados e serviços de apoio</td><td>2 GB</td><td>50 GB</td><td><code>192.168.10.30/24</code></td><td><code>db01</code></td></tr>
                 </tbody>
               </table>
-              <div class="note"><strong>Rede interna:</strong> todas as VMs usam o segmento <code>rede-nexatech</code> em <code>192.168.10.0/24</code>, com DNS <code>192.168.10.2</code> (DC01). Para a saída à internet nesta etapa, use o adaptador NAT da VM.</div>
-              <p class="small">Cada VM leva dois adaptadores: <strong>Adaptador 1 — NAT</strong> (internet/atualizações) e <strong>Adaptador 2 — Rede Interna rede-nexatech</strong>.</p>
+              <div class="note"><strong>Rede interna:</strong> todas as VMs usam o segmento <code>intnet</code> em <code>192.168.10.0/24</code>, com DNS <code>192.168.10.2</code> (DC01). Para a saída à internet nesta etapa, use o adaptador NAT da VM.</div>
+              <p class="small">Cada VM leva dois adaptadores: <strong>Adaptador 1 — NAT</strong> (internet/atualizações) e <strong>Adaptador 2 — Rede Interna intnet</strong>.</p>
             </section>
 
 <section class="slide">
@@ -300,7 +300,7 @@
                 </div>
                 <div class="card">
                   <h3>Contas</h3>
-                  <p>Crie o usuário administrativo da equipe no grupo <code>sudo</code>. O usuário <code>root</code> permanece sem login direto.</p>
+                  <p>Crie o usuário <code>suporte</code> no grupo <code>sudo</code>, com a senha <code>Senha@2026</code>. O usuário <code>root</code> permanece sem login direto.</p>
                 </div>
               </div>
               <div class="note"><strong>Snapshot:</strong> ao terminar a instalação e validar a rede, desligue a VM e crie o snapshot <code>baseline-uc7</code> no VirtualBox.</div>
@@ -431,7 +431,7 @@
                 </thead>
                 <tbody>
                   <tr><td>VM não inicia</td><td>VT-x/AMD-V desabilitada</td><td>Habilitar virtualização na BIOS/UEFI</td></tr>
-                  <tr><td>Sem IP em <code>enp0s3</code></td><td>Adaptador ausente ou rede interna com outro nome</td><td>Conferir <code>rede-nexatech</code> nas configurações da VM</td></tr>
+                  <tr><td>Sem IP em <code>enp0s3</code></td><td>Adaptador ausente ou rede interna com outro nome</td><td>Conferir <code>intnet</code> nas configurações da VM</td></tr>
                   <tr><td><code>netplan apply</code> falha</td><td>Erro de indentação no YAML</td><td>Validar com <code>sudo netplan try</code> e corrigir espaços</td></tr>
                   <tr><td>Sem internet</td><td>NAT ausente ou DNS inacessível</td><td>Conferir Adaptador 1 e testar <code>ping 1.1.1.1</code></td></tr>
                   <tr><td>SSH recusado</td><td>Serviço parado ou ufw bloqueando</td><td><code>systemctl status ssh</code> e <code>ufw allow OpenSSH</code></td></tr>

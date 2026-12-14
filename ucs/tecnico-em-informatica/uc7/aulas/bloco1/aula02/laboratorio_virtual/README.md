@@ -22,14 +22,14 @@ Reconhecer o papel dos servidores em uma rede local, os principais tipos de serv
 
 1. Abra o VirtualBox e confirme que as VMs CLI01 e CLI02 da Aula 01 estão disponíveis.
 2. Tenha em mãos a ISO do Windows 10 para criar a terceira VM, a FS01.
-3. Verifique se as três VMs usam a rede interna `rede-nexatech`.
+3. Verifique se as três VMs usam a rede interna `intnet`.
 4. Registre o estado atual antes de alterar qualquer configuração.
 
 
 ## Roteiro
 
 1. Preencher a ficha de dores com as quatro situações da NexaTech e classificar os serviços em essenciais, importantes e opcionais
-2. Criar a VM FS01 com Windows 10 e adicioná-la à rede interna `rede-nexatech`
+2. Criar a VM FS01 com Windows 10 e adicioná-la à rede interna `intnet`
 3. Configurar na FS01 o IP `192.168.10.102` e confirmar os IPs do CLI01 e do CLI02
 4. Na FS01, criar a pasta `C:\Compartilhado` com um arquivo de teste
 5. Compartilhar a pasta via SMB com o nome `nexatech`

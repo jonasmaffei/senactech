@@ -2,7 +2,7 @@
 
 **Entrega:** relatório individual com prints e testes do domínio, do DNS e do DHCP funcionando.  
 **Formato:** individual  
-**Ponto de partida:** VMs `DC01` (Windows Server) e `CLI01` (Windows 10) limpas, na rede interna `rede-nexatech`.
+**Ponto de partida:** VMs `DC01` (Windows Server) e `CLI01` (Windows 10) limpas, na rede interna `intnet`.
 
 > Se o professor já fornecer um snapshot com o Windows Server instalado, comece pela Fase 1. Se o domínio já existir, valide a Fase 2 e siga para as próximas.
 
@@ -33,7 +33,7 @@ A NexaTech precisa colocar a filial novamente no ar depois de uma falha no labor
 | Gateway | `192.168.10.1` |
 | Cliente | `CLI01` — `192.168.10.100/24` |
 | DNS do cliente | `192.168.10.2` |
-| Rede interna | `rede-nexatech` |
+| Rede interna | `intnet` |
 | Senha dos usuários | `Senha@2026` |
 
 ---

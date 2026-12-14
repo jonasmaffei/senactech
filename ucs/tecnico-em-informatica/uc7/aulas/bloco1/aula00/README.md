@@ -125,7 +125,7 @@ comprar vários servidores.
 - Só as VMs conectadas à **mesma rede interna** se enxergam.
 - Não há acesso ao host nem à internet diretamente.
 - Os IPs são definidos manualmente.
-- É o modo usado na rede `rede-nexatech` do laboratório.
+- É o modo usado na rede `intnet` do laboratório.
 - **Uso na UC:** simular a LAN isolada da empresa e o lado LAN do pfSense.
 
 ### Host-only
@@ -149,7 +149,7 @@ comprar vários servidores.
 | Necessidade | Modo |
 | :--- | :--- |
 | Atualizar pacotes e instalar softwares | **NAT** |
-| Simular a LAN da NexaTech | **Rede interna `rede-nexatech`** |
+| Simular a LAN da NexaTech | **Rede interna `intnet`** |
 | Acessar a VM de outro computador | **Bridge** (quando necessário) |
 | Administrar a VM pelo host | **Host-only** |
 | pfSense como roteador/firewall | **NAT na WAN + rede interna na LAN** |
@@ -219,7 +219,7 @@ e as VMs são criadas **manualmente no VirtualBox**, sem Vagrant:
 | **CLI02** | Windows 10: segundo cliente para testes | `192.168.10.101` |
 | **FW01** | pfSense: firewall, NAT e DHCP (a partir da Aula 17) | `192.168.10.1` |
 
-- Rede interna: `rede-nexatech` (`192.168.10.0/24`).
+- Rede interna: `intnet` (`192.168.10.0/24`).
 - Cada VM pode ter **NAT** (internet/atualizações) e **rede interna** (tráfego da UC).
 - O **FW01** pode assumir o papel de gateway e DHCP da LAN para liberar a navegação.
 

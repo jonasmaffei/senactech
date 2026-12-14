@@ -46,7 +46,7 @@ VBoxManage --version
 | CLI02 | Windows 10 | 4 GB | 2 | 40 GB | 192.168.10.101 (ou DHCP) |
 | FW01 | pfSense | 2 GB | 2 | 20 GB | 192.168.10.1 (LAN) |
 
-A rede interna chama-se `rede-nexatech` e usa `192.168.10.0/24`.
+A rede interna usa o nome padrão do VirtualBox (`intnet`) e o segmento `192.168.10.0/24`.
 
 > **Serviços espelhados:** o DC01 mantém o DNS e o DHCP oficiais do domínio. O APP01/DB01 são usados para instalar e comparar as versões Linux de DNS, DHCP e web, que devem ser desativadas ao final da prática para não conflitar com o DC01.
 
@@ -55,12 +55,12 @@ A rede interna chama-se `rede-nexatech` e usa `192.168.10.0/24`.
 Cada VM de servidor/cliente usa dois adaptadores:
 
 1. **NAT** - acesso à internet e atualizações.
-2. **Rede Interna `rede-nexatech`** - tráfego cliente/servidor da UC.
+2. **Rede Interna `intnet`** - tráfego cliente/servidor da UC.
 
 O **FW01 (pfSense)** usa:
 
 1. **NAT** como WAN (lado da internet).
-2. **Rede Interna `rede-nexatech`** como LAN (lado da empresa).
+2. **Rede Interna `intnet`** como LAN (lado da empresa).
 
 > A rede interna, sozinha, não dá internet. Para navegar, use NAT/bridge ou configure o pfSense como gateway e NAT de saída.
 
@@ -85,17 +85,17 @@ O **FW01 (pfSense)** usa:
 4. Crie um **disco virtual** do tipo VDI, alocação dinâmica, com o tamanho indicado.
 5. Em **Configurações > Rede**, adicione:
    - Adaptador 1: **NAT**;
-   - Adaptador 2: **Rede Interna** com nome `rede-nexatech`.
+   - Adaptador 2: **Rede Interna** com o nome padrão `intnet`.
 6. Anexe a ISO em **Configurações > Armazenamento** e inicie a VM.
 7. Instale o sistema operacional.
 8. Configure IP, hostname e DNS.
 9. Desligue a VM e tire um **snapshot baseline**.
 
-> Repita o processo para cada VM. O nome da rede interna deve ser **exatamente** `rede-nexatech` em todas elas.
+> Repita o processo para cada VM. O nome da rede interna deve ser **exatamente** `intnet` em todas elas.
 
 ### Criando a rede interna
 
-No VirtualBox, a rede interna não precisa ser criada antes: ao selecionar **Rede Interna** e digitar `rede-nexatech` no adaptador de cada VM, todas passam a compartilhar o mesmo segmento.
+No VirtualBox, a rede interna não precisa ser criada antes: ao selecionar **Rede Interna** e deixar o nome padrão `intnet` (ou digitar `intnet`) no adaptador de cada VM, todas passam a compartilhar o mesmo segmento.
 
 ### Acesso pelo host
 
@@ -164,7 +164,7 @@ Cada roteiro indica:
 | Sintoma | Causa provável | Solução |
 | :--- | :--- | :--- |
 | VM não inicia | Virtualização desabilitada | Habilitar VT-x/AMD-V na BIOS/UEFI |
-| VMs não se enxergam | Redes internas com nomes diferentes | Conferir se todas usam `rede-nexatech` |
+| VMs não se enxergam | Redes internas com nomes diferentes | Conferir se todas usam `intnet` |
 | Linux sem internet | NAT ausente ou DNS quebrado | Conferir o Adaptador 1 (NAT) e o DNS |
 | Windows muito lento | RAM insuficiente | Fechar programas ou reduzir VMs ligadas |
 | Cliente não recebe IP | DHCP não autorizado ou escopo incorreto | Revisar escopo e autorização no AD |

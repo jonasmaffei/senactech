@@ -271,7 +271,7 @@
                   <tr><td><code>PermitRootLogin</code></td><td><code>no</code></td><td>Impede login direto como root</td></tr>
                   <tr><td><code>PasswordAuthentication</code></td><td><code>no</code></td><td>Exige chave; bloqueia senha</td></tr>
                   <tr><td><code>PubkeyAuthentication</code></td><td><code>yes</code></td><td>Permite autenticação por chave</td></tr>
-                  <tr><td><code>AllowUsers</code></td><td><code>administrador</code></td><td>Só os usuários listados entram</td></tr>
+                  <tr><td><code>AllowUsers</code></td><td><code>suporte</code></td><td>Só os usuários listados entram</td></tr>
                   <tr><td><code>MaxAuthTries</code></td><td><code>3</code></td><td>Limita tentativas por conexão</td></tr>
                   <tr><td><code>X11Forwarding</code></td><td><code>no</code></td><td>Desnecessário em servidor</td></tr>
                 </tbody>
@@ -293,9 +293,9 @@
                 <span class="comment"># Chave privada: ~/.ssh/id_ed25519 (nunca compartilhar)</span><br>
                 <span class="comment"># Chave pública: ~/.ssh/id_ed25519.pub</span><br><br>
                 <span class="comment"># Copiar a pública para o servidor</span><br>
-                ssh-copy-id administrador@192.168.10.20<br><br>
+                ssh-copy-id suporte@192.168.10.20<br><br>
                 <span class="comment"># Testar sem senha</span><br>
-                ssh administrador@192.168.10.20
+                ssh suporte@192.168.10.20
               </div>
               <div class="note"><strong>Permissões:</strong> no servidor, <code>~/.ssh</code> deve ser <code>700</code> e <code>authorized_keys</code> <code>600</code>, senão o sshd recusa a chave.</div>
             </section>
@@ -317,9 +317,9 @@
                 <div class="card">
                   <h3>Diagnóstico da conexão</h3>
                   <div class="code-box">
-                    ssh -v administrador@192.168.10.20<br>
+                    ssh -v suporte@192.168.10.20<br>
                     ssh -o PreferredAuthentications=publickey \<br>
-                    &nbsp;&nbsp;administrador@192.168.10.20
+                    &nbsp;&nbsp;suporte@192.168.10.20
                   </div>
                 </div>
               </div>
@@ -333,15 +333,15 @@
                 <div class="card">
                   <h3>Copiar arquivos</h3>
                   <div class="code-box">
-                    scp backup.tar.gz administrador@192.168.10.20:/home/administrador/<br><br>
-                    scp administrador@192.168.10.20:/var/log/syslog .<br><br>
-                    scp -r site/ administrador@192.168.10.20:/tmp/
+                    scp backup.tar.gz suporte@192.168.10.20:/home/suporte/<br><br>
+                    scp suporte@192.168.10.20:/var/log/syslog .<br><br>
+                    scp -r site/ suporte@192.168.10.20:/tmp/
                   </div>
                 </div>
                 <div class="card">
                   <h3>Sessão persistente</h3>
                   <div class="code-box">
-                    ssh administrador@192.168.10.20<br>
+                    ssh suporte@192.168.10.20<br>
                     tmux new -s operacao<br>
                     <span class="comment"># Ctrl+b, depois d: desconectar</span><br>
                     tmux attach -t operacao
@@ -400,7 +400,7 @@
               </div>
               <div class="code-box">
                 <span class="comment"># Antes de desabilitar a senha, garanta que a chave funciona!</span><br>
-                ssh administrador@192.168.10.20<br>
+                ssh suporte@192.168.10.20<br>
                 sudo sshd -t<br>
                 sudo systemctl restart ssh
               </div>
@@ -411,12 +411,12 @@
               <h2>Testes que comprovam o endurecimento</h2>
               <div class="code-box">
                 <span class="comment"># 1. Chave funciona</span><br>
-                ssh -o BatchMode=yes administrador@192.168.10.20 hostname<br><br>
+                ssh -o BatchMode=yes suporte@192.168.10.20 hostname<br><br>
                 <span class="comment"># 2. Root é recusado</span><br>
                 ssh root@192.168.10.20<br>
                 <span class="comment"># Esperado: Permission denied (publickey)</span><br><br>
                 <span class="comment"># 3. Senha é recusada</span><br>
-                ssh -o PreferredAuthentications=password administrador@192.168.10.20<br><br>
+                ssh -o PreferredAuthentications=password suporte@192.168.10.20<br><br>
                 <span class="comment"># 4. Serviço e política</span><br>
                 sudo sshd -T | grep -E "permitrootlogin|passwordauthentication"
               </div>

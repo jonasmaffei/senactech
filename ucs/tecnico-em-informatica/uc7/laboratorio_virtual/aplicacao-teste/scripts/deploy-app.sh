@@ -13,7 +13,7 @@ DB_HOST="${DB_HOST:-192.168.10.30}"
 DB_PORT="${DB_PORT:-3306}"
 DB_NAME="${DB_NAME:-nexatech_app}"
 DB_USER="${DB_USER:-app_nexatech}"
-DB_PASS="${DB_PASS:-}"
+DB_PASS="${DB_PASS:-Senha@2026}"
 SERVER_NAME="${SERVER_NAME:-app.nexatech.local}"
 APP_ROOT="${APP_ROOT:-/var/www/nexatech}"
 APP_ENV_FILE="${APP_ENV_FILE:-/etc/nexatech/app.env}"
@@ -21,18 +21,8 @@ APP_ENV_FILE="${APP_ENV_FILE:-/etc/nexatech/app.env}"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 APP_SRC="$(cd -- "${SCRIPT_DIR}/../app" && pwd)"
 
-if [[ -z "${DB_PASS}" ]]; then
-    if [[ -t 0 ]]; then
-        read -rsp "Senha do usuario ${DB_USER}: " DB_PASS
-        echo
-    else
-        echo "Defina DB_PASS ou execute de forma interativa." >&2
-        exit 1
-    fi
-fi
-
-if [[ ! "${DB_PASS}" =~ ^[A-Za-z0-9]+$ ]]; then
-    echo "Use uma senha apenas com letras e numeros." >&2
+if [[ ! "${DB_PASS}" =~ ^[A-Za-z0-9@._-]+$ ]]; then
+    echo "Use uma senha com letras, numeros e os caracteres @ . _ -." >&2
     exit 1
 fi
 

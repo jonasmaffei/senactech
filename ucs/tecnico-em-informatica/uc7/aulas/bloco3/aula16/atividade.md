@@ -28,10 +28,11 @@ Checklist de instalação do Ubuntu (APP01 e DB01) com particionamento, rede, SS
 ## Etapas
 
 1. Criar as VMs com dois adaptadores (NAT e rede interna)
-2. Particionar: EFI 200 MB, / 20 GB ext4, /home 25 GB ext4 e swap
+2. Particionar o disco de 14 GB: EFI 200 MB, / 9 GB ext4, /home com o restante e swap 2 GB
 3. Instalar sem ambiente gráfico
-4. Configurar IP estático 192.168.10.20 no APP01 e 192.168.10.30 no DB01, com hostname
-5. Instalar SSH, atualizar o sistema e configurar o ufw
+4. Criar o usuário `suporte` com `sudo` e a senha `Senha@2026`
+5. Configurar IP estático 192.168.10.20 no APP01 e 192.168.10.30 no DB01, com hostname
+6. Instalar SSH, atualizar o sistema e configurar o ufw
 
 ## Evidências esperadas
 

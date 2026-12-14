@@ -194,7 +194,7 @@
     <span class="pill">VM FW01-PFSENSE</span>
   </div>
   <div class="grid cols-3" style="margin-top:20px;">
-    <div class="card highlight"><span class="card-num">01</span><h3>Montar</h3><p>VM com 2 adaptadores: WAN em NAT e LAN na <code>rede-nexatech</code>.</p></div>
+    <div class="card highlight"><span class="card-num">01</span><h3>Montar</h3><p>VM com 2 adaptadores: WAN em NAT e LAN na <code>intnet</code>.</p></div>
     <div class="card highlight"><span class="card-num">02</span><h3>Instalar</h3><p>ISO do pfSense, particionamento e atribuição das interfaces.</p></div>
     <div class="card highlight"><span class="card-num">03</span><h3>Administrar</h3><p>IP <code>192.168.10.1/24</code> e acesso web a partir do cliente.</p></div>
   </div>
@@ -255,7 +255,7 @@
     <thead><tr><th>Adaptador</th><th>Modo no VirtualBox</th><th>Papel</th><th>Endereçamento</th></tr></thead>
     <tbody>
       <tr><td>Adaptador 1</td><td><strong>NAT</strong></td><td>WAN / saída para a internet</td><td>Dinâmico, fornecido pelo VirtualBox</td></tr>
-      <tr><td>Adaptador 2</td><td><strong>Rede Interna</strong> <code>rede-nexatech</code></td><td>LAN / rede da NexaTech</td><td>Fixo <code>192.168.10.1/24</code></td></tr>
+      <tr><td>Adaptador 2</td><td><strong>Rede Interna</strong> <code>intnet</code></td><td>LAN / rede da NexaTech</td><td>Fixo <code>192.168.10.1/24</code></td></tr>
     </tbody>
   </table>
   <div class="grid cols-2" style="margin-top:12px;">
@@ -291,7 +291,7 @@
         <div class="flow-step"><strong>1</strong>Novo &rarr; BSD / FreeBSD 64-bit</div>
         <div class="flow-step"><strong>2</strong>RAM 1024 MB e disco 20 GB</div>
         <div class="flow-step"><strong>3</strong>Adaptador 1 = NAT</div>
-        <div class="flow-step"><strong>4</strong>Adaptador 2 = Rede Interna <code>rede-nexatech</code></div>
+        <div class="flow-step"><strong>4</strong>Adaptador 2 = Rede Interna <code>intnet</code></div>
         <div class="flow-step"><strong>5</strong>Anexar a ISO e iniciar</div>
       </div>
     </div>
@@ -329,7 +329,7 @@
     </div>
     <div class="card warning">
       <h3>Ordem importa</h3>
-      <p>O adaptador 1 (NAT) deve ser a WAN; o adaptador 2 (<code>rede-nexatech</code>) deve ser a LAN.</p>
+      <p>O adaptador 1 (NAT) deve ser a WAN; o adaptador 2 (<code>intnet</code>) deve ser a LAN.</p>
     </div>
   </div>
 </section>
@@ -367,7 +367,7 @@
     <div class="card">
       <h3>No cliente Windows</h3>
       <ol style="color:var(--muted); line-height:1.65; font-size:.9rem; margin:6px 0 0; padding-left:18px;">
-        <li>Ligue a VM <code>CLI-FIN</code> na <code>rede-nexatech</code>.</li>
+        <li>Ligue a VM <code>CLI-FIN</code> na <code>intnet</code>.</li>
         <li>Abra o Edge ou Chrome.</li>
         <li>Acesse <code>http://192.168.10.1</code>.</li>
         <li>Entre com <code>admin</code> / <code>pfsense</code>.</li>
@@ -422,7 +422,7 @@
       <tr><td>Volta para o instalador</td><td>ISO ainda conectada</td><td>Remover a ISO e reiniciar</td></tr>
       <tr><td>Console não lista interface</td><td>Adaptador desabilitado na VM</td><td>Habilitar os 2 adaptadores nas configurações</td></tr>
       <tr><td>WAN e LAN invertidas</td><td>Ordem dos adaptadores trocada</td><td>Reatribuir no Menu 1</td></tr>
-      <tr><td>Não abre <code>192.168.10.1</code></td><td>Cliente em rede errada ou IP não aplicado</td><td>Conferir <code>rede-nexatech</code> e o console (Menu 2)</td></tr>
+      <tr><td>Não abre <code>192.168.10.1</code></td><td>Cliente em rede errada ou IP não aplicado</td><td>Conferir <code>intnet</code> e o console (Menu 2)</td></tr>
       <tr><td>Login recusado</td><td>Senha padrão já alterada</td><td>Usar a senha definida ou resetar pelo console</td></tr>
       <tr><td>Sem internet no pfSense</td><td>Adaptador WAN não está em NAT</td><td>Ajustar o modo do adaptador 1</td></tr>
     </tbody>

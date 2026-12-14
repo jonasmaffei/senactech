@@ -57,7 +57,7 @@ aplicacao-teste/
 ## Pré-requisitos
 
 - `APP01` e `DB01` com Ubuntu Server 24.04 e IPs `192.168.10.20` e `192.168.10.30`.
-- Rede interna `rede-nexatech` configurada.
+- Rede interna `intnet` configurada.
 - Snapshots das VMs antes do deploy.
 - Acesso root/sudo nas duas VMs.
 
@@ -95,21 +95,22 @@ sudo ./scripts/check-db.sh
 
 O resultado esperado é `Resultado: OK` e a lista de permissões do usuário.
 
-> Para definir a senha manualmente:
+> A senha padrão do laboratório é `Senha@2026`. Para usar outra senha:
 > ```bash
-> sudo DB_PASSWORD='SenhaSegura123' ./scripts/install-db.sh
+> sudo DB_PASSWORD='Senha@2026' ./scripts/install-db.sh
 > ```
-> Use apenas letras e números.
+> Use letras, números e os caracteres `@ . _ -`.
 
 ---
 
 ## Passo 2 - Publicar a aplicação no APP01 (Aulas 26 e 27)
 
-No `APP01`, copie a senha do arquivo `/root/nexatech-db-credentials.txt` do `DB01` e rode:
+No `APP01`, use a senha padrão `Senha@2026`. Se você definiu outra senha no DB01, copie-a do
+arquivo `/root/nexatech-db-credentials.txt` e rode:
 
 ```bash
 cd aplicacao-teste
-sudo DB_PASS='senha-gerada-no-db01' ./scripts/deploy-app.sh
+sudo DB_PASS='Senha@2026' ./scripts/deploy-app.sh
 ```
 
 O script:

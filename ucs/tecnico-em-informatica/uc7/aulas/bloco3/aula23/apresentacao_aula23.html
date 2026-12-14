@@ -232,7 +232,7 @@
 <section class="slide">
   <span class="kicker">Arquitetura</span>
   <h2>Separação entre aplicação e banco</h2>
-  <p class="lead">O APP01 executa a lógica e o Apache; o DB01 guarda os dados. A aplicação conversa com o banco pela rede interna <code>rede-nexatech</code>, na porta 3306.</p>
+  <p class="lead">O APP01 executa a lógica e o Apache; o DB01 guarda os dados. A aplicação conversa com o banco pela rede interna <code>intnet</code>, na porta 3306.</p>
   <div class="flow">
     <div class="flow-step"><strong>1 · Cliente</strong>CLI01 acessa <code>http://app.nexatech.local</code>.</div>
     <span class="flow-arrow">→</span>
@@ -320,7 +320,7 @@ ss -tlnp | grep 3306</div>
 CREATE DATABASE nexatech_db;
 
 CREATE USER 'app_user'@'192.168.10.20'
-  IDENTIFIED BY 'BancoSenha@123';
+  IDENTIFIED BY 'Senha@2026';
 
 GRANT ALL PRIVILEGES ON nexatech_db.*
   TO 'app_user'@'192.168.10.20';
@@ -372,7 +372,7 @@ SELECT * FROM funcionarios;</div>
   <h2>Conectar o APP01 ao DB01</h2>
   <p>No APP01, crie <code>/var/www/nexatech/public/dados.php</code> com a conexão apontando para o IP do DB01:</p>
   <div class="code-box">&lt;?php
-$conn = new mysqli("192.168.10.30", "app_user", "BancoSenha@123", "nexatech_db");
+$conn = new mysqli("192.168.10.30", "app_user", "Senha@2026", "nexatech_db");
 if ($conn-&gt;connect_error) {
     die("Falha na conexão: " . $conn-&gt;connect_error);
 }

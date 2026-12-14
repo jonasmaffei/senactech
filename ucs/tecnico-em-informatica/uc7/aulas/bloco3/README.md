@@ -1,6 +1,8 @@
 # Bloco 3 - Linux Server e Segurança
 
 > Aulas 16 a 25 | 30 h | Ubuntu, administração, usuários, SSH, DHCP, DNS, Apache/PHP, banco, segurança e backup
+>
+> **Senha padrão do laboratório:** `Senha@2026` (usuário `suporte`, banco de dados e demais serviços didáticos).
 
 | Aula | Tema | Apresentação | Guia | Atividade |
 | :---: | :--- | :---: | :---: | :---: |

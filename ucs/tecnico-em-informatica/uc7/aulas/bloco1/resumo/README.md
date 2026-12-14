@@ -308,7 +308,7 @@ RAID combina discos para melhorar desempenho e/ou tolerância a falhas.
 | **Bridge** | A VM entra na rede física como se fosse uma máquina real. |
 | **Rede interna** | Isola as VMs em uma LAN virtual; ideal para laboratório de servidores. |
 
-**Conceito importante:** no modo **rede interna**, as VMs só se comunicam se estiverem no **mesmo nome de rede**. O nome padrão do VirtualBox é `intnet`, mas o laboratório pode adotar outro, como `rede-nexatech`.
+**Conceito importante:** no modo **rede interna**, as VMs só se comunicam se estiverem no **mesmo nome de rede**. O laboratório usa o nome padrão do VirtualBox: `intnet`.
 
 ### Snapshots
 

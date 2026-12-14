@@ -29,12 +29,12 @@ Em cada VM:
 3. **Adaptador 1**:
    - marque **Habilitar Placa de Rede**;
    - conecte em **Rede Interna**;
-   - nome: `intnet` (padrão do VirtualBox) **ou** o nome adotado pela turma, como `rede-nexatech`;
+   - nome: `intnet` (padrão do VirtualBox; use o mesmo em todas as VMs);
    - tipo: **Intel PRO/1000 MT Desktop** (ou padrão);
    - marque **Cabo Conectado**.
 4. Repita **exatamente o mesmo nome** na outra VM.
 
-> **Erro clássico:** `DC01` em `intnet` e `CLI01` em `rede-nexatech`. As VMs ficam isoladas, mesmo com IP correto.
+> **Erro clássico:** `DC01` em `intnet` e `CLI01` em `intnet-lab`. As VMs ficam isoladas, mesmo com IP correto.
 
 > **NAT não serve para o domínio:** o adaptador em NAT dá internet, mas não coloca as VMs na mesma LAN. Para AD, use **Rede Interna**. Se precisar de internet, adicione um segundo adaptador em NAT.
 

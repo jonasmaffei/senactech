@@ -191,7 +191,7 @@
     <span class="pill">Abertura · não conta nas 29 aulas</span>
     <span class="pill">Carga: 3 horas</span>
     <span class="pill">VirtualBox</span>
-    <span class="pill">Rede <code>rede-nexatech</code></span>
+    <span class="pill">Rede <code>intnet</code></span>
   </div>
   <div class="grid cols-3" style="margin-top:20px;">
     <div class="card highlight"><span class="card-num">01</span><h3>Contexto</h3><p>Quem conduz a UC e como a experiência de mercado se conecta ao conteúdo.</p></div>
@@ -393,7 +393,7 @@
     <tbody>
       <tr><td><strong>NAT</strong></td><td>Sim</td><td>Com port forwarding</td><td>Não, por padrão</td><td>DHCP do VirtualBox</td></tr>
       <tr><td><strong>Bridge</strong></td><td>Sim</td><td>Sim</td><td>Sim</td><td>DHCP/IP da rede física</td></tr>
-      <tr><td><strong>Interna <code>rede-nexatech</code></strong></td><td>Não</td><td>Não</td><td>Sim</td><td>Manual</td></tr>
+      <tr><td><strong>Interna <code>intnet</code></strong></td><td>Não</td><td>Não</td><td>Sim</td><td>Manual</td></tr>
       <tr><td><strong>Host-only</strong></td><td>Não</td><td>Sim</td><td>Sim</td><td>Manual/DHCP do host</td></tr>
     </tbody>
   </table>
@@ -407,7 +407,7 @@
 <section class="slide">
   <span class="kicker">Aplicando na UC7</span>
   <h2>O laboratório que será montado</h2>
-  <p class="lead">A rede interna chama-se <code>rede-nexatech</code> e usa <code>192.168.10.0/24</code>. Cada VM de servidor ou cliente tem <strong>NAT</strong> para internet e <strong>rede interna</strong> para o tráfego da UC.</p>
+  <p class="lead">A rede interna chama-se <code>intnet</code> e usa <code>192.168.10.0/24</code>. Cada VM de servidor ou cliente tem <strong>NAT</strong> para internet e <strong>rede interna</strong> para o tráfego da UC.</p>
   <table class="layers-table">
     <thead><tr><th>VM</th><th>Papel</th><th>IP interno</th><th>Recursos</th></tr></thead>
     <tbody>
@@ -419,7 +419,7 @@
       <tr><td><strong>FW01</strong></td><td>pfSense: firewall, NAT e DHCP da LAN</td><td><code>192.168.10.1</code></td><td>2 GB · 2 vCPU · 20 GB</td></tr>
     </tbody>
   </table>
-  <div class="note"><strong>Adaptadores:</strong> nos servidores e clientes, Adaptador 1 = NAT e Adaptador 2 = Rede Interna <code>rede-nexatech</code>. No FW01, NAT é a WAN e a rede interna é a LAN.</div>
+  <div class="note"><strong>Adaptadores:</strong> nos servidores e clientes, Adaptador 1 = NAT e Adaptador 2 = Rede Interna <code>intnet</code>. No FW01, NAT é a WAN e a rede interna é a LAN.</div>
 </section>
 
 <section class="slide">
@@ -432,7 +432,7 @@
         <li><strong>VM não inicia:</strong> habilitar VT-x/AMD-V na BIOS/UEFI.</li>
         <li><strong>VM lenta:</strong> reduzir RAM/vCPU ou fechar programas do host.</li>
         <li><strong>Sem internet:</strong> conferir o adaptador NAT.</li>
-        <li><strong>VMs não se enxergam:</strong> usar exatamente <code>rede-nexatech</code> em todas.</li>
+        <li><strong>VMs não se enxergam:</strong> usar exatamente <code>intnet</code> em todas.</li>
         <li><strong>Conflito de IP:</strong> revisar o plano de endereçamento.</li>
         <li><strong>Snapshot não restaura:</strong> desligar a VM e respeitar a ordem dos snapshots.</li>
       </ul>

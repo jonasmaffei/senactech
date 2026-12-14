@@ -74,7 +74,7 @@ Aula 13  DHCP entrega IP, gateway e DNS automaticamente
 | :--- | :--- | :--- |
 | Promoção falha por DNS | DNS do adaptador não aponta para o próprio servidor | Usar `127.0.0.1` ou `192.168.10.2` |
 | Domínio não aparece no ADUC | Promoção não concluída ou reinício pendente | Reiniciar e repetir a validação |
-| Servidor não encontra o domínio | IP errado, adaptador errado ou rede interna diferente | Conferir `ipconfig /all` e a rede `rede-nexatech` |
+| Servidor não encontra o domínio | IP errado, adaptador errado ou rede interna diferente | Conferir `ipconfig /all` e a rede `intnet` |
 
 ---
 

@@ -452,7 +452,7 @@
       <tr><td>“O nome já existe na rede”</td><td>Conta de computador antiga com o mesmo nome</td><td>Remover a conta órfã no AD ou renomear a estação.</td></tr>
       <tr><td>Erro de horário/Kerberos</td><td>Relógio do cliente muito diferente do DC01</td><td>Sincronizar com <code>w32tm /resync</code> e conferir o fuso.</td></tr>
       <tr><td>Login cai em conta local</td><td>Usuário digitado sem o domínio</td><td>Usar <em>Outro usuário</em> e <code>NEXATECH\usuario</code>.</td></tr>
-      <tr><td><code>nltest</code> falha no canal seguro</td><td>Estação fora da rede ou conta de máquina inválida</td><td>Conferir <code>rede-nexatech</code> e reingressar a estação.</td></tr>
+      <tr><td><code>nltest</code> falha no canal seguro</td><td>Estação fora da rede ou conta de máquina inválida</td><td>Conferir <code>intnet</code> e reingressar a estação.</td></tr>
     </tbody>
   </table>
   <div class="note"><strong>Diagnóstico rápido:</strong> <code>nltest /dsgetdc:nexatech.local</code> mostra qual DC o cliente encontrou; <code>gpresult /r</code> confirma se políticas do domínio já estão sendo aplicadas.</div>

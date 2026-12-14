@@ -64,7 +64,7 @@ A26 Roteamento e NAT -> A27 pfSense: instalação e configuração inicial -> A2
 
 ### Aula 07 - Planejamento, laboratório e plano diretor da rede
 * **Dor e solução:** A direção quer previsibilidade, mas não há cronograma, riscos nem critérios de aceite. Impacto: A implantação vira improviso e não há como provar que a rede atende aos requisitos. Solução: Montar o Plano Diretor da Rede com cronograma, riscos, topologia, IPs e critérios de aceite. Prioridade: Importante.
-* **Conceito/fundamento:** Requisitos, escopo, cronograma e marcos; Licenciamento Windows Server, CALs e software livre; Riscos, plano de reversão e critérios de aceite; Rede interna rede-nexatech e IPs estáticos.
+* **Conceito/fundamento:** Requisitos, escopo, cronograma e marcos; Licenciamento Windows Server, CALs e software livre; Riscos, plano de reversão e critérios de aceite; Rede interna intnet e IPs estáticos.
 * **O que se aprende:** Consolidar o plano de instalação e o plano diretor da rede, com a base do laboratório VirtualBox validada.
 * **Problema em aberto:** Com a rede planejada e o laboratório pronto, o próximo passo é instalar o Windows Server.
 * **Impacto de negócio:** Planejamento reduz paradas, retrabalho e gastos não previstos.

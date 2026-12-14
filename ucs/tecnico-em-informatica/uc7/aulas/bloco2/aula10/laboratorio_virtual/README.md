@@ -2,7 +2,7 @@
 
 ## 1. Identificação
 - **Tema:** Ingresso de Clientes e Autenticação de Domínio
-- **Ambiente:** Oracle VM VirtualBox (Rede Interna `rede-nexatech`)
+- **Ambiente:** Oracle VM VirtualBox (Rede Interna `intnet`)
 - **VMs:**
   - Servidor: `DC01` (`192.168.10.2`) com domínio `nexatech.local` ativo.
   - Clientes: `CLI-FIN`, `CLI-GER`, `CLI-SEC` (Windows 10/11).

@@ -3,7 +3,7 @@
 ## 1. Identificação
 - **Tema:** Firewall e Roteador de Borda com pfSense (FreeBSD)
 - **VM Utilizada:** `FW01-PFSENSE`
-- **Interfaces:** WAN (Placa em Modo NAT) e LAN (Rede Interna `rede-nexatech`)
+- **Interfaces:** WAN (Placa em Modo NAT) e LAN (Rede Interna `intnet`)
 
 ## 2. Objetivos
 1. Criar a VM do pfSense no VirtualBox com 2 adaptadores de rede.
@@ -22,7 +22,7 @@
    - **Disco:** 20 GB (Dinamicamente alocado)
 2. Antes de ligar, entre em **Configurações &rarr; Rede**:
    - **Adaptador 1:** Habilitado &rarr; Conectado a: **NAT** (Esta será a WAN / Internet).
-   - **Adaptador 2:** Habilitado &rarr; Conectado a: **Rede Interna** &rarr; Nome: `rede-nexatech` (Esta será a LAN).
+   - **Adaptador 2:** Habilitado &rarr; Conectado a: **Rede Interna** &rarr; Nome: `intnet` (Esta será a LAN).
 3. Em **Armazenamento**, anexe a ISO do pfSense na controladora IDE/SATA.
 
 ### Parte B — Instalação do pfSense
@@ -52,7 +52,7 @@
 3. O console exibirá: `LAN -> 192.168.10.1`.
 
 ### Parte D — Primeiro Acesso Web (Pelo Cliente Windows)
-1. Ligue a VM cliente `CLI-FIN` conectada na `rede-nexatech`.
+1. Ligue a VM cliente `CLI-FIN` conectada na `intnet`.
 2. Abra o navegador (Edge ou Chrome) e acesse:
    ```text
    http://192.168.10.1

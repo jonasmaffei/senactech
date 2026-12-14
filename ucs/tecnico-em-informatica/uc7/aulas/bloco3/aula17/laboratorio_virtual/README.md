@@ -17,7 +17,7 @@ APP01.
 ## Antes de começar
 
 1. Abra o VirtualBox e confirme que as VMs da UC estão desligadas ou com snapshot.
-2. Verifique se a rede interna `rede-nexatech` existe e está ligada à VM correta.
+2. Verifique se a rede interna `intnet` existe e está ligada à VM correta.
 3. Registre o estado atual antes de alterar qualquer configuração.
 
 
@@ -25,9 +25,14 @@ APP01.
 
 1. Configurar os repositórios e atualizar o sistema com APT
 2. Criar um serviço systemd simples
-3. Agendar um backup com systemd timer
-4. Analisar logs e identificar um erro
-5. Verificar uso de disco e permissões de arquivos
+3. Agendar rotinas com cron (backup, limpeza e relatório de disco)
+4. Criar o equivalente de backup com systemd timer
+5. Analisar logs e identificar um erro
+6. Verificar uso de disco e permissões de arquivos
+7. Registrar as rotinas e evidências no runbook
+
+> O detalhamento dos comandos, os desafios de cron e o modelo de runbook estão na
+> [atividade da aula](../atividade.md).
 
 ## Testes e evidências
 
@@ -38,11 +43,22 @@ APP01.
 
 ## Comandos úteis
 
+No host:
+
 ```powershell
-VBoxManage list vms
 VBoxManage list runningvms
-VBoxManage snapshot "NOME_DA_VM" take "baseline-aula17"
-VBoxManage snapshot "NOME_DA_VM" restore "baseline-aula17"
+VBoxManage snapshot "APP01" take "baseline-aula17"
+```
+
+No Ubuntu Server:
+
+```bash
+sudo apt update && sudo apt upgrade -y
+systemctl list-units --failed
+systemctl list-timers --all
+sudo journalctl -b -p err --no-pager
+df -h
+sudo crontab -l
 ```
 
 

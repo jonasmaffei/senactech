@@ -191,7 +191,7 @@
     <span class="pill">Carga: 3 horas</span>
     <span class="pill">VirtualBox 7+</span>
     <span class="pill">DC01 · APP01 · DB01</span>
-    <span class="pill">Rede <code>rede-nexatech</code></span>
+    <span class="pill">Rede <code>intnet</code></span>
   </div>
   <div class="grid cols-3" style="margin-top:20px;">
     <div class="card highlight"><span class="card-num">01</span><h3>Criar</h3><p>Três VMs de servidor com nome, papel e recursos padronizados.</p></div>
@@ -274,7 +274,7 @@
     </div>
     <div class="card highlight">
       <h3>Adaptador 2 — Rede Interna</h3>
-      <p>Nome exato <code>rede-nexatech</code> em todas as VMs. É o segmento <code>192.168.10.0/24</code> que simula a LAN da empresa.</p>
+      <p>Nome exato <code>intnet</code> em todas as VMs. É o segmento <code>192.168.10.0/24</code> que simula a LAN da empresa.</p>
     </div>
   </div>
   <table class="layers-table">
@@ -330,7 +330,7 @@
     <thead><tr><th>Adaptador</th><th>Modo</th><th>Nome</th><th>Função</th></tr></thead>
     <tbody>
       <tr><td>Adaptador 1</td><td>NAT</td><td>—</td><td>Internet e atualizações.</td></tr>
-      <tr><td>Adaptador 2</td><td>Rede Interna</td><td><code>rede-nexatech</code></td><td>Comunicação cliente/servidor da UC.</td></tr>
+      <tr><td>Adaptador 2</td><td>Rede Interna</td><td><code>intnet</code></td><td>Comunicação cliente/servidor da UC.</td></tr>
     </tbody>
   </table>
   <div class="code-box">
@@ -340,7 +340,7 @@
     <span class="comment"># A rede interna não precisa ser criada antes:</span><br>
     <span class="comment"># basta digitar o mesmo nome em todas as VMs.</span>
   </div>
-  <div class="note"><strong>Erro clássico:</strong> nomes diferentes, como <code>rede-nexatech</code> e <code>rede-nexatech </code> (com espaço), criam segmentos separados. As VMs não se enxergam.</div>
+  <div class="note"><strong>Erro clássico:</strong> nomes diferentes, como <code>intnet</code> e <code>intnet-lab</code>, criam segmentos separados. As VMs não se enxergam.</div>
 </section>
 
 <section class="slide">
@@ -421,7 +421,7 @@
     <thead><tr><th>Sintoma</th><th>Causa provável</th><th>Solução</th></tr></thead>
     <tbody>
       <tr><td>VM não inicia</td><td>Virtualização desabilitada</td><td>Habilitar VT-x/AMD-V na BIOS/UEFI.</td></tr>
-      <tr><td>VMs não se enxergam</td><td>Redes internas com nomes diferentes</td><td>Conferir <code>rede-nexatech</code> em todas as VMs.</td></tr>
+      <tr><td>VMs não se enxergam</td><td>Redes internas com nomes diferentes</td><td>Conferir <code>intnet</code> em todas as VMs.</td></tr>
       <tr><td>Linux sem internet</td><td>NAT ausente ou DNS quebrado</td><td>Conferir o Adaptador 1 em modo NAT e o DNS.</td></tr>
       <tr><td>Windows muito lento</td><td>RAM insuficiente no host</td><td>Fechar programas ou reduzir VMs ligadas.</td></tr>
       <tr><td>Disco virtual cheio</td><td>Alocação dinâmica cresceu demais</td><td>Limpar arquivos ou ampliar o VDI com a VM desligada.</td></tr>

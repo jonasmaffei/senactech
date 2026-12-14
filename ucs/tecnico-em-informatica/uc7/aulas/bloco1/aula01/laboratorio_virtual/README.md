@@ -24,7 +24,7 @@ Compreender o modelo TCP/IP e o endereçamento IPv4, criando duas VMs Windows 10
 ## Roteiro
 
 1. Criar as VMs CLI01 e CLI02 com Windows 10
-2. Adicionar as duas VMs à rede interna rede-nexatech
+2. Adicionar as duas VMs à rede interna intnet
 3. Configurar IPs diferentes na mesma rede: 192.168.10.100 e 192.168.10.101
 4. Testar ping entre as duas VMs nos dois sentidos
 5. Registrar prints do ipconfig e do ping
@@ -58,7 +58,7 @@ ping 192.168.10.100
 
 ## Observações
 
-- As duas VMs precisam usar **exatamente o mesmo nome de rede interna** (`rede-nexatech`).
+- As duas VMs precisam usar **exatamente o mesmo nome de rede interna** (`intnet`).
 - Se o ping falhar, confira o adaptador de rede, o IP/máscara e o firewall do Windows.
 - A rede interna não dá acesso à internet por si só. Para atualizações, adicione um segundo adaptador NAT; o teste de comunicação deve ser feito pela rede interna.
 

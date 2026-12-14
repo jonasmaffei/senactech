@@ -28,7 +28,7 @@ Ficha das VMs CLI01 e CLI02 com IPs, máscara, rede e evidências do teste de pi
 ## Etapas
 
 1. Criar as VMs CLI01 e CLI02 com Windows 10
-2. Adicionar as duas VMs à rede interna rede-nexatech
+2. Adicionar as duas VMs à rede interna intnet
 3. Configurar IPs diferentes na mesma rede: 192.168.10.100 e 192.168.10.101
 4. Testar ping entre as duas VMs nos dois sentidos
 5. Registrar prints do ipconfig e do ping

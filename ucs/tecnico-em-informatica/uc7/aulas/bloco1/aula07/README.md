@@ -40,7 +40,7 @@ A direção quer previsibilidade: cronograma, riscos, critérios de aceite e um 
 | Requisitos, escopo, cronograma e marcos |
 | Licenciamento Windows Server, CALs e software livre |
 | Riscos, plano de reversão e critérios de aceite |
-| Rede interna rede-nexatech e IPs estáticos |
+| Rede interna intnet e IPs estáticos |
 | Snapshots e linha de base do laboratório |
 | Documentação: topologia, inventário e runbooks |
 

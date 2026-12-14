@@ -57,7 +57,7 @@ A NexaTech abriu uma filial e precisa concluir a infraestrutura local. O domíni
 - **NetBIOS:** `NEXATECH`
 - **Gateway:** `192.168.10.1`
 - **Máscara:** `255.255.255.0`
-- **Rede interna do VirtualBox:** `rede-nexatech`
+- **Rede interna do VirtualBox:** `intnet`
 - **Senha de laboratório:** `Senha@2026`
 
 ### Estrutura esperada ao final
@@ -157,7 +157,7 @@ echo %USERDOMAIN%
 **Print 2:** IPv4 do `CLI02` com DNS `192.168.10.2` e a saída de `nslookup nexatech.local`.  
 **Print 3:** mensagem de boas-vindas ao domínio e `whoami /fqdn` mostrando `nexatech.local`.
 
-> Se aparecer "domínio não encontrado", verifique primeiro o **DNS preferencial** e a rede `rede-nexatech`. Não tente ingresar com DNS público.
+> Se aparecer "domínio não encontrado", verifique primeiro o **DNS preferencial** e a rede `intnet`. Não tente ingresar com DNS público.
 
 ---
 
@@ -462,7 +462,7 @@ Responda em até 5 linhas cada:
 
 | Sintoma | Verificação | Correção |
 | :--- | :--- | :--- |
-| "Domínio não encontrado" | DNS do cliente e rede `rede-nexatech` | Configurar DNS `192.168.10.2` e conferir a rede interna |
+| "Domínio não encontrado" | DNS do cliente e rede `intnet` | Configurar DNS `192.168.10.2` e conferir a rede interna |
 | Login de domínio recusado | Senha, conta habilitada, data/hora | Corrigir senha, habilitar conta e sincronizar `w32tm /resync` |
 | Zona reversa não cria | Nome da zona e permissões no DNS | Usar `10.168.192.in-addr.arpa` e conta administrador |
 | PTR não aparece | Registro dinâmico ou criação manual | Criar PTR manualmente para `192.168.10.2` |
@@ -488,7 +488,7 @@ Responda em até 5 linhas cada:
 | Funções | AD DS, DNS, DHCP e FSRM instaladas |
 | `CLI01` | Windows 10, IP `192.168.10.100`, DNS `192.168.10.2`, **já ingressado** no domínio |
 | `CLI02` | Windows 10, IP `192.168.10.101`, DNS `8.8.8.8`, **fora do domínio** |
-| Rede | As duas VMs na rede interna `rede-nexatech` |
+| Rede | As duas VMs na rede interna `intnet` |
 | DNS | Sem zona reversa e sem CNAME `intranet` |
 | DHCP | Função instalada, servidor **não autorizado** e **sem escopo** |
 | Arquivos | Sem pasta `Comercial`, sem share, sem cota e sem triagem |
@@ -610,7 +610,7 @@ Em vez de uma base limpa, o professor pode plantar falhas e pedir que o aluno **
 - [ ] `DC01` com domínio, DNS, DHCP e FSRM instalados;
 - [ ] `CLI01` ingressado; `CLI02` fora do domínio com DNS `8.8.8.8`;
 - [ ] Sem zona reversa, sem CNAME, sem escopo DHCP, sem share e sem GPO;
-- [ ] Rede `rede-nexatech` configurada nas duas VMs;
+- [ ] Rede `intnet` configurada nas duas VMs;
 - [ ] Horário sincronizado;
 - [ ] MAC fictício da impressora disponível;
 - [ ] Arquivo `teste.mp3` de apoio disponível;

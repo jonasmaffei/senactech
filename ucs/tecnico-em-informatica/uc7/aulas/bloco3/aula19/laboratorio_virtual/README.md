@@ -22,7 +22,7 @@
 3. (Opcional) Digite uma passphrase para proteger a chave.
 4. Envie a chave pública para o servidor Ubuntu:
    ```powershell
-   type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh administrador@192.168.10.20 "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys"
+   type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh suporte@192.168.10.20 "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys"
    ```
 
 ### Parte B — Blindagem do Arquivo <code>sshd_config</code> (No Servidor Linux)
@@ -49,6 +49,6 @@
 ### Parte C — Teste de Acesso
 No cliente Windows, conecte-se com:
 ```powershell
-ssh administrador@192.168.10.20
+ssh suporte@192.168.10.20
 ```
 *Resultado esperado:* O terminal abre diretamente autenticado pela chave criptográfica, sem pedir senha!

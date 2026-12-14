@@ -39,7 +39,7 @@ Servidor de arquivos básico em funcionamento: pasta compartilhada na FS01 (via 
 
 1. Preencher a ficha com as quatro dores da NexaTech, o impacto de cada uma e a solução proposta
 2. Classificar os serviços nas três prioridades, justificando cada escolha pelo impacto no negócio
-3. Criar a VM FS01 com Windows 10 e adicioná-la à rede interna `rede-nexatech`
+3. Criar a VM FS01 com Windows 10 e adicioná-la à rede interna `intnet`
 4. Configurar na FS01 o IP `192.168.10.102` e confirmar os IPs do CLI01 e do CLI02
 5. Na FS01, criar a pasta `C:\Compartilhado` com um arquivo de teste
 6. Compartilhar a pasta via SMB com o nome `nexatech`

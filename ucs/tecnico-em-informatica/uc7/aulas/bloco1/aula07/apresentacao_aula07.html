@@ -190,7 +190,7 @@
   <div class="meta-row">
     <span class="pill">Carga: 3 horas</span>
     <span class="pill">Plano Diretor da Rede</span>
-    <span class="pill">Rede <code>rede-nexatech</code></span>
+    <span class="pill">Rede <code>intnet</code></span>
     <span class="pill">Cronograma e riscos</span>
   </div>
   <div class="grid cols-3" style="margin-top:20px;">
@@ -292,13 +292,13 @@
       <tr><td>6. Operação e projeto</td><td>30–32</td><td>Monitoramento, automação, troubleshooting, governança e defesa.</td></tr>
     </tbody>
   </table>
-  <div class="note"><strong>Dependência crítica:</strong> sem a rede <code>rede-nexatech</code> e as VMs base validadas, as etapas seguintes acumulam retrabalho.</div>
+  <div class="note"><strong>Dependência crítica:</strong> sem a rede <code>intnet</code> e as VMs base validadas, as etapas seguintes acumulam retrabalho.</div>
 </section>
 
 <section class="slide">
   <span class="kicker">Topologia</span>
   <h2>Rede interna e plano de IPs</h2>
-  <p class="lead">A rede interna chama-se <code>rede-nexatech</code> e usa <code>192.168.10.0/24</code>. O FW01 é o gateway; o DC01 concentra AD, DNS e DHCP.</p>
+  <p class="lead">A rede interna chama-se <code>intnet</code> e usa <code>192.168.10.0/24</code>. O FW01 é o gateway; o DC01 concentra AD, DNS e DHCP.</p>
   <table class="layers-table">
     <thead><tr><th>Endereço</th><th>VM / função</th><th>Observação</th></tr></thead>
     <tbody>
@@ -356,7 +356,7 @@
       <tr><td>Documentação desatualizada</td><td>Alta</td><td>Médio</td><td>Inventário e runbooks revisados a cada bloco.</td></tr>
       <tr><td>Testes insuficientes</td><td>Média</td><td>Alto</td><td>Critérios de aceite e checklist por serviço.</td></tr>
       <tr><td>Host sem recursos</td><td>Média</td><td>Alto</td><td>Limitar VMs ligadas e ajustar RAM/vCPU.</td></tr>
-      <tr><td>Rede interna mal configurada</td><td>Média</td><td>Alto</td><td>Conferir o nome <code>rede-nexatech</code> em todas as VMs.</td></tr>
+      <tr><td>Rede interna mal configurada</td><td>Média</td><td>Alto</td><td>Conferir o nome <code>intnet</code> em todas as VMs.</td></tr>
       <tr><td>Mudança sem snapshot</td><td>Alta</td><td>Médio</td><td>Snapshot antes de cada alteração relevante.</td></tr>
     </tbody>
   </table>
@@ -383,7 +383,7 @@
       <ul>
         <li>Virtualização habilitada na BIOS/UEFI.</li>
         <li>VirtualBox 7+ e ISO disponível.</li>
-        <li>Rede <code>rede-nexatech</code> conferida.</li>
+        <li>Rede <code>intnet</code> conferida.</li>
         <li>Snapshots das VMs existentes.</li>
         <li>IPs e nomes documentados.</li>
       </ul>

@@ -20,7 +20,7 @@ Materiais de recuperação da UC7 para reforçar conteúdos específicos e o enc
 | DNS do DC01 | `127.0.0.1` |
 | Gateway | `192.168.10.1` |
 | Clientes | `192.168.10.100` e `192.168.10.101` |
-| Rede interna do VirtualBox | `rede-nexatech` |
+| Rede interna do VirtualBox | `intnet` |
 | Senha de laboratório | `Senha@2026` |
 
 > O padrão da UC é **DC01 em `192.168.10.2`**. Se algum material antigo citar outro IP, prevaleça este.

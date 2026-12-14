@@ -323,7 +323,7 @@ A base comum fica em [`laboratorio_virtual/`](laboratorio_virtual/README.md) e a
 | **DB01** | Ubuntu Server 24.04 | Banco de dados e práticas de serviços | `192.168.10.30` |
 | **FW01** | pfSense | Roteamento, firewall e NAT | `192.168.10.1` |
 
-> A rede interna é `rede-nexatech` (`192.168.10.0/24`). Cada VM usa NAT (internet) + rede interna (LAN). O FW01 usa NAT como WAN e a rede interna como LAN.
+> A rede interna é `intnet` (`192.168.10.0/24`). Cada VM usa NAT (internet) + rede interna (LAN). O FW01 usa NAT como WAN e a rede interna como LAN.
 
 Cada aula tem um roteiro próprio em `aulas/blocoN/aulaNN/laboratorio_virtual/README.md`.
 

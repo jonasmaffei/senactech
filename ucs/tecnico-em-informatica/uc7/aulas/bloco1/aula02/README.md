@@ -64,7 +64,7 @@ VirtualBox, Windows 10 (FS01, CLI01 e CLI02), Explorador de Arquivos e prompt de
 Criação de um servidor de arquivos básico em uma terceira VM Windows 10 (FS01), com pasta compartilhada via SMB e acesso pelo CLI01 e pelo CLI02.
 
 1. Preencher a ficha de dores da NexaTech (arquivos no PC comum, falta de autenticação central, falhas no improviso e ausência de monitoramento) e classificar os serviços em essenciais, importantes e opcionais, justificando cada escolha
-2. Criar a VM FS01 com Windows 10 e adicioná-la à rede interna `rede-nexatech`
+2. Criar a VM FS01 com Windows 10 e adicioná-la à rede interna `intnet`
 3. Configurar na FS01 o IP `192.168.10.102`
 4. Na FS01, criar a pasta `C:\Compartilhado` e compartilhá-la como `nexatech`
 5. Definir permissões de leitura e alteração para os usuários do laboratório

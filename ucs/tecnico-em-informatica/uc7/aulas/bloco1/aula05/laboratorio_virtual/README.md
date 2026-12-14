@@ -17,7 +17,7 @@ Nenhuma VM é obrigatória nesta aula. O foco é a especificação do servidor f
 ## Antes de começar
 
 1. Abra o VirtualBox e confirme que as VMs da UC estão desligadas ou com snapshot.
-2. Verifique se a rede interna `rede-nexatech` existe e está ligada à VM correta.
+2. Verifique se a rede interna `intnet` existe e está ligada à VM correta.
 3. Registre o estado atual antes de alterar qualquer configuração.
 
 

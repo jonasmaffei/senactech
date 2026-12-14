@@ -65,7 +65,7 @@ VBoxManage --version
 | **Rede Interna** | Só as VMs da mesma rede interna se veem; não há internet direta. | Simular a LAN da empresa. |
 | **Host-only** | O host e as VMs se veem, mas a VM não sai para a internet. | Acesso do host às VMs. |
 
-**Padrão da UC:** cada VM tem **NAT** (Adaptador 1) e **Rede Interna `rede-nexatech`** (Adaptador 2). O **FW01 (pfSense)** faz a ponte entre a WAN (NAT) e a LAN (rede interna).
+**Padrão da UC:** cada VM tem **NAT** (Adaptador 1) e **Rede Interna `intnet`** (Adaptador 2). O **FW01 (pfSense)** faz a ponte entre a WAN (NAT) e a LAN (rede interna).
 
 ---
 
@@ -80,7 +80,7 @@ VBoxManage --version
 | CLI02 | Windows 10 | 4 GB | 2 | 40 GB | 192.168.10.101 (ou DHCP) |
 | FW01 | pfSense | 2 GB | 2 | 20 GB | 192.168.10.1 |
 
-Rede interna: `rede-nexatech` (`192.168.10.0/24`).
+Rede interna: `intnet` (`192.168.10.0/24`).
 
 > O DNS e o DHCP oficiais ficam no DC01. As versões Linux são instaladas no APP01/DB01 para comparação e devem ser desativadas após a prática.
 
@@ -94,7 +94,7 @@ Rede interna: `rede-nexatech` (`192.168.10.0/24`).
 4. Crie um disco virtual VDI de alocação dinâmica.
 5. Abra **Configurações > Rede**:
    - Adaptador 1: **NAT**;
-   - Adaptador 2: **Rede Interna** com nome `rede-nexatech`.
+   - Adaptador 2: **Rede Interna** com nome `intnet`.
 6. Em **Armazenamento**, anexe a ISO do sistema.
 7. Inicie a VM e conclua a instalação.
 8. Desligue a VM e tire um **snapshot**.
@@ -145,7 +145,7 @@ network:
 1. Baixe a ISO em https://www.pfsense.org/download/.
 2. Crie a VM `FW01` com **duas** interfaces:
    - Adaptador 1: **NAT** (WAN);
-   - Adaptador 2: **Rede Interna `rede-nexatech`** (LAN).
+   - Adaptador 2: **Rede Interna `intnet`** (LAN).
 3. Instale o pfSense e defina:
    - WAN via DHCP (NAT do VirtualBox);
    - LAN `192.168.10.1/24`.
@@ -164,7 +164,7 @@ network:
 - [ ] VirtualBox instalado e `VBoxManage` funcionando
 - [ ] ISOs oficiais baixadas
 - [ ] VMs criadas com os recursos planejados
-- [ ] Rede interna `rede-nexatech` configurada em todas as VMs
+- [ ] Rede interna `intnet` configurada em todas as VMs
 - [ ] IPs estáticos aplicados
 - [ ] `ping` entre VMs funcionando
 - [ ] Snapshots baseline criados
@@ -179,7 +179,7 @@ network:
 | Sintoma | Causa provável | Solução |
 | :--- | :--- | :--- |
 | VM não inicia | Virtualização desabilitada | Habilitar VT-x/AMD-V na BIOS/UEFI |
-| VMs não se enxergam | Nome da rede interna diferente | Conferir `rede-nexatech` em todas |
+| VMs não se enxergam | Nome da rede interna diferente | Conferir `intnet` em todas |
 | Linux sem internet | NAT ausente ou DNS quebrado | Conferir Adaptador 1 e DNS |
 | Windows lento | RAM insuficiente | Fechar programas ou reduzir VMs ligadas |
 | Cliente não recebe IP | DHCP não autorizado ou escopo errado | Revisar escopo e autorização |

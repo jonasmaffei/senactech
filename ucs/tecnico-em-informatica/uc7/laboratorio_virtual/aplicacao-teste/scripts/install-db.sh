@@ -13,17 +13,13 @@ DB_NAME="${DB_NAME:-nexatech_app}"
 DB_USER="${DB_USER:-app_nexatech}"
 APP_HOST="${APP_HOST:-192.168.10.20}"
 DB_BIND_IP="${DB_BIND_IP:-192.168.10.30}"
-DB_PASSWORD="${DB_PASSWORD:-}"
+DB_PASSWORD="${DB_PASSWORD:-Senha@2026}"
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR="$(cd -- "${SCRIPT_DIR}/.." && pwd)"
 
-if [[ -z "${DB_PASSWORD}" ]]; then
-    DB_PASSWORD="$(openssl rand -hex 16)"
-fi
-
-if [[ ! "${DB_PASSWORD}" =~ ^[A-Za-z0-9]+$ ]]; then
-    echo "Use uma senha apenas com letras e numeros." >&2
+if [[ ! "${DB_PASSWORD}" =~ ^[A-Za-z0-9@._-]+$ ]]; then
+    echo "Use uma senha com letras, numeros e os caracteres @ . _ -." >&2
     exit 1
 fi
 

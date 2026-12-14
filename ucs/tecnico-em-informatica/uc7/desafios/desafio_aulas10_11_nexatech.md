@@ -6,7 +6,7 @@
 - **UC:** UC7 --- Sistemas Operacionais de Redes Locais (Servidores)
 - **Aulas-base:** Aula 10 (controlador de domínio e ingresso de clientes) e Aula 11 (OUs, grupos e usuários)
 - **Bloco:** 2 --- Windows Server
-- **Ambiente:** Oracle VM VirtualBox, rede interna `rede-nexatech`
+- **Ambiente:** Oracle VM VirtualBox, rede interna `intnet`
 - **Sistemas:** Windows Server (DC01) e Windows 10 (CLI01 e CLI02)
 - **Modalidade:** Desafio prático em dupla, com defesa individual
 - **Carga sugerida:** 4 a 6 horas (2 encontros)

@@ -19,7 +19,7 @@ DC01, APP01 e DB01 (as VMs clientes CLI01/CLI02 foram criadas na Aula 01 e a FS0
 ## Antes de começar
 
 1. Abra o VirtualBox e confirme que as VMs da UC estão desligadas ou com snapshot.
-2. Verifique se a rede interna `rede-nexatech` existe e está ligada à VM correta.
+2. Verifique se a rede interna `intnet` existe e está ligada à VM correta.
 3. Registre o estado atual antes de alterar qualquer configuração.
 
 
@@ -28,7 +28,7 @@ DC01, APP01 e DB01 (as VMs clientes CLI01/CLI02 foram criadas na Aula 01 e a FS0
 1. Criar as VMs DC01, APP01 e DB01
 2. Destinar 2 vCPUs e memória conforme o papel (ajustando ao host)
 3. Criar os discos virtuais: 60 GB (DC01) e 50 GB (APP01 e DB01)
-4. Adicionar adaptador NAT e adaptador de rede interna `rede-nexatech` em cada VM
+4. Adicionar adaptador NAT e adaptador de rede interna `intnet` em cada VM
 5. Iniciar as VMs, testar a rede e tirar o snapshot baseline
 6. Documentar nome, papel, vCPU, RAM, disco e redes de cada VM
 

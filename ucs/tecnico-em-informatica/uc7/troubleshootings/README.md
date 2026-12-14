@@ -12,7 +12,7 @@ Guias rápidos para diagnosticar os problemas mais comuns do laboratório e das 
 ## Checklist rápido
 
 - [ ] As duas VMs estão na **mesma rede interna** do VirtualBox?
-- [ ] O nome da rede interna é **exatamente o mesmo** nas duas VMs (`intnet` ou o nome adotado pela turma)?
+- [ ] O nome da rede interna é **exatamente o mesmo** nas duas VMs (`intnet`, o padrão do VirtualBox)?
 - [ ] O `DC01` está com IP `192.168.10.2` e DNS `127.0.0.1`?
 - [ ] O cliente está com IP `192.168.10.100` e **DNS `192.168.10.2`**?
 - [ ] O cliente consegue `ping 192.168.10.2`?
@@ -40,6 +40,6 @@ Guias rápidos para diagnosticar os problemas mais comuns do laboratório e das 
 | DNS do DC01 | `127.0.0.1` |
 | Gateway | `192.168.10.1` |
 | Clientes | `192.168.10.100` e `192.168.10.101` |
-| Rede interna | `intnet` (ou o nome definido pelo professor, como `rede-nexatech`) |
+| Rede interna | `intnet` (padrão do VirtualBox) |
 
 > O mais importante não é o nome escolhido, mas que **as duas VMs usem exatamente o mesmo nome de rede interna**.

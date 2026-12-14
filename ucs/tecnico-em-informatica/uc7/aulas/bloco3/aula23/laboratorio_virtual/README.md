@@ -42,7 +42,7 @@ Execute os comandos SQL:
 CREATE DATABASE nexatech_db;
 
 -- Criar usuário com permissão EXCLUSIVA vindo do IP do APP01 (192.168.10.20):
-CREATE USER 'app_user'@'192.168.10.20' IDENTIFIED BY 'BancoSenha@123';
+CREATE USER 'app_user'@'192.168.10.20' IDENTIFIED BY 'Senha@2026';
 GRANT ALL PRIVILEGES ON nexatech_db.* TO 'app_user'@'192.168.10.20';
 FLUSH PRIVILEGES;
 
@@ -66,7 +66,7 @@ sudo nano /var/www/nexatech/public/dados.php
 Insira:
 ```php
 <?php
-$conn = new mysqli("192.168.10.30", "app_user", "BancoSenha@123", "nexatech_db");
+$conn = new mysqli("192.168.10.30", "app_user", "Senha@2026", "nexatech_db");
 if ($conn->connect_error) {
     die("Falha na conexão: " . $conn->connect_error);
 }

@@ -415,7 +415,7 @@ sudo grep "Failed password" /var/log/auth.log</div>
     <div class="flow-step"><strong>5</strong>Comparar antes/depois</div>
   </div>
   <ol style="color:var(--muted); line-height:1.7; font-size:.94rem; margin-top:8px;">
-    <li>Confirme a rede <code>rede-nexatech</code> e tire o snapshot <code>antes-hardening</code>.</li>
+    <li>Confirme a rede <code>intnet</code> e tire o snapshot <code>antes-hardening</code>.</li>
     <li>No <strong>APP01</strong> e no <strong>DB01</strong>, endureça o SSH com chave e sem login de root.</li>
     <li>Configure o UFW liberando apenas SSH, HTTP e a conexão do APP01 ao banco.</li>
     <li>Instale e ajuste o fail2ban para o jail <code>sshd</code>.</li>

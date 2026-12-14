@@ -84,7 +84,7 @@ A direção quer previsibilidade: cronograma, riscos, critérios de aceite e um 
 
 **Dor e solução:** A direção quer previsibilidade, mas não há cronograma, riscos nem critérios de aceite. Impacto: A implantação vira improviso e não há como provar que a rede atende aos requisitos. Solução: Montar o Plano Diretor da Rede com cronograma, riscos, topologia, IPs e critérios de aceite. Prioridade: Importante.
 
-**Conceitos principais:** Requisitos, escopo, cronograma e marcos; Licenciamento Windows Server, CALs e software livre; Riscos, plano de reversão e critérios de aceite; Rede interna rede-nexatech e IPs estáticos; Snapshots e linha de base do laboratório.
+**Conceitos principais:** Requisitos, escopo, cronograma e marcos; Licenciamento Windows Server, CALs e software livre; Riscos, plano de reversão e critérios de aceite; Rede interna intnet e IPs estáticos; Snapshots e linha de base do laboratório.
 
 **Entrega:** Plano Diretor da Rede com cronograma, riscos, topologia, IPs e evidências do laboratório.
 

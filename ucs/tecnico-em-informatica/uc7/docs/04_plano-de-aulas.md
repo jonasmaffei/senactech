@@ -67,7 +67,7 @@
 Criação de duas VMs Windows 10 na mesma rede interna e teste de conectividade.
 
 1. Criar as VMs CLI01 e CLI02 com Windows 10
-2. Adicionar as duas VMs à rede interna rede-nexatech
+2. Adicionar as duas VMs à rede interna intnet
 3. Configurar IPs diferentes na mesma rede: 192.168.10.100 e 192.168.10.101
 4. Testar ping entre as duas VMs nos dois sentidos
 5. Registrar prints do ipconfig e do ping
@@ -105,7 +105,7 @@ Criação de um servidor de arquivos básico em uma terceira VM Windows 10 (FS01
 
 1. Preencher a ficha com as quatro dores da NexaTech, o impacto e a solução proposta para cada uma
 2. Classificar os serviços em essenciais, importantes e opcionais, justificando cada escolha
-3. Criar a VM FS01 com Windows 10 e adicioná-la à rede interna `rede-nexatech`
+3. Criar a VM FS01 com Windows 10 e adicioná-la à rede interna `intnet`
 4. Configurar na FS01 o IP `192.168.10.102`
 5. Na FS01, criar a pasta `C:\Compartilhado` e compartilhá-la como `nexatech`
 6. Definir permissões de leitura e alteração para os usuários do laboratório
@@ -226,7 +226,7 @@ Criação e dimensionamento das VMs de servidor, com os recursos ajustados ao pa
 1. Criar as VMs DC01, APP01 e DB01
 2. Destinar 2 vCPUs e memória conforme o papel (ajustando ao host)
 3. Criar os discos virtuais: 60 GB (DC01) e 50 GB (APP01 e DB01)
-4. Adicionar adaptador NAT e adaptador de rede interna `rede-nexatech` em cada VM
+4. Adicionar adaptador NAT e adaptador de rede interna `intnet` em cada VM
 5. Iniciar as VMs, testar a rede e tirar o snapshot baseline
 6. Documentar nome, papel, vCPU, RAM, disco e redes de cada VM
 
@@ -248,7 +248,7 @@ Criação e dimensionamento das VMs de servidor, com os recursos ajustados ao pa
 - Requisitos, escopo, cronograma e marcos
 - Licenciamento Windows Server, CALs e software livre
 - Riscos, plano de reversão e critérios de aceite
-- Rede interna rede-nexatech e IPs estáticos
+- Rede interna intnet e IPs estáticos
 - Snapshots e linha de base do laboratório
 - Documentação: topologia, inventário e runbooks
 

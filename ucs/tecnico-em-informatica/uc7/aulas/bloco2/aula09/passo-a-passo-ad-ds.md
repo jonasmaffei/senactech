@@ -23,7 +23,7 @@ Este guia cobre, na ordem:
 1. Ligue a VM do Windows Server e entre com uma conta **administrativa local**.
 2. Confirme que a VM tem **dois adaptadores** no VirtualBox:
    - **NAT** — acesso à internet e atualizações;
-   - **Rede Interna `rede-nexatech`** — rede da NexaTech.
+   - **Rede Interna `intnet`** — rede da NexaTech.
 3. Tire um snapshot antes de qualquer alteração:
 
 ```powershell
@@ -39,7 +39,7 @@ VBoxManage snapshot "NOME_DA_VM" take "baseline-aula09-antes-ad"
 ### Pela interface gráfica
 
 1. Pressione `Win + R`, digite `ncpa.cpl` e pressione **Enter**.
-2. Identifique o adaptador da **rede interna** (`rede-nexatech`). Ele normalmente aparece como **Ethernet 2** ou similar.
+2. Identifique o adaptador da **rede interna**. No Windows ele normalmente aparece como **Ethernet 2** ou similar; no VirtualBox, o nome da rede é `intnet`.
    - **Não** configure IP fixo no adaptador NAT: ele pode continuar em DHCP/automático.
 3. Clique com o botão direito no adaptador da rede interna e escolha **Propriedades**.
 4. Selecione **Protocolo IP Versão 4 (TCP/IPv4)** e clique em **Propriedades**.
@@ -88,15 +88,15 @@ Se preferir configurar por comando, descubra primeiro o nome do adaptador:
 Get-NetAdapter
 ```
 
-Depois aplique (troque `"rede-nexatech"` pelo nome exibido):
+Depois aplique (troque `"Ethernet 2"` pelo nome exibido em `Get-NetAdapter`):
 
 ```powershell
-New-NetIPAddress -InterfaceAlias "rede-nexatech" `
+New-NetIPAddress -InterfaceAlias "Ethernet 2" `
   -IPAddress 192.168.10.2 `
   -PrefixLength 24 `
   -DefaultGateway 192.168.10.1
 
-Set-DnsClientServerAddress -InterfaceAlias "rede-nexatech" `
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet 2" `
   -ServerAddresses 127.0.0.1
 ```
 

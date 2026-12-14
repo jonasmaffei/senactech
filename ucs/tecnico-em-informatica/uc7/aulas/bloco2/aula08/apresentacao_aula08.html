@@ -217,7 +217,7 @@
   <div class="meta-row">
     <span class="pill">Carga: 3 horas</span>
     <span class="pill">Windows Server 2022/2025</span>
-    <span class="pill">rede-nexatech</span>
+    <span class="pill">intnet</span>
     <span class="pill">DC01 · 192.168.10.2</span>
   </div>
   <div class="grid cols-3" style="margin-top:20px;">
@@ -281,7 +281,7 @@
           <tr><td>vCPU</td><td><strong>2</strong></td></tr>
           <tr><td>Disco</td><td><strong>60 GB</strong> (VDI, alocação dinâmica)</td></tr>
           <tr><td>Sistema</td><td>Windows Server 2022/2025</td></tr>
-          <tr><td>Rede</td><td>2 adaptadores: NAT + Rede Interna <code>rede-nexatech</code></td></tr>
+          <tr><td>Rede</td><td>2 adaptadores: NAT + Rede Interna <code>intnet</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -304,7 +304,7 @@
   <div class="flow">
     <div class="flow-step"><strong>1 · Verificar</strong>VMs da UC desligadas ou com snapshot.</div>
     <span class="flow-arrow">→</span>
-    <div class="flow-step"><strong>2 · Rede</strong>Adaptador 2 em Rede Interna <code>rede-nexatech</code>.</div>
+    <div class="flow-step"><strong>2 · Rede</strong>Adaptador 2 em Rede Interna <code>intnet</code>.</div>
     <span class="flow-arrow">→</span>
     <div class="flow-step"><strong>3 · ISO</strong>Anexar a ISO do Windows Server.</div>
     <span class="flow-arrow">→</span>
@@ -317,7 +317,7 @@
     </div>
     <div class="card warning">
       <h3>Atenção ao nome da rede</h3>
-      <p>Todas as VMs precisam usar exatamente <code>rede-nexatech</code>. Nomes diferentes criam segmentos isolados e as máquinas não se enxergam.</p>
+      <p>Todas as VMs precisam usar exatamente <code>intnet</code>. Nomes diferentes criam segmentos isolados e as máquinas não se enxergam.</p>
       <p style="margin-top:8px;">A rede interna não fornece internet sozinha; o adaptador NAT é usado para atualizações.</p>
     </div>
   </div>
@@ -448,7 +448,7 @@
     </thead>
     <tbody>
       <tr><td>VM não inicia</td><td>Virtualização desabilitada</td><td>Habilitar VT-x/AMD-V na BIOS/UEFI.</td></tr>
-      <tr><td>VMs não se enxergam</td><td>Redes internas com nomes diferentes</td><td>Conferir <code>rede-nexatech</code> em todas as VMs.</td></tr>
+      <tr><td>VMs não se enxergam</td><td>Redes internas com nomes diferentes</td><td>Conferir <code>intnet</code> em todas as VMs.</td></tr>
       <tr><td>IP começa com 169.254</td><td>DHCP ausente ou cabo virtual desconectado</td><td>Configurar IP estático e conferir o adaptador.</td></tr>
       <tr><td>Nome antigo após renomear</td><td>Reinicialização pendente</td><td>Reiniciar e conferir com <code>hostname</code>.</td></tr>
       <tr><td>Falha ao ativar</td><td>Sem internet ou chave incorreta</td><td>Usar o adaptador NAT e conferir a edição/chave.</td></tr>

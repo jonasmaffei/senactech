@@ -14,7 +14,7 @@ Operar serviços, processos, armazenamento, logs e agendamentos em um servidor L
 
 ## Situação de aprendizagem
 
-O servidor Linux já está no ar, mas a equipe precisa de rotinas para saber O que éstá rodando, quanto disco resta, o que falhou e como agendar tarefas sem depender de lembretes.
+O servidor Linux já está no ar, mas a equipe precisa de rotinas para saber o que está rodando, quanto disco resta, o que falhou e como agendar tarefas sem depender de lembretes.
 
 ## Dor da NexaTech e solução
 
@@ -58,9 +58,11 @@ Rotinas de operação e um serviço próprio rodando sob systemd.
 
 1. Configurar os repositórios e atualizar o sistema com APT
 2. Criar um serviço systemd simples
-3. Agendar um backup com systemd timer
-4. Analisar logs e identificar um erro
-5. Verificar uso de disco e permissões de arquivos
+3. Agendar rotinas com cron (backup, limpeza e relatório de disco)
+4. Criar o equivalente de backup com systemd timer
+5. Analisar logs e identificar um erro
+6. Verificar uso de disco e permissões de arquivos
+7. Registrar as rotinas e evidências no runbook
 
 > Registre evidências: prints, saídas de comando, configurações e testes. Elas serão exigidas no projeto integrador.
 
