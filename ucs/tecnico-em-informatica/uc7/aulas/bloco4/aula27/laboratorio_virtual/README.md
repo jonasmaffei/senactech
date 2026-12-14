@@ -19,6 +19,7 @@
    - **Nome:** `FW01-PFSENSE`
    - **Tipo:** BSD | **Versão:** FreeBSD (64-bit)
    - **Memória RAM:** 1024 MB (1 GB)
+   - **vCPU:** 1
    - **Disco:** 20 GB (Dinamicamente alocado)
 2. Antes de ligar, entre em **Configurações &rarr; Rede**:
    - **Adaptador 1:** Habilitado &rarr; Conectado a: **NAT** (Esta será a WAN / Internet).

@@ -14,9 +14,9 @@ Reconhecer o papel dos servidores em uma rede local, os principais tipos de serv
 
 ## VMs desta aula
 
-- **FS01** — Windows 10, com a pasta compartilhada (servidor de arquivos básico)
-- **CLI01** — Windows 10, cliente que acessa o compartilhamento
-- **CLI02** — Windows 10, cliente que acessa o compartilhamento
+- **FS01** — Windows 10, com a pasta compartilhada (servidor de arquivos básico), **2 GB de RAM**, **1 vCPU** e disco de **40 GB**
+- **CLI01** — Windows 10, cliente que acessa o compartilhamento, **2 GB de RAM**, **1 vCPU** e disco de **40 GB**
+- **CLI02** — Windows 10, cliente que acessa o compartilhamento, **2 GB de RAM**, **1 vCPU** e disco de **40 GB**
 
 ## Antes de começar
 

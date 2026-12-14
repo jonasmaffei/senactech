@@ -230,7 +230,7 @@
                 </div>
                 <div class="card">
                   <h3>Menos consumo de recursos</h3>
-                  <p>RAM e CPU ficam disponíveis para DNS, web e banco de dados — ideal para as VMs de 2 GB do laboratório.</p>
+                  <p>RAM e CPU ficam disponíveis para DNS, web e banco de dados — ideal para as VMs de 1024 MB do laboratório.</p>
                 </div>
                 <div class="card">
                   <h3>Administração remota</h3>
@@ -251,10 +251,11 @@
                   <tr><th>VM</th><th>Papel</th><th>RAM</th><th>Disco</th><th>IP interno</th><th>Hostname</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><strong>APP01</strong></td><td>Aplicação, web, DNS/DHCP de prática</td><td>2 GB</td><td>50 GB</td><td><code>192.168.10.20/24</code></td><td><code>app01</code></td></tr>
-                  <tr><td><strong>DB01</strong></td><td>Banco de dados e serviços de apoio</td><td>2 GB</td><td>50 GB</td><td><code>192.168.10.30/24</code></td><td><code>db01</code></td></tr>
+                  <tr><td><strong>APP01</strong></td><td>Aplicação, web, DNS/DHCP de prática</td><td>1024 MB</td><td>12 GB</td><td><code>192.168.10.20/24</code></td><td><code>app01</code></td></tr>
+                  <tr><td><strong>DB01</strong></td><td>Banco de dados e serviços de apoio</td><td>1024 MB</td><td>12 GB</td><td><code>192.168.10.30/24</code></td><td><code>db01</code></td></tr>
                 </tbody>
               </table>
+              <p class="small">Cada VM usa <strong>1 vCPU</strong>, <strong>1024 MB de RAM</strong> e disco de <strong>12 GB</strong>.</p>
               <div class="note"><strong>Rede interna:</strong> todas as VMs usam o segmento <code>intnet</code> em <code>192.168.10.0/24</code>, com DNS <code>192.168.10.2</code> (DC01). Para a saída à internet nesta etapa, use o adaptador NAT da VM.</div>
               <p class="small">Cada VM leva dois adaptadores: <strong>Adaptador 1 — NAT</strong> (internet/atualizações) e <strong>Adaptador 2 — Rede Interna intnet</strong>.</p>
             </section>
@@ -268,9 +269,9 @@
                 </thead>
                 <tbody>
                   <tr><td><code>/boot/efi</code></td><td>200 MB</td><td>FAT32</td><td>Inicialização UEFI da VM</td></tr>
-                  <tr><td><code>/</code></td><td>20 GB</td><td>ext4</td><td>Sistema, pacotes e configurações</td></tr>
-                  <tr><td><code>/home</code></td><td>25 GB</td><td>ext4</td><td>Separa dados de usuários do sistema</td></tr>
-                  <tr><td><code>swap</code></td><td>2 GB</td><td>swap</td><td>Reserva para pressão de memória</td></tr>
+                  <tr><td><code>/</code></td><td>9 GB</td><td>ext4</td><td>Sistema, pacotes e configurações</td></tr>
+                  <tr><td><code>/home</code></td><td>restante (~1,8 GB)</td><td>ext4</td><td>Separa dados de usuários do sistema</td></tr>
+                  <tr><td><code>swap</code></td><td>1 GB</td><td>swap</td><td>Reserva para pressão de memória</td></tr>
                 </tbody>
               </table>
               <div class="grid cols-2" style="margin-top:12px;">

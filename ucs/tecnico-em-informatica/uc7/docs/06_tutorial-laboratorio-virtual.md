@@ -52,7 +52,7 @@ VBoxManage --version
 - **Disco:** o disco virtual cresce conforme o uso (alocação dinâmica).
 - **Rede:** os adaptadores virtuais definem se a VM fala com o host, com outras VMs ou com a internet.
 
-> Regra prática: em um host com 8 GB, ligue no máximo duas VMs ao mesmo tempo e reduza a memória das VMs Linux para 1-2 GB.
+> Regra prática: em um host com 8 GB, ligue no máximo duas VMs ao mesmo tempo e mantenha as VMs Linux com 1024 MB e as VMs Windows com 2 GB.
 
 ---
 
@@ -73,12 +73,13 @@ VBoxManage --version
 
 | VM | Sistema | RAM | vCPU | Disco | IP |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| DC01 | Windows Server 2022/2025 | 4 GB | 2 | 60 GB | 192.168.10.2 |
-| APP01 | Ubuntu Server 24.04 LTS | 2 GB | 2 | 50 GB | 192.168.10.20 |
-| DB01 | Ubuntu Server 24.04 LTS | 2 GB | 2 | 50 GB | 192.168.10.30 |
-| CLI01 | Windows 10 | 4 GB | 2 | 40 GB | 192.168.10.100 (ou DHCP) |
-| CLI02 | Windows 10 | 4 GB | 2 | 40 GB | 192.168.10.101 (ou DHCP) |
-| FW01 | pfSense | 2 GB | 2 | 20 GB | 192.168.10.1 |
+| DC01 | Windows Server 2022/2025 | 2 GB | 1 | 40 GB | 192.168.10.2 |
+| APP01 | Ubuntu Server 24.04 LTS | 1024 MB | 1 | 12 GB | 192.168.10.20 |
+| DB01 | Ubuntu Server 24.04 LTS | 1024 MB | 1 | 12 GB | 192.168.10.30 |
+| CLI01 | Windows 10 | 2 GB | 1 | 40 GB | 192.168.10.100 (ou DHCP) |
+| CLI02 | Windows 10 | 2 GB | 1 | 40 GB | 192.168.10.101 (ou DHCP) |
+| FS01 | Windows 10 | 2 GB | 1 | 40 GB | 192.168.10.102 |
+| FW01 | pfSense | 2 GB | 1 | 20 GB | 192.168.10.1 |
 
 Rede interna: `intnet` (`192.168.10.0/24`).
 
@@ -104,9 +105,9 @@ Rede interna: `intnet` (`192.168.10.0/24`).
 Siga o padrão do laboratório:
 
 - **EFI:** 200 MB
-- **/:** 20 GB, sistema de arquivos **ext4**
-- **/home:** 25 GB, sistema de arquivos **ext4**
-- **swap:** restante do disco
+- **/:** 9 GB, sistema de arquivos **ext4**
+- **/home:** restante do disco (cerca de 1,8 GB), sistema de arquivos **ext4**
+- **swap:** 1 GB
 - **Sem ambiente gráfico**
 
 Rede estática no Ubuntu com **netplan** (exemplo em `/etc/netplan/50-cloud-init.yaml`):

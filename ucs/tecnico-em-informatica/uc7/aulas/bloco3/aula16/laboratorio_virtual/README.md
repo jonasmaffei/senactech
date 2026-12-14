@@ -5,12 +5,12 @@
 **Entrega da aula:** Checklist de instalação do APP01 e do DB01, com particionamento, rede, SSH e evidências.
 
 > Este é o **primeiro laboratório do Bloco 3**. O roteiro cobre a instalação **completa** do
-> Ubuntu Server 24.04 LTS, usando um **disco virtual de 14 GB** no VirtualBox. Não use a opção
+> Ubuntu Server 24.04 LTS, usando um **disco virtual de 12 GB** no VirtualBox. Não use a opção
 > de instalação minimizada.
 >
-> A apresentação da aula usa 50 GB como referência de projeto. Neste laboratório, o disco é de
-> **14 GB** para caber com folga no host do aluno; as partições abaixo foram ajustadas a esse
-> tamanho. Registre na ficha as medidas realmente usadas.
+> A apresentação e este laboratório usam o mesmo disco de **12 GB**, dimensionado para caber com
+> folga no host do aluno. As partições abaixo foram ajustadas a esse tamanho. Registre na ficha as
+> medidas realmente usadas.
 
 ---
 
@@ -19,7 +19,7 @@
 - **Tema:** instalação de servidor Linux sem interface gráfica e configuração de rede estática.
 - **VMs:** `APP01` (principal) e `DB01` (repetição do processo).
 - **Sistema:** Ubuntu Server 24.04 LTS (64 bits), sem GUI.
-- **Disco virtual:** 14 GB, VDI, alocação dinâmica.
+- **Disco virtual:** 12 GB, VDI, alocação dinâmica.
 - **Usuário de suporte:** `suporte`, com permissões `sudo`.
 - **Senha do laboratório:** `Senha@2026`.
 - **Arquivo de rede:** `/etc/netplan/50-cloud-init.yaml`.
@@ -36,7 +36,7 @@
 
 ## 2. Objetivos
 
-1. Criar a VM no VirtualBox com disco virtual de **14 GB**.
+1. Criar a VM no VirtualBox com disco virtual de **12 GB**.
 2. Instalar o Ubuntu Server 24.04 LTS **completo** (não minimizado), sem interface gráfica.
 3. Particionar o disco com EFI, `swap`, `/` e `/home`.
 4. Criar o usuário `suporte` com `sudo` e a senha `Senha@2026`.
@@ -49,8 +49,8 @@
 
 1. Feche todas as VMs da UC que estiverem em execução.
 2. Confirme que o host tem pelo menos:
-   - 2 GB de RAM livres para a VM;
-   - 14 GB de espaço livre em disco para o VDI;
+   - 1024 MB de RAM livres para a VM;
+   - 12 GB de espaço livre em disco para o VDI;
    - virtualização VT-x/AMD-V habilitada na BIOS/UEFI.
 3. Baixe a ISO oficial do **Ubuntu Server 24.04 LTS** em <https://ubuntu.com/download/server>.
 4. Confira a integridade do arquivo baixado:
@@ -79,13 +79,13 @@
    - **Tipo:** `Linux`
    - **Versão:** `Ubuntu (64-bit)`
 3. Clique em **Avançar**.
-4. Memória RAM: **2048 MB**.
-5. Processadores: **2 vCPU** (se o host tiver poucos núcleos, use 1).
+4. Memória RAM: **1024 MB**.
+5. Processadores: **1 vCPU**.
 6. Clique em **Avançar**.
 7. No disco rígido, escolha **Criar um disco rígido virtual agora**.
 8. Clique em **Criar**.
 
-### 4.2 Criar o disco virtual de 14 GB
+### 4.2 Criar o disco virtual de 12 GB
 
 Na janela do disco:
 
@@ -97,7 +97,7 @@ Na janela do disco:
 5. Clique em **Criar**.
 
 > A alocação dinâmica faz o arquivo crescer conforme o uso. O limite máximo do disco da VM,
-> porém, será de 14 GB. Não pré-aloque o disco inteiro para não ocupar espaço desnecessário no host.
+> porém, será de 12 GB. Não pré-aloque o disco inteiro para não ocupar espaço desnecessário no host.
 
 ### 4.3 Ajustar o hardware da VM
 
@@ -107,7 +107,7 @@ Com a VM `APP01` selecionada, abra **Configurações**:
    - Marque **Habilitar EFI (somente SOs especiais)**.
    - Mantenha o chipset padrão (PIIX3 ou ICH9).
 2. **Sistema → Processador**
-   - Confirme **2 CPUs**.
+   - Confirme **1 CPU**.
    - Se disponível, marque **Habilitar PAE/NX**.
 3. **Áudio**
    - Desmarque **Habilitar áudio** (não é necessário em servidor).
@@ -159,7 +159,7 @@ Com a VM `APP01` selecionada, abra **Configurações**:
 
 ### 5.1 Entender como o disco será dividido
 
-O disco da VM tem **14 GB**. O instalador pode mostrar o tamanho como `14.0G`, `13.9G` ou um valor
+O disco da VM tem **12 GB**. O instalador pode mostrar o tamanho como `12.0G`, `11.9G` ou um valor
 próximo: a diferença é apenas arredondamento entre GB e GiB.
 
 Neste laboratório, o disco será dividido em **quatro partições**:
@@ -167,15 +167,15 @@ Neste laboratório, o disco será dividido em **quatro partições**:
 | Partição | Tamanho | Formato | Ponto de montagem | Para que serve |
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | `200 MB` | `fat32` | `/boot/efi` | Inicialização UEFI |
-| 2 | `2 GB` | `swap` | — | Reserva para pressão de memória |
+| 2 | `1 GB` | `swap` | — | Reserva para pressão de memória |
 | 3 | `9 GB` | `ext4` | `/` | Sistema, pacotes e configurações |
-| 4 | restante (~`2,8 GB`) | `ext4` | `/home` | Dados dos usuários |
+| 4 | restante (~`1,8 GB`) | `ext4` | `/home` | Dados dos usuários |
 
 **Por que esse desenho?**
 
 - `/boot/efi` é obrigatório porque a VM foi criada com **EFI** habilitado. Sem essa partição, o
   Ubuntu não instala o carregador de inicialização.
-- A `swap` funciona como uma reserva de memória em disco. Com 2 GB de RAM na VM, 2 GB de swap é
+- A `swap` funciona como uma reserva de memória em disco. Com 1024 MB de RAM na VM, 1 GB de swap é
   suficiente para a prática.
 - `/` recebe o sistema operacional, os pacotes e os serviços das próximas aulas. Os 9 GB comportam
   a instalação **completa** do Ubuntu Server e as atualizações.
@@ -183,7 +183,7 @@ Neste laboratório, o disco será dividido em **quatro partições**:
   aplicação de cotas no futuro.
 
 > Neste laboratório **não** usaremos LVM nem uma partição `/boot` separada. O objetivo é visualizar
-> o particionamento de forma simples em um disco de 14 GB. O esquema com EFI, `swap`, `/` e `/home`
+> o particionamento de forma simples em um disco de 12 GB. O esquema com EFI, `swap`, `/` e `/home`
 > já permite praticar a separação de dados sem complicar a instalação.
 
 ### 5.2 Criar as partições no instalador
@@ -192,7 +192,7 @@ Na tela **Storage configuration**:
 
 1. Selecione **Custom storage layout** e pressione **Enter**.
 2. Em **AVAILABLE DEVICES**, selecione o disco da VM. Ele deve aparecer como um disco de
-   aproximadamente **14 GB**, normalmente `VBOX HARDDISK` ou `/dev/sda`.
+   aproximadamente **12 GB**, normalmente `VBOX HARDDISK` ou `/dev/sda`.
 3. Confirme que esse é o **disco virtual da VM** e não um disco físico do host. O arquivo do disco
    no host é o `APP01.vdi`.
 4. Se o disco já tiver partições de uma tentativa anterior, remova-as ou escolha a opção de
@@ -207,7 +207,7 @@ Na tela **Storage configuration**:
    - Se aparecer a opção de marcar a partição como **boot/ESP**, marque.
    - Selecione **Create**.
 7. Crie a **partição swap**:
-   - **Size:** `2G`
+   - **Size:** `1G`
    - **Format:** `swap`
    - **Mount:** deixe **vazio**
    - **Name:** `swap` (opcional)
@@ -226,7 +226,7 @@ Na tela **Storage configuration**:
    - Selecione **Create**.
 10. Confira a tabela **File system summary**. Ela deve mostrar, nesta ordem:
     - `/boot/efi` com cerca de 200 MB em `fat32`;
-    - `swap` com cerca de 2 GB;
+    - `swap` com cerca de 1 GB;
     - `/` com cerca de 9 GB em `ext4`;
     - `/home` com o espaço restante em `ext4`.
 11. Se o espaço de `/home` não for preenchido automaticamente, volte na partição e use `max` ou o
@@ -237,8 +237,8 @@ Na tela **Storage configuration**:
 14. Se o instalador pedir o dispositivo do carregador de inicialização, selecione o disco virtual
     (`/dev/sda`). Nunca selecione um disco físico do host.
 
-**Cálculo do espaço:** 14 GB equivalem a aproximadamente 14.336 MB. A soma de 200 MB + 2.048 MB +
-9.216 MB deixa cerca de 2.800 MB para `/home`. Se o instalador mostrar o disco como 13,9 GB, use o
+**Cálculo do espaço:** 12 GB equivalem a aproximadamente 12.288 MB. A soma de 200 MB + 1.024 MB +
+9.216 MB deixa cerca de 1.848 MB para `/home`. Se o instalador mostrar o disco como 11,9 GB, use o
 restante para `/home` e registre as medidas reais na ficha.
 
 > **Se faltar espaço:** se o instalador recusar a partição raiz de 9 GB, reduza para `8G` e deixe
@@ -254,7 +254,7 @@ restante para `/home` e registre as medidas reais na ficha.
 6. **Ubuntu Pro:** selecione **Skip for now** (não é necessário para a aula).
 7. **OpenSSH server:** marque **Install OpenSSH server**.
 8. **Featured Server Snaps:** não marque nenhum snap opcional
-   (MicroK8s, Nextcloud, etc.). O disco é de 14 GB e esses pacotes não são necessários agora.
+   (MicroK8s, Nextcloud, etc.). O disco é de 12 GB e esses pacotes não são necessários agora.
 9. Confirme e aguarde a instalação. O processo baixa e instala o conjunto padrão do Ubuntu Server.
 10. Ao final, selecione **Reboot Now**.
 11. Quando aparecer a mensagem para remover a mídia, pressione **Enter**.
@@ -290,8 +290,8 @@ O resultado esperado é semelhante a este:
 | Comando | O que deve mostrar |
 | :--- | :--- |
 | `lsblk -f` | Quatro partições: `vfat` em `/boot/efi`, `swap` em `[SWAP]`, `ext4` em `/` e `ext4` em `/home` |
-| `df -hT` | Sistemas de arquivos `/` e `/home` montados, com os tamanhos próximos de 9 GB e 2,8 GB |
-| `swapon --show` | A partição swap ativa, com cerca de 2 GB |
+| `df -hT` | Sistemas de arquivos `/` e `/home` montados, com os tamanhos próximos de 9 GB e 1,8 GB |
+| `swapon --show` | A partição swap ativa, com cerca de 1 GB |
 | `findmnt /`, `findmnt /home` e `findmnt /boot/efi` | Os três pontos de montagem com o dispositivo correto |
 
 Exemplo de saída do `lsblk -f`:
@@ -302,7 +302,7 @@ sda
 ├─sda1 vfat   FAT32       1A2B-3C4D                             180M     1% /boot/efi
 ├─sda2 swap   1           9E8D-7C6B                              [SWAP]
 ├─sda3 ext4   1.0         1234abcd-5678-90ef-1234-567890abcdef    7G    12% /
-└─sda4 ext4   1.0         abcdef12-3456-7890-abcd-ef1234567890  2,5G     5% /home
+└─sda4 ext4   1.0         abcdef12-3456-7890-abcd-ef1234567890  1,5G     5% /home
 ```
 
 > Se `/home` não aparecer montado, revise o particionamento no instalador. Se a swap não estiver
@@ -329,7 +329,7 @@ Instale ferramentas úteis de diagnóstico:
 sudo apt install -y curl vim htop net-tools
 ```
 
-> **Disco de 14 GB:** após a instalação completa e as atualizações, o uso do sistema deve ficar
+> **Disco de 12 GB:** após a instalação completa e as atualizações, o uso do sistema deve ficar
 > bem abaixo do limite. Se o `apt` reclamar de espaço, confira com `df -h` e remova o cache com
 > `sudo apt clean`. Não instale snaps opcionais nesta etapa.
 
@@ -484,7 +484,7 @@ O processo é o mesmo. Crie a segunda VM com os dados abaixo:
 | Nome da VM | `APP01` | `DB01` |
 | Nome do servidor | `app01` | `db01` |
 | IP interno | `192.168.10.20/24` | `192.168.10.30/24` |
-| Disco virtual | 14 GB | 14 GB |
+| Disco virtual | 12 GB | 12 GB |
 | Usuário | `suporte` | `suporte` |
 | Senha | `Senha@2026` | `Senha@2026` |
 | OpenSSH | instalado | instalado |
@@ -506,7 +506,7 @@ No Netplan do DB01, troque apenas o endereço:
 
 Registre no documento do projeto integrador:
 
-- Print da tela de criação da VM com o disco de **14 GB**.
+- Print da tela de criação da VM com o disco de **12 GB**.
 - Print das configurações de rede (dois adaptadores: NAT e `intnet`).
 - Print do particionamento com `/boot/efi`, `swap`, `/` e `/home`.
 - Print da tela de perfil com o hostname `app01`.
@@ -533,8 +533,8 @@ Registre no documento do projeto integrador:
 | SSH recusado | Serviço parado ou porta bloqueada | `sudo systemctl status ssh` e `sudo ufw allow OpenSSH` |
 | Teclado com teclas trocadas | Layout incorreto no instalador | `sudo dpkg-reconfigure keyboard-configuration` |
 
-> **Se o disco de 14 GB ficar muito apertado** para o seu conjunto de pacotes, aumente o VDI para
-> 20 GB e refaça o particionamento. O importante é manter a instalação **completa**, com
+> **Se o disco de 12 GB ficar muito apertado** para o seu conjunto de pacotes, aumente o VDI para
+> 16 GB e refaça o particionamento. O importante é manter a instalação **completa**, com
 > `/boot/efi`, `swap`, `/` e `/home`, e registrar as medidas usadas na ficha.
 
 ---

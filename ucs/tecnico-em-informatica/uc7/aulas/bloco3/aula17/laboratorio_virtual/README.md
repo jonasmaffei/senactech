@@ -12,7 +12,9 @@ Operar serviços, processos, armazenamento, logs e agendamentos em um servidor L
 
 ## VMs desta aula
 
-APP01.
+| VM | Sistema | RAM | vCPU | Disco |
+| :--- | :--- | :---: | :---: | :---: |
+| APP01 | Ubuntu Server 24.04 | 1024 MB | 1 | 12 GB |
 
 ## Antes de começar
 

@@ -59,7 +59,7 @@ O acesso às pastas será concedido ao grupo correspondente.
 2.  Clique em **Novo**.
 3.  Nomeie a VM como `SRV-ARQUIVOS`.
 4.  Selecione a ISO do Windows Server.
-5.  Configure memória RAM e CPUs de acordo com os recursos disponíveis.
+5.  Configure **2 GB de RAM** e **1 vCPU** para a VM Windows.
 6.  Crie um disco rígido virtual de **40 GB**.
 7.  Finalize a criação da máquina virtual.
 8.  Confira as configurações de rede. Para comunicação com a VM cliente,

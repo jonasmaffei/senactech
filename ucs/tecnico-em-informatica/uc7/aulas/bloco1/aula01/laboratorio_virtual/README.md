@@ -12,8 +12,8 @@ Compreender o modelo TCP/IP e o endereçamento IPv4, criando duas VMs Windows 10
 
 ## VMs desta aula
 
-- **CLI01** — Windows 10
-- **CLI02** — Windows 10
+- **CLI01** — Windows 10, com **2 GB de RAM**, **1 vCPU** e disco de **40 GB**
+- **CLI02** — Windows 10, com **2 GB de RAM**, **1 vCPU** e disco de **40 GB**
 
 ## Antes de começar
 

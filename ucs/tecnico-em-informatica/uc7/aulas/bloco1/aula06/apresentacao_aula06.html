@@ -229,15 +229,15 @@
   <table class="layers-table">
     <thead><tr><th>VM</th><th>Sistema</th><th>vCPU</th><th>RAM</th><th>Disco</th><th>IP interno</th></tr></thead>
     <tbody>
-      <tr><td><strong>DC01</strong></td><td>Windows Server 2022/2025</td><td>2</td><td>4 GB</td><td>60 GB</td><td><code>192.168.10.2</code></td></tr>
-      <tr><td><strong>APP01</strong></td><td>Ubuntu Server 24.04 LTS</td><td>2</td><td>2 GB</td><td>50 GB</td><td><code>192.168.10.20</code></td></tr>
-      <tr><td><strong>DB01</strong></td><td>Ubuntu Server 24.04 LTS</td><td>2</td><td>2 GB</td><td>50 GB</td><td><code>192.168.10.30</code></td></tr>
+      <tr><td><strong>DC01</strong></td><td>Windows Server 2022/2025</td><td>1</td><td>2 GB</td><td>40 GB</td><td><code>192.168.10.2</code></td></tr>
+      <tr><td><strong>APP01</strong></td><td>Ubuntu Server 24.04 LTS</td><td>1</td><td>1024 MB</td><td>12 GB</td><td><code>192.168.10.20</code></td></tr>
+      <tr><td><strong>DB01</strong></td><td>Ubuntu Server 24.04 LTS</td><td>1</td><td>1024 MB</td><td>12 GB</td><td><code>192.168.10.30</code></td></tr>
     </tbody>
   </table>
   <div class="grid cols-3" style="margin-top:12px;">
-    <div class="card"><h3>vCPU</h3><p>2 por VM é suficiente para o laboratório e evita disputa excessiva no host.</p></div>
-    <div class="card"><h3>RAM</h3><p>4 GB para o Windows Server; 2 GB para cada Linux. Ajuste se o host tiver 8 GB.</p></div>
-    <div class="card"><h3>Disco</h3><p>60 GB para o DC01 e 50 GB para APP01/DB01, com alocação dinâmica.</p></div>
+    <div class="card"><h3>vCPU</h3><p>1 por VM é suficiente para o laboratório e evita disputa excessiva no host.</p></div>
+    <div class="card"><h3>RAM</h3><p>2 GB para as VMs Windows; 1024 MB para cada Linux. Ajuste se o host tiver 8 GB.</p></div>
+    <div class="card"><h3>Disco</h3><p>40 GB para as VMs Windows e 12 GB para APP01/DB01, com alocação dinâmica.</p></div>
   </div>
 </section>
 
@@ -349,7 +349,7 @@
   <div class="grid cols-2" style="margin-top:12px;">
     <div class="card">
       <h3>Disco do sistema</h3>
-      <p>VDI com alocação dinâmica: cresce conforme o uso. 60 GB no DC01 e 50 GB no APP01/DB01.</p>
+      <p>VDI com alocação dinâmica: cresce conforme o uso. 40 GB nas VMs Windows e 12 GB no APP01/DB01.</p>
     </div>
     <div class="card highlight">
       <h3>Disco de dados (opcional)</h3>
@@ -359,9 +359,9 @@
   <table class="layers-table">
     <thead><tr><th>VM</th><th>Disco do sistema</th><th>Disco de dados sugerido</th><th>Justificativa</th></tr></thead>
     <tbody>
-      <tr><td>DC01</td><td>60 GB</td><td>—</td><td>AD, DNS e DHCP ocupam pouco espaço.</td></tr>
-      <tr><td>APP01</td><td>50 GB</td><td>20 GB</td><td>Logs e arquivos da aplicação separados.</td></tr>
-      <tr><td>DB01</td><td>50 GB</td><td>30 GB</td><td>Dados do banco em volume dedicado.</td></tr>
+      <tr><td>DC01</td><td>40 GB</td><td>—</td><td>AD, DNS e DHCP ocupam pouco espaço.</td></tr>
+      <tr><td>APP01</td><td>12 GB</td><td>—</td><td>Logs e aplicação cabem no disco de 12 GB neste laboratório.</td></tr>
+      <tr><td>DB01</td><td>12 GB</td><td>—</td><td>O banco de prática cabe no disco de 12 GB; amplie em produção.</td></tr>
     </tbody>
   </table>
   <p class="small" style="margin-top:10px;">A alocação dinâmica economiza espaço no host, mas o disco pode crescer até o limite definido. Monitore o espaço livre.</p>

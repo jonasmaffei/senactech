@@ -39,12 +39,15 @@ VBoxManage --version
 
 | VM | Sistema | RAM | vCPU | Disco | IP interno |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| DC01 | Windows Server 2022/2025 | 4 GB | 2 | 60 GB | 192.168.10.2 |
-| APP01 | Ubuntu Server 24.04 LTS | 2 GB | 2 | 50 GB | 192.168.10.20 |
-| DB01 | Ubuntu Server 24.04 LTS | 2 GB | 2 | 50 GB | 192.168.10.30 |
-| CLI01 | Windows 10 | 4 GB | 2 | 40 GB | 192.168.10.100 (ou DHCP) |
-| CLI02 | Windows 10 | 4 GB | 2 | 40 GB | 192.168.10.101 (ou DHCP) |
-| FW01 | pfSense | 2 GB | 2 | 20 GB | 192.168.10.1 (LAN) |
+| DC01 | Windows Server 2022/2025 | 2 GB | 1 | 40 GB | 192.168.10.2 |
+| APP01 | Ubuntu Server 24.04 LTS | 1024 MB | 1 | 12 GB | 192.168.10.20 |
+| DB01 | Ubuntu Server 24.04 LTS | 1024 MB | 1 | 12 GB | 192.168.10.30 |
+| CLI01 | Windows 10 | 2 GB | 1 | 40 GB | 192.168.10.100 (ou DHCP) |
+| CLI02 | Windows 10 | 2 GB | 1 | 40 GB | 192.168.10.101 (ou DHCP) |
+| FS01 | Windows 10 | 2 GB | 1 | 40 GB | 192.168.10.102 |
+| FW01 | pfSense | 2 GB | 1 | 20 GB | 192.168.10.1 (LAN) |
+
+> **Padrão de recursos:** todas as VMs Windows usam **2 GB de RAM, 1 vCPU e 40 GB** de disco. As VMs Ubuntu Server usam **1024 MB de RAM, 1 vCPU e 12 GB**. O pfSense usa **2 GB, 1 vCPU e 20 GB**.
 
 A rede interna usa o nome padrão do VirtualBox (`intnet`) e o segmento `192.168.10.0/24`.
 

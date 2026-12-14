@@ -224,8 +224,8 @@ Dimensionamento do servidor físico que futuramente dará lugar às VMs.
 Criação e dimensionamento das VMs de servidor, com os recursos ajustados ao papel de cada uma.
 
 1. Criar as VMs DC01, APP01 e DB01
-2. Destinar 2 vCPUs e memória conforme o papel (ajustando ao host)
-3. Criar os discos virtuais: 60 GB (DC01) e 50 GB (APP01 e DB01)
+2. Destinar 1 vCPU e a memória padrão: 2 GB para Windows e 1024 MB para Linux
+3. Criar os discos virtuais: 40 GB para as VMs Windows e 12 GB para APP01/DB01
 4. Adicionar adaptador NAT e adaptador de rede interna `intnet` em cada VM
 5. Iniciar as VMs, testar a rede e tirar o snapshot baseline
 6. Documentar nome, papel, vCPU, RAM, disco e redes de cada VM
@@ -521,7 +521,7 @@ GPOs aplicadas em OUs específicas e validadas em clientes.
 Instalação do Ubuntu Server nas VMs APP01 e DB01.
 
 1. Criar as VMs com dois adaptadores (NAT e rede interna)
-2. Particionar: EFI 200 MB, / 20 GB ext4, /home 25 GB ext4 e swap
+2. Particionar o disco de 12 GB: EFI 200 MB, / 9 GB ext4, /home com o restante e swap 1 GB
 3. Instalar sem ambiente gráfico
 4. Configurar IP estático 192.168.10.20 no APP01 e 192.168.10.30 no DB01, com hostname
 5. Instalar SSH, atualizar o sistema e configurar o ufw

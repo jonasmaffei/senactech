@@ -55,8 +55,8 @@ VirtualBox 7+, ISO do sistema e prompt do host
 Criação e dimensionamento das VMs de servidor, com os recursos ajustados ao papel de cada uma.
 
 1. Criar as VMs DC01, APP01 e DB01
-2. Destinar 2 vCPUs e memória conforme o papel (ajustando ao host)
-3. Criar os discos virtuais: 60 GB (DC01) e 50 GB (APP01 e DB01)
+2. Destinar 1 vCPU e a memória padrão: 2 GB para Windows e 1024 MB para Linux
+3. Criar os discos virtuais: 40 GB para as VMs Windows e 12 GB para APP01/DB01
 4. Adicionar adaptador NAT e adaptador de rede interna em cada VM
 5. Iniciar as VMs, testar a rede e tirar o snapshot baseline
 
