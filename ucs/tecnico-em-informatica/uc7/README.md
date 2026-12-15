@@ -96,7 +96,7 @@ O **Projeto Integrador** é um **trabalho em grupo** que decorre ao longo do mó
 | :---: | :--- | :---: | :---: | :--- |
 | **1** | Fundamentos e Planejamento | 01-07 | 21 h | Redes, TCP/IP, hardware, RAID, virtualização, planejamento e plano diretor |
 | **2** | Windows Server | 08-15 | 24 h | Instalação, AD, controlador, UOs, DNS, DHCP, arquivos, quotas e GPOs |
-| **3** | Linux Server e Segurança | 16-25 | 30 h | Ubuntu, administração, usuários, SSH, DHCP, DNS, Apache/PHP, banco, segurança e backup |
+| **3** | Linux Server e Segurança | 16-25 | 30 h | Ubuntu, redes, usuários, SSH, DHCP, DNS, Apache/PHP, banco, segurança e backup |
 | **4** | Redes, Roteamento e Firewall | 26-29 | 12 h | Roteamento, NAT, pfSense, IIS e acesso remoto |
 
 ---
@@ -127,7 +127,7 @@ As datas consideram 29 encontros de 3 h em dias úteis, com 20/11/2026 (feriado 
 | **14** | 03/12/2026 (quinta-feira) | Compartilhamento de arquivos, permissões e quotas | **Matriz de permissões e relatório de testes de acesso.** |
 | **15** | 04/12/2026 (sexta-feira) | GPOs e políticas de segurança | **Catálogo de GPOs com objetivo, escopo, configuração e evidência de aplicação.** |
 | **16** | 07/12/2026 (segunda-feira) | Instalação e configuração inicial do Ubuntu Server | **Checklist de instalação do Ubuntu (APP01 e DB01) com particionamento, rede, SSH e evidências.** |
-| **17** | 09/12/2026 (quarta-feira) | Administração e operação do Linux | **Runbook de operação do Linux Server.** |
+| **17** | 09/12/2026 (quarta-feira) | Redes e configuração de redes no Linux | **Relatório de diagnóstico e configuração de rede do APP01 e do DB01.** |
 | **18** | 10/12/2026 (quinta-feira) | Usuários, grupos e permissões no Linux | **Relatório de contas, grupos e permissões, com testes de sudo.** |
 | **19** | 11/12/2026 (sexta-feira) | SSH e administração remota | **Checklist de SSH seguro com testes de acesso e bloqueio de root.** |
 | **20** | 14/12/2026 (segunda-feira) | DHCP no Linux | **Configuração do DHCP Linux comentada e evidência de concessão para o cliente.** |
@@ -181,12 +181,12 @@ As datas consideram 29 encontros de 3 h em dias úteis, com 20/11/2026 (feriado 
 
 ### Bloco 3 - Linux Server e Segurança (Aulas 16 a 25)
 
-> Ubuntu, administração, usuários, SSH, DHCP, DNS, Apache/PHP, banco, segurança e backup
+> Ubuntu, redes, usuários, SSH, DHCP, DNS, Apache/PHP, banco, segurança e backup
 
 | Aula | Tema | Apresentação | Guia | Atividade |
 | :---: | :--- | :---: | :---: | :---: |
 | **16** | Instalação e configuração inicial do Ubuntu Server | [Slides](aulas/bloco3/aula16/apresentacao_aula16.html) | [Guia](aulas/bloco3/aula16/README.md) | [Atividade](aulas/bloco3/aula16/atividade.md) |
-| **17** | Administração e operação do Linux | [Slides](aulas/bloco3/aula17/apresentacao_aula17.html) | [Guia](aulas/bloco3/aula17/README.md) | [Atividade](aulas/bloco3/aula17/atividade.md) |
+| **17** | Redes e configuração de redes no Linux | [Slides](aulas/bloco3/aula17/apresentacao_aula17.html) | [Guia](aulas/bloco3/aula17/README.md) | [Atividade](aulas/bloco3/aula17/atividade.md) |
 | **18** | Usuários, grupos e permissões no Linux | [Slides](aulas/bloco3/aula18/apresentacao_aula18.html) | [Guia](aulas/bloco3/aula18/README.md) | [Atividade](aulas/bloco3/aula18/atividade.md) |
 | **19** | SSH e administração remota | [Slides](aulas/bloco3/aula19/apresentacao_aula19.html) | [Guia](aulas/bloco3/aula19/README.md) | [Atividade](aulas/bloco3/aula19/atividade.md) |
 | **20** | DHCP no Linux | [Slides](aulas/bloco3/aula20/apresentacao_aula20.html) | [Guia](aulas/bloco3/aula20/README.md) | [Atividade](aulas/bloco3/aula20/atividade.md) |

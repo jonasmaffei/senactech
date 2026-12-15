@@ -53,12 +53,12 @@ aulas/
 
 ### Bloco 3 - Linux Server e Segurança
 
-> Aulas 16 a 25 | 30 h | Ubuntu, administração, usuários, SSH, DHCP, DNS, Apache/PHP, banco, segurança e backup
+> Aulas 16 a 25 | 30 h | Ubuntu, redes, usuários, SSH, DHCP, DNS, Apache/PHP, banco, segurança e backup
 
 | Aula | Tema | Apresentação | Guia |
 | :---: | :--- | :---: | :---: |
 | **16** | Instalação e configuração inicial do Ubuntu Server | [Slides](bloco3/aula16/apresentacao_aula16.html) | [Guia](bloco3/aula16/README.md) |
-| **17** | Administração e operação do Linux | [Slides](bloco3/aula17/apresentacao_aula17.html) | [Guia](bloco3/aula17/README.md) |
+| **17** | Redes e configuração de redes no Linux | [Slides](bloco3/aula17/apresentacao_aula17.html) | [Guia](bloco3/aula17/README.md) |
 | **18** | Usuários, grupos e permissões no Linux | [Slides](bloco3/aula18/apresentacao_aula18.html) | [Guia](bloco3/aula18/README.md) |
 | **19** | SSH e administração remota | [Slides](bloco3/aula19/apresentacao_aula19.html) | [Guia](bloco3/aula19/README.md) |
 | **20** | DHCP no Linux | [Slides](bloco3/aula20/apresentacao_aula20.html) | [Guia](bloco3/aula20/README.md) |

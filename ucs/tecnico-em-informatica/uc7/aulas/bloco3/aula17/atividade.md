@@ -1,6 +1,6 @@
-# Atividade - Aula 17: Administração e operação do Linux
+# Atividade - Aula 17: Redes e configuração de redes no Linux
 
-- **Entrega:** Runbook de operação do Linux Server, com rotinas de APT, systemd, cron, logs, disco e permissões.
+- **Entrega:** Relatório de diagnóstico e configuração de rede do APP01 e do DB01, com o antes, o depois e as evidências de teste.
 - **Formato:** individual ou em dupla, conforme orientação do docente
 - **Peso sugerido:** atividade do bloco
 
@@ -8,390 +8,336 @@
 
 ## Objetivo
 
-Operar o servidor Linux do laboratório com rotinas repetíveis: atualizar pacotes, controlar serviços, agendar tarefas com cron e systemd timer, analisar logs, verificar disco e revisar permissões.
+Diagnosticar uma falha de rede no Ubuntu Server, corrigir os adaptadores no VirtualBox, criar a configuração do Netplan e validar DHCP, IP fixo, rota padrão e DNS nas VMs APP01 e DB01.
 
 ## Contexto
 
-O servidor Linux já está no ar, mas a equipe precisa de rotinas para saber o que está rodando, quanto disco resta, o que falhou e como agendar tarefas sem depender de lembretes.
+Na Aula 16, o Ubuntu Server foi instalado com dois adaptadores: **NAT** e **Rede Interna `intnet`**. Porém, o **Adaptador 1 (NAT)** estava com o **cabo desconectado** durante a instalação. O instalador não ativou o cliente DHCP e o arquivo `/etc/netplan/50-cloud-init.yaml` **não foi criado**.
 
-**Dor:** O servidor Linux está no ar, mas não há rotinas de operação.  
-**Impacto:** A equipe não sabe o que está rodando, quanto disco resta ou o que falhou.  
-**Exemplo de solução:** Criar rotinas de processos, armazenamento, logs e agendamento de tarefas.  
-**Prioridade:** Importante
+**Dor:** O servidor Linux está instalado, mas sem rede e sem arquivo de configuração do Netplan.
+**Impacto:** Sem rede não há atualizações, SSH, DNS, acesso aos clientes nem publicação de serviços.
+**Exemplo de solução:** Reconectar o cabo no VirtualBox, criar o arquivo do Netplan e validar DHCP, IP fixo, rota e DNS.
+**Prioridade:** Essencial
 
-> Use a VM **APP01** da Aula 16, com Ubuntu Server 24.04, usuário `suporte` e senha `Senha@2026`.
-> Confirme a rede interna `intnet` antes de começar.
+> Use as VMs **APP01** e **DB01** da Aula 16, com Ubuntu Server 24.04, usuário `suporte` e senha `Senha@2026`.
+> Confirme no VirtualBox os dois adaptadores e o nome da rede interna `intnet`.
 
 ---
 
 ## O que deve ser entregue
 
-Um **runbook** em Markdown ou PDF contendo:
+Um **relatório de rede** em Markdown ou PDF contendo:
 
-1. As rotinas executadas, com os comandos usados.
-2. O horário de cada agendamento (cron ou systemd timer).
-3. As evidências de execução (saídas de comando, prints ou trechos de log).
-4. O que fazer quando cada rotina falhar.
-5. A comparação entre cron e systemd timer.
+1. O diagnóstico inicial das duas VMs.
+2. A correção feita no VirtualBox.
+3. O arquivo final do Netplan do APP01 e do DB01.
+4. Os testes de link, rota, internet e DNS.
+5. Uma tabela de **antes e depois**.
+6. Os problemas encontrados e como foram resolvidos.
+7. Uma conclusão sobre a importância de documentar endereçamento e configuração de rede.
 
-A entrega deve permitir que outra pessoa repita a operação sem ajuda.
+A entrega deve permitir que outra pessoa reproduza a correção sem ajuda.
 
 ---
 
 ## Roteiro prático
 
-### Etapa 1 - Atualizar o sistema e registrar a origem dos pacotes
+### Etapa 1 - Registrar o estado atual antes de alterar
 
-1. Confira os repositórios configurados:
+Ligue o APP01 e faça login no console. Execute e salve as saídas:
 
-   ```bash
-   cat /etc/apt/sources.list.d/ubuntu.sources
-   ```
+```bash
+ip -br link
+ip -br address
+ip route
+ls -l /etc/netplan/
+resolvectl status
+```
 
-2. Atualize a lista e instale as versões disponíveis:
+O relatório deve responder:
 
-   ```bash
-   sudo apt update
-   sudo apt upgrade -y
-   sudo apt full-upgrade -y
-   ```
+- O adaptador NAT recebeu endereço?
+- A rede interna tem endereço?
+- Existe rota padrão? Por qual interface?
+- O arquivo do Netplan existe?
+- Há servidor DNS configurado?
 
-3. Veja o que está instalado e o que pode ser removido:
-
-   ```bash
-   apt list --upgradable
-   sudo apt autoremove -y
-   sudo apt clean
-   ```
-
-4. Registre no runbook:
-
-   - data e hora da atualização;
-   - quantidade de pacotes atualizados;
-   - espaço liberado por `apt clean` (`df -h` antes e depois);
-   - qualquer erro exibido pelo APT.
-
-> O `update` atualiza a lista de pacotes. O `upgrade` instala as versões novas. O `full-upgrade`
-> também resolve mudanças de dependências. O `autoremove` remove pacotes que não são mais necessários.
+> Se o arquivo não existir, registre a saída de `ls -l /etc/netplan/` como evidência do problema.
 
 ---
 
-### Etapa 2 - Criar uma rotina própria e executá-la como serviço systemd
+### Etapa 2 - Corrigir os adaptadores no VirtualBox
 
-1. Crie o diretório de logs e o script da rotina:
+Na VM desligada:
 
-   ```bash
-   sudo mkdir -p /var/log/nexatech
-   sudo tee /usr/local/bin/rotina-nexatech.sh >/dev/null <<'EOF'
-   #!/usr/bin/env bash
-   set -euo pipefail
-   LOG=/var/log/nexatech/rotina.log
-   mkdir -p /var/log/nexatech
-   {
-     echo "== $(date '+%F %T') =="
-     echo "host: $(hostname)"
-     echo "uptime: $(uptime -p)"
-     echo "disco /:"
-     df -h /
-   } >> "$LOG"
-   EOF
-   sudo chmod 750 /usr/local/bin/rotina-nexatech.sh
-   ```
+1. Abra **Configurações → Rede**.
+2. Confirme:
+   - **Adaptador 1:** `NAT`, **Cabo conectado** marcado;
+   - **Adaptador 2:** `Rede Interna`, nome `intnet`, **Cabo conectado** marcado.
+3. Registre um print da tela.
 
-2. Teste o script manualmente:
+Pelo terminal do host, os comandos equivalentes são:
 
-   ```bash
-   sudo /usr/local/bin/rotina-nexatech.sh
-   sudo tail -n 20 /var/log/nexatech/rotina.log
-   ```
+```powershell
+VBoxManage modifyvm "APP01" --nic1 nat --cableconnected1 on
+VBoxManage modifyvm "APP01" --nic2 intnet --intnet2 intnet --cableconnected2 on
+VBoxManage showvminfo "APP01" | Select-String "NIC 1|NIC 2"
+```
 
-3. Crie a unit do serviço:
+Se a VM estiver ligada:
 
-   ```bash
-   sudo tee /etc/systemd/system/rotina-nexatech.service >/dev/null <<'EOF'
-   [Unit]
-   Description=Rotina de operacao NexaTech
-   After=network.target
+```powershell
+VBoxManage controlvm "APP01" setlinkstate1 on
+```
 
-   [Service]
-   Type=oneshot
-   ExecStart=/usr/local/bin/rotina-nexatech.sh
-   User=root
-
-   [Install]
-   WantedBy=multi-user.target
-   EOF
-   ```
-
-4. Recarregue o systemd, habilite e execute:
-
-   ```bash
-   sudo systemctl daemon-reload
-   sudo systemctl enable --now rotina-nexatech.service
-   sudo systemctl status rotina-nexatech.service --no-pager
-   sudo journalctl -u rotina-nexatech.service --no-pager
-   ```
-
-5. Registre as saídas de `systemctl is-enabled` e `systemctl is-active`.
+Explique no relatório a diferença entre `modifyvm` e `controlvm`.
 
 ---
 
-### Etapa 3 - Praticar cron com rotinas reais
+### Etapa 3 - Criar o arquivo do Netplan no APP01
 
-O cron é indicado para tarefas simples e periódicas. Use **caminhos absolutos** e redirecione a saída para um log, porque o ambiente do cron é mínimo.
-
-1. Crie o script de backup do `/etc`:
+1. Confira os nomes reais das interfaces:
 
    ```bash
-   sudo tee /usr/local/bin/backup-nexatech.sh >/dev/null <<'EOF'
-   #!/usr/bin/env bash
-   set -euo pipefail
-
-   DATA=$(date +%F)
-   DEST=/var/backups/nexatech
-   LOG=/var/log/nexatech/backup.log
-
-   mkdir -p "$DEST" /var/log/nexatech
-   if tar -czf "$DEST/etc-$DATA.tar.gz" /etc; then
-     STATUS=OK
-   else
-     STATUS=WARN
-   fi
-   find "$DEST" -type f -name 'etc-*.tar.gz' -mtime +7 -delete
-   echo "$(date '+%F %T') backup $STATUS: $DEST/etc-$DATA.tar.gz" >> "$LOG"
-   EOF
-   sudo chmod 750 /usr/local/bin/backup-nexatech.sh
-   sudo mkdir -p /var/backups/nexatech
+   ip -br link
    ```
 
-   > O `tar` pode avisar que um arquivo de `/etc` mudou durante a leitura. Em um servidor em uso,
-   > isso é normal; o backup é concluído.
-
-2. Abra o crontab do root:
+2. Crie o arquivo com permissão restrita:
 
    ```bash
-   sudo crontab -e
+   sudo install -m 600 /dev/null /etc/netplan/50-cloud-init.yaml
+   sudo nano /etc/netplan/50-cloud-init.yaml
    ```
 
-3. Adicione as rotinas abaixo. Ajuste o editor se necessário.
+3. Preencha com a configuração abaixo, ajustando os nomes se necessário:
 
-   ```cron
-   SHELL=/bin/bash
-   PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-
-   # Backup diário do /etc às 02:00
-   0 2 * * * /usr/local/bin/backup-nexatech.sh >> /var/log/nexatech/backup.log 2>&1
-
-   # Limpeza de arquivos antigos de /tmp todos os dias às 03:30
-   30 3 * * * /usr/bin/find /tmp -type f -atime +2 -delete
-
-   # Relatório de disco toda segunda-feira às 07:00
-   0 7 * * 1 /usr/bin/df -h > /var/log/nexatech/disco-semanal.log
-
-   # Registrar o horário de cada boot
-   @reboot /usr/bin/uptime >> /var/log/nexatech/boot.log
-
-   # Teste rápido: executar a rotina a cada 2 minutos (remova depois da evidência)
-   */2 * * * * /usr/local/bin/rotina-nexatech.sh >> /var/log/nexatech/rotina-cron.log 2>&1
+   ```yaml
+   network:
+     version: 2
+     renderer: networkd
+     ethernets:
+       enp0s3:
+         dhcp4: true
+       enp0s8:
+         dhcp4: false
+         addresses:
+           - 192.168.10.20/24
+         nameservers:
+           addresses: [192.168.10.2, 1.1.1.1]
    ```
 
-4. Salve e confira o crontab:
+4. Explique no relatório:
 
-   ```bash
-   sudo crontab -l
-   ```
-
-5. Aguarde alguns minutos e comprove a execução:
-
-   ```bash
-   sudo tail -n 20 /var/log/nexatech/rotina-cron.log
-   sudo grep CRON /var/log/syslog | tail -n 20
-   sudo journalctl -u cron --since "10 minutes ago" --no-pager
-   ls -lh /var/backups/nexatech
-   ```
-
-6. Depois de registrar a evidência, remova a linha de teste de 2 minutos e deixe apenas os
-   agendamentos definitivos.
-
-#### Desafios de cron
-
-Resolva e registre no runbook:
-
-1. Agende a rotina `rotina-nexatech.sh` para rodar **a cada 10 minutos**.
-2. Agende um relatório de uso de disco para **toda sexta-feira às 18:00**, gravando em
-   `/var/log/nexatech/disco-sexta.log`.
-3. Agende a limpeza de arquivos de `/tmp` com mais de **3 dias** para **todo dia às 04:15**.
-4. Explique por que o cron precisa de caminhos absolutos e de `>> arquivo 2>&1`.
-5. Teste o que acontece se o script não tiver permissão de execução e registre o erro.
+   - por que o adaptador NAT usa DHCP;
+   - por que a rede interna usa IP fixo;
+   - por que a rota padrão não deve ser declarada na rede interna nesta aula.
 
 ---
 
-### Etapa 4 - Criar o equivalente com systemd timer
+### Etapa 4 - Aplicar a configuração com segurança
 
-O systemd timer registra a execução no journal e pode recuperar tarefas perdidas com `Persistent=true`.
+```bash
+sudo netplan generate
+sudo netplan try
+sudo netplan apply
+```
 
-1. Crie o serviço de backup:
+Se ocorrer erro:
 
-   ```bash
-   sudo tee /etc/systemd/system/backup-nexatech.service >/dev/null <<'EOF'
-   [Unit]
-   Description=Backup diario do /etc da NexaTech
+```bash
+sudo netplan --debug apply
+```
 
-   [Service]
-   Type=oneshot
-   ExecStart=/usr/local/bin/backup-nexatech.sh
-   User=root
-   EOF
-   ```
+Registre a mensagem e a correção. Depois, valide:
 
-2. Crie o timer:
+```bash
+ip -br address
+ip route
+networkctl status
+resolvectl status
+```
 
-   ```bash
-   sudo tee /etc/systemd/system/backup-nexatech.timer >/dev/null <<'EOF'
-   [Unit]
-   Description=Agenda o backup diario da NexaTech
+O APP01 deve ficar com:
 
-   [Timer]
-   OnCalendar=daily
-   Persistent=true
-   Unit=backup-nexatech.service
-
-   [Install]
-   WantedBy=timers.target
-   EOF
-   ```
-
-3. Ative e valide:
-
-   ```bash
-   sudo systemctl daemon-reload
-   sudo systemctl enable --now backup-nexatech.timer
-   systemctl list-timers --all
-   systemctl is-active backup-nexatech.timer
-   systemctl is-enabled backup-nexatech.timer
-   sudo journalctl -u backup-nexatech.service --no-pager
-   ```
-
-4. Se o backup também estiver no cron, remova a linha do cron para não gerar duas execuções.
-   Registre no runbook qual mecanismo ficou responsável por cada rotina.
+| Item | Valor esperado |
+| :--- | :--- |
+| Adaptador NAT | Endereço DHCP, normalmente `10.0.2.15/24` |
+| Adaptador interno | `192.168.10.20/24` |
+| Rota padrão | `default via 10.0.2.2 dev enp0s3` |
+| DNS | Servidores do DHCP ou `192.168.10.2` e `1.1.1.1` |
 
 ---
 
-### Etapa 5 - Analisar logs e identificar um erro
+### Etapa 5 - Testar a rede em camadas
 
-1. Consulte os logs do serviço e do sistema:
+Execute e registre:
 
-   ```bash
-   sudo journalctl -u rotina-nexatech.service --no-pager
-   sudo journalctl -b -p err
-   sudo journalctl --since "1 hour ago"
-   sudo tail -n 30 /var/log/syslog
-   sudo tail -n 30 /var/log/auth.log
-   ```
+```bash
+ping -c 3 10.0.2.2
+ping -c 3 1.1.1.1
+getent hosts archive.ubuntu.com
+dig +short archive.ubuntu.com
+```
 
-2. Provoque um erro controlado: remova temporariamente a permissão de execução do script:
+Interpretação:
 
-   ```bash
-   sudo chmod -x /usr/local/bin/rotina-nexatech.sh
-   sudo systemctl start rotina-nexatech.service
-   sudo systemctl status rotina-nexatech.service --no-pager
-   sudo journalctl -u rotina-nexatech.service --no-pager
-   ```
+- Se o gateway `10.0.2.2` responde, o link e o endereço estão corretos.
+- Se `1.1.1.1` responde, a rota e o NAT estão corretos.
+- Se o nome não resolve, o problema está no DNS.
+- Se nada responde, volte ao `ip route` e ao estado do cabo.
 
-3. Identifique no log a mensagem de erro (por exemplo, `203/EXEC`) e corrija:
+Teste também a comunicação com o DB01:
 
-   ```bash
-   sudo chmod +x /usr/local/bin/rotina-nexatech.sh
-   sudo systemctl start rotina-nexatech.service
-   sudo systemctl status rotina-nexatech.service --no-pager
-   ```
+```bash
+ping -c 3 192.168.10.30
+```
 
-4. Registre no runbook:
-
-   - o erro encontrado;
-   - o comando que revelou o erro;
-   - a causa;
-   - a correção aplicada.
+> Se o DB01 ainda estiver desligado ou sem configuração, registre a limitação e repita o teste depois da Etapa 6.
 
 ---
 
-### Etapa 6 - Verificar disco, processos e permissões
+### Etapa 6 - Repetir no DB01
 
-1. Verifique o espaço e as montagens:
+No DB01, crie o arquivo com o endereço `192.168.10.30/24`:
 
-   ```bash
-   df -h
-   du -sh /var/log /var/cache/apt /var/backups
-   lsblk
-   findmnt
-   ```
+```yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      dhcp4: true
+    enp0s8:
+      dhcp4: false
+      addresses:
+        - 192.168.10.30/24
+      nameservers:
+        addresses: [192.168.10.2, 1.1.1.1]
+```
 
-2. Verifique os processos que mais consomem recursos:
+Aplique e valide:
 
-   ```bash
-   ps aux --sort=-%cpu | head
-   ps aux --sort=-%mem | head
-   free -h
-   uptime
-   ```
-
-3. Confira as permissões dos scripts e dos diretórios:
-
-   ```bash
-   ls -l /usr/local/bin/rotina-nexatech.sh /usr/local/bin/backup-nexatech.sh
-   namei -l /usr/local/bin/rotina-nexatech.sh
-   sudo ls -ld /var/log/nexatech /var/backups/nexatech
-   ```
-
-4. Se `/` estiver acima de 80%, registre no runbook qual diretório está consumindo espaço e a
-   ação tomada (limpeza de cache, rotação de logs ou aumento do disco).
+```bash
+sudo chmod 600 /etc/netplan/50-cloud-init.yaml
+sudo netplan generate
+sudo netplan try
+sudo netplan apply
+ip -br address
+ip route
+ping -c 3 10.0.2.2
+ping -c 3 192.168.10.20
+```
 
 ---
 
-## Modelo de runbook
+### Etapa 7 - Comprovar a persistência
 
-Preencha a tabela abaixo no documento de entrega:
+Reinicie as VMs:
 
-| Rotina | Comando/script | Agendamento | Evidência | Se falhar |
+```bash
+sudo reboot
+```
+
+Depois do boot, execute novamente:
+
+```bash
+ip -br address
+ip route
+resolvectl status
+```
+
+A configuração deve voltar automaticamente. Se não voltar, investigue:
+
+- o arquivo está em `/etc/netplan/`?
+- a permissão é `600`?
+- o YAML tem TAB ou indentação incorreta?
+- há outro arquivo de Netplan conflitante?
+- o renderer ativo é o `networkd`?
+
+---
+
+### Etapa 8 - Provocar e diagnosticar uma falha controlada
+
+Com a VM ligada, desconecte o cabo do Adaptador 1 pelo menu do VirtualBox ou pelo terminal do host:
+
+```powershell
+VBoxManage controlvm "APP01" setlinkstate1 off
+```
+
+No Ubuntu, observe:
+
+```bash
+ip -br link
+ip -br address
+ip route
+ping -c 3 1.1.1.1
+```
+
+Reconecte:
+
+```powershell
+VBoxManage controlvm "APP01" setlinkstate1 on
+```
+
+Explique no relatório:
+
+- o que mudou em `ip -br link`;
+- se o endereço DHCP permaneceu ou foi perdido;
+- por que esse teste se parece com o problema da Aula 16.
+
+---
+
+## Modelo de relatório
+
+Preencha a tabela no documento de entrega:
+
+| Item | APP01 (antes) | APP01 (depois) | DB01 (antes) | DB01 (depois) |
 | :--- | :--- | :--- | :--- | :--- |
-| Atualização de pacotes | `apt update/upgrade` | manual ou semanal | saída do APT e `df -h` | conferir repositórios e espaço |
-| Rotina de operação | `/usr/local/bin/rotina-nexatech.sh` | systemd/cron | `journalctl` e `/var/log/nexatech/rotina.log` | `systemctl status` e permissões |
-| Backup do `/etc` | `/usr/local/bin/backup-nexatech.sh` | timer diário ou cron 02:00 | `ls -lh /var/backups/nexatech` | conferir `tar`, espaço e log |
-| Limpeza do `/tmp` | `find /tmp -type f -atime +2 -delete` | cron 03:30 | `grep CRON /var/log/syslog` | revisar caminho e permissão |
-| Relatório de disco | `df -h` | cron segunda 07:00 | `/var/log/nexatech/disco-semanal.log` | conferir crontab e PATH |
-| Registro de boot | `uptime` | `@reboot` | `/var/log/nexatech/boot.log` | conferir se o cron está ativo |
+| Adaptador NAT | | | | |
+| Cabo do Adaptador 1 | | | | |
+| Interface interna | | | | |
+| IP da rede interna | | | | |
+| Rota padrão | | | | |
+| Arquivo do Netplan | | | | |
+| DNS | | | | |
+| Internet (`ping 1.1.1.1`) | | | | |
+| Resolução de nomes | | | | |
+| Comunicação entre VMs | | | | |
 
 Inclua também:
 
 - nome do servidor, IP e data;
-- responsável pela operação;
-- horário de início e fim da atividade;
-- principais dificuldades e como foram resolvidas.
+- responsável pela atividade;
+- horário de início e fim;
+- principais dificuldades e como foram resolvidas;
+- print dos adaptadores do VirtualBox.
 
 ---
 
 ## Evidências esperadas
 
-- Saída de `cat /etc/apt/sources.list.d/ubuntu.sources`.
-- Saída de `apt list --upgradable` e do `apt upgrade`.
-- `systemctl status` e `journalctl` do serviço `rotina-nexatech`.
-- `sudo crontab -l` com as rotinas agendadas.
-- Trecho de `/var/log/syslog` mostrando a execução do cron.
-- Arquivo de backup em `/var/backups/nexatech` com data.
-- `systemctl list-timers --all` e `journalctl -u backup-nexatech.service`.
-- `df -h`, `du -sh`, `lsblk` e `namei -l` dos scripts.
-- Registro do erro provocado e da correção.
-- Runbook preenchido.
+- Print dos dois adaptadores no VirtualBox, com o cabo conectado.
+- `ip -br link` e `ip -br address` antes da correção.
+- `ls -l /etc/netplan/` comprovando a ausência do arquivo.
+- Conteúdo final de `/etc/netplan/50-cloud-init.yaml` nas duas VMs.
+- Saída de `netplan try` e `netplan apply`.
+- `ip route` com a rota padrão pelo NAT.
+- `ping 10.0.2.2`, `ping 1.1.1.1`, `getent hosts` e `dig`.
+- Teste de comunicação entre APP01 e DB01.
+- Saída após o reinício.
+- Teste de desconexão e reconexão do cabo.
+- Relatório preenchido.
 
 ---
 
 ## Para refletir
 
-1. Qual a diferença prática entre cron e systemd timer para uma tarefa que precisa de log e reinício automático?
-2. Por que um script que funciona no terminal pode falhar no cron?
-3. O que acontece se duas rotinas de backup rodarem ao mesmo tempo? Como evitar?
-4. Por que `/` acima de 80% exige ação mesmo que o servidor ainda esteja respondendo?
-5. Por que o script deve ter permissão de execução e caminho absoluto?
+1. Por que uma VM pode estar ligada e mesmo assim não ter rede? Cite duas camadas diferentes envolvidas no problema.
+2. Qual a diferença entre um endereço fornecido por DHCP e um endereço configurado manualmente no Netplan?
+3. Por que duas rotas padrão podem quebrar a saída para a internet?
+4. Se `ping 1.1.1.1` funciona, mas `ping archive.ubuntu.com` falha, qual é o problema provável?
+5. Por que o arquivo do Netplan deve ter permissão `600`?
+6. O que deve ser documentado para que outra pessoa consiga reconstruir a rede do laboratório?
 
 ---
 
@@ -399,12 +345,12 @@ Inclua também:
 
 | Critério | Peso sugerido |
 | :--- | :---: |
-| Rotinas de APT e systemd funcionando e documentadas | 20% |
-| Rotinas de cron corretas, com caminhos absolutos e logs | 30% |
-| Timer systemd configurado e validado | 15% |
-| Análise de logs e correção do erro provocado | 15% |
-| Verificação de disco, permissões e organização | 10% |
-| Runbook claro, completo e reproduzível | 10% |
+| Diagnóstico inicial correto do APP01 e do DB01 | 20% |
+| Correção dos adaptadores e do cabo no VirtualBox | 15% |
+| Arquivo do Netplan correto, com DHCP no NAT e IP fixo na rede interna | 25% |
+| Testes de endereço, rota, internet e DNS documentados | 20% |
+| Persistência após reinício e teste de falha controlada | 10% |
+| Relatório claro, com antes e depois e conclusão | 10% |
 
 ---
 

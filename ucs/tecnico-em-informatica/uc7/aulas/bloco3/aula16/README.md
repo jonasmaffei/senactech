@@ -77,14 +77,14 @@ Instalação do Ubuntu Server nas VMs APP01 e DB01.
 
 Entrega o servidor Linux base da NexaTech.
 
-**O que fica em aberto:** Aprender a operar serviços, processos, logs e agendamentos.
+**O que fica em aberto:** Diagnosticar e configurar a rede do servidor Linux.
 
 **Impacto de negócio:** Padroniza a instalação e reduz erros na operação do servidor Linux.
 
 
 ## Próxima aula
 
-**Aula 17 - Administração e operação do Linux.** Operar serviços, processos, armazenamento, logs e agendamentos em um servidor Linux.
+**Aula 17 - Redes e configuração de redes no Linux.** Diagnosticar a conectividade, criar o Netplan e configurar DHCP no NAT e IP fixo na rede interna.
 
 ---
 

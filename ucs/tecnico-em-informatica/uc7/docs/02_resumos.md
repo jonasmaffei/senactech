@@ -196,17 +196,17 @@ A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e banco de da
 
 **Entrega:** Checklist de instalação do Ubuntu (APP01 e DB01) com particionamento, rede, SSH e evidências.
 
-## Aula 17 - Administração e operação do Linux
+## Aula 17 - Redes e configuração de redes no Linux
 
-Operar serviços, processos, armazenamento, logs e agendamentos em um servidor Linux.
+Diagnosticar a conectividade do Ubuntu Server e configurar as interfaces de rede com Netplan, usando DHCP no adaptador NAT e IP fixo na rede interna, com rotas e DNS validados.
 
-O servidor Linux já está no ar, mas a equipe precisa de rotinas para saber O que éstá rodando, quanto disco resta, o que falhou e como agendar tarefas sem depender de lembretes.
+A instalação da Aula 16 terminou sem rede no APP01 porque o Adaptador 1 (NAT) estava com o cabo desconectado no VirtualBox. O instalador não ativou o DHCP e o arquivo do Netplan não foi criado.
 
-**Dor e solução:** O servidor Linux está no ar, mas não há rotinas de operação. Impacto: A equipe não sabe o que está rodando, quanto disco resta ou o que falhou. Solução: Criar rotinas de processos, armazenamento, logs e agendamento de tarefas. Prioridade: Importante.
+**Dor e solução:** O servidor Linux foi instalado, mas está sem rede e sem arquivo de configuração do Netplan. Impacto: Sem rede não há atualizações, SSH, DNS, acesso aos clientes nem publicação de serviços. Solução: Reconectar o cabo no VirtualBox, criar o arquivo do Netplan e validar DHCP, IP fixo, rota e DNS. Prioridade: Essencial.
 
-**Conceitos principais:** APT: sources.list, update, upgrade e remoção de pacotes; systemd: units, enable, start, status e journalctl; Processos: ps, top, htop e kill; Disco: df, du, lsblk, mount e LVM; Permissões: chmod, chown e umask.
+**Conceitos principais:** Endereçamento IPv4; DHCP e IP fixo; modos de rede do VirtualBox (NAT, Rede Interna e Bridge); Netplan e YAML; interfaces previsíveis; rotas e DNS; diagnóstico com `ip`, `networkctl`, `resolvectl`, `ping` e `dig`.
 
-**Entrega:** Runbook de operação do Linux Server.
+**Entrega:** Relatório de diagnóstico e configuração de rede do APP01 e do DB01.
 
 ## Aula 18 - Usuários, grupos e permissões no Linux
 

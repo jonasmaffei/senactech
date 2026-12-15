@@ -12,7 +12,7 @@ BLOCO 2 - WINDOWS SERVER
 A08 Instalação e configuração inicial do Windows Server -> A09 Active Directory Domain Services -> A10 Controlador de domínio e ingresso de clientes -> A11 Unidades organizacionais, grupos e usuários -> A12 DNS no Windows Server -> A13 DHCP no Windows Server -> A14 Compartilhamento de arquivos, permissões e quotas -> A15 GPOs e políticas de segurança
 
 BLOCO 3 - LINUX SERVER E SEGURANÇA
-A16 Instalação e configuração inicial do Ubuntu Server -> A17 Administração e operação do Linux -> A18 Usuários, grupos e permissões no Linux -> A19 SSH e administração remota -> A20 DHCP no Linux -> A21 DNS no Linux -> A22 Servidor web Apache + PHP -> A23 Banco de dados e integração da aplicação -> A24 Segurança em servidores Linux -> A25 Backup, continuidade e recuperação de dados
+A16 Instalação e configuração inicial do Ubuntu Server -> A17 Redes e configuração de redes no Linux -> A18 Usuários, grupos e permissões no Linux -> A19 SSH e administração remota -> A20 DHCP no Linux -> A21 DNS no Linux -> A22 Servidor web Apache + PHP -> A23 Banco de dados e integração da aplicação -> A24 Segurança em servidores Linux -> A25 Backup, continuidade e recuperação de dados
 
 BLOCO 4 - REDES, ROTEAMENTO E FIREWALL
 A26 Roteamento e NAT -> A27 pfSense: instalação e configuração inicial -> A28 pfSense: firewall, NAT e liberação de internet -> A29 Serviços web (IIS), acesso remoto e administração
@@ -133,15 +133,15 @@ A26 Roteamento e NAT -> A27 pfSense: instalação e configuração inicial -> A2
 * **Dor e solução:** A NexaTech vai usar um servidor Linux de baixo custo para DNS, web e banco de dados. Impacto: Uma instalação sem documentação e sem rede configurada compromete todos os serviços. Solução: Instalar o Ubuntu Server sem interface gráfica, com particionamento, IP fixo, SSH e atualizações. Prioridade: Importante.
 * **Conceito/fundamento:** Ubuntu Server 24.04 LTS sem ambiente gráfico; Particionamento EFI, /, /home e swap; Usuários, root e sudo; Rede estática em /etc/netplan/50-cloud-init.yaml.
 * **O que se aprende:** Instalar o Ubuntu Server sem interface gráfica nas VMs APP01 e DB01, particionar o disco e configurar rede, SSH e atualizações.
-* **Problema em aberto:** Aprender a operar serviços, processos, logs e agendamentos.
+* **Problema em aberto:** Diagnosticar e configurar a rede do servidor Linux.
 * **Impacto de negócio:** Padroniza a instalação e reduz erros na operação do servidor Linux.
 
-### Aula 17 - Administração e operação do Linux
-* **Dor e solução:** O servidor Linux está no ar, mas não há rotinas de operação. Impacto: A equipe não sabe o que está rodando, quanto disco resta ou o que falhou. Solução: Criar rotinas de processos, armazenamento, logs e agendamento de tarefas. Prioridade: Importante.
-* **Conceito/fundamento:** APT: sources.list, update, upgrade e remoção de pacotes; systemd: units, enable, start, status e journalctl; Processos: ps, top, htop e kill; Disco: df, du, lsblk, mount e LVM.
-* **O que se aprende:** Operar serviços, processos, armazenamento, logs e agendamentos em um servidor Linux.
-* **Problema em aberto:** Com a operação sob controle, é preciso separar contas, grupos e permissões.
-* **Impacto de negócio:** Rotinas documentadas reduzem dependência de pessoas e tempo de recuperação.
+### Aula 17 - Redes e configuração de redes no Linux
+* **Dor e solução:** O servidor Linux foi instalado, mas está sem rede e sem arquivo de configuração do Netplan. Impacto: Sem rede não há atualizações, SSH, DNS, acesso aos clientes nem publicação de serviços. Solução: Reconectar o cabo no VirtualBox, criar o arquivo do Netplan e validar DHCP, IP fixo, rota e DNS. Prioridade: Essencial.
+* **Conceito/fundamento:** Endereçamento IPv4; DHCP e IP fixo; modos de rede do VirtualBox (NAT, Rede Interna e Bridge); Netplan e YAML; interfaces previsíveis; rotas e DNS.
+* **O que se aprende:** Diagnosticar a conectividade do Ubuntu Server e configurar as interfaces de rede com Netplan, com DHCP no NAT e IP fixo na rede interna.
+* **Problema em aberto:** Com a rede estável, é preciso separar contas, grupos e permissões.
+* **Impacto de negócio:** Uma rede documentada e testada evita indisponibilidade de serviços por configuração ausente ou cabo desconectado.
 
 ### Aula 18 - Usuários, grupos e permissões no Linux
 * **Dor e solução:** O servidor Linux terá vários serviços e as contas não estão separadas. Impacto: Usuários com privilégios demais ampliam o impacto de erros e invasões. Solução: Criar usuários e grupos, aplicar permissões e usar sudo com o menor privilégio. Prioridade: Essencial.

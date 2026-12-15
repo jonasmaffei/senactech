@@ -28,7 +28,7 @@
 | **14** | 03/12/2026 (quinta-feira) | 2 | Compartilhamento de arquivos, permissões e quotas | **Matriz de permissões e relatório de testes de acesso.** |
 | **15** | 04/12/2026 (sexta-feira) | 2 | GPOs e políticas de segurança | **Catálogo de GPOs com objetivo, escopo, configuração e evidência de aplicação.** |
 | **16** | 07/12/2026 (segunda-feira) | 3 | Instalação e configuração inicial do Ubuntu Server | **Checklist de instalação do Ubuntu (APP01 e DB01) com particionamento, rede, SSH e evidências.** |
-| **17** | 09/12/2026 (quarta-feira) | 3 | Administração e operação do Linux | **Runbook de operação do Linux Server.** |
+| **17** | 09/12/2026 (quarta-feira) | 3 | Redes e configuração de redes no Linux | **Relatório de diagnóstico e configuração de rede do APP01 e do DB01.** |
 | **18** | 10/12/2026 (quinta-feira) | 3 | Usuários, grupos e permissões no Linux | **Relatório de contas, grupos e permissões, com testes de sudo.** |
 | **19** | 11/12/2026 (sexta-feira) | 3 | SSH e administração remota | **Checklist de SSH seguro com testes de acesso e bloqueio de root.** |
 | **20** | 14/12/2026 (segunda-feira) | 3 | DHCP no Linux | **Configuração do DHCP Linux comentada e evidência de concessão para o cliente.** |
@@ -532,36 +532,40 @@ Instalação do Ubuntu Server nas VMs APP01 e DB01.
 
 **Ferramentas:** 
 
-### Aula 17 - Administração e operação do Linux (09/12/2026 (quarta-feira))
+### Aula 17 - Redes e configuração de redes no Linux (09/12/2026 (quarta-feira))
 
-**Objetivo:** Operar serviços, processos, armazenamento, logs e agendamentos em um servidor Linux.
+**Objetivo:** Diagnosticar a conectividade do Ubuntu Server e configurar as interfaces de rede com Netplan, usando DHCP no adaptador NAT e IP fixo na rede interna, com rotas e DNS validados.
 
-**Situação de aprendizagem:** O servidor Linux já está no ar, mas a equipe precisa de rotinas para saber O que éstá rodando, quanto disco resta, o que falhou e como agendar tarefas sem depender de lembretes.
+**Situação de aprendizagem:** A instalação da Aula 16 terminou sem rede no APP01 porque o Adaptador 1 (NAT) estava com o cabo desconectado no VirtualBox. O instalador não ativou o DHCP e o arquivo do Netplan não foi criado.
 
-**Dor e solução:** O servidor Linux está no ar, mas não há rotinas de operação. Impacto: A equipe não sabe o que está rodando, quanto disco resta ou o que falhou. Solução: Criar rotinas de processos, armazenamento, logs e agendamento de tarefas. Prioridade: Importante.
+**Dor e solução:** O servidor Linux foi instalado, mas está sem rede e sem arquivo de configuração do Netplan. Impacto: Sem rede não há atualizações, SSH, DNS, acesso aos clientes nem publicação de serviços. Solução: Reconectar o cabo no VirtualBox, criar o arquivo do Netplan e validar DHCP, IP fixo, rota e DNS. Prioridade: Essencial.
 
 **Tópicos:**
-- APT: sources.list, update, upgrade e remoção de pacotes
-- systemd: units, enable, start, status e journalctl
-- Processos: ps, top, htop e kill
-- Disco: df, du, lsblk, mount e LVM
-- Permissões: chmod, chown e umask
-- Logs em /var/log e logrotate
-- cron e systemd timers
-- Chaves SSH e sessões persistentes com tmux/screen
+- Endereçamento IPv4: IP, máscara, CIDR, gateway e DNS
+- DHCP e IP fixo: quando usar cada um
+- Modos de rede do VirtualBox: NAT, Rede Interna e Bridge
+- Adaptadores, cabo conectado e nomes `intnet`
+- Interfaces previsíveis no Linux (`enp0s3`, `enp0s8`)
+- Netplan: estrutura YAML, `dhcp4`, `addresses`, `routes` e `nameservers`
+- Diagnóstico com `ip`, `networkctl`, `resolvectl`, `ss`, `ping` e `dig`
+- Rota padrão única, conflito de gateway e falhas de DNS
+- Persistência da configuração e validação após reinício
 
 **Prática:**
-Rotinas de operação e um serviço próprio rodando sob systemd.
+Recuperação da rede do APP01 e repetição no DB01.
 
-1. Configurar os repositórios e atualizar o sistema com APT
-2. Criar um serviço systemd simples
-3. Agendar um backup com systemd timer
-4. Analisar logs e identificar um erro
-5. Verificar uso de disco e permissões de arquivos
+1. Conferir no VirtualBox os dois adaptadores e o estado do cabo
+2. Coletar o estado atual com `ip -br a`, `ip route` e `ls /etc/netplan/`
+3. Identificar que o arquivo do Netplan não existe e criar `50-cloud-init.yaml`
+4. Manter `dhcp4: true` no adaptador NAT e IP fixo `192.168.10.20/24` na rede interna
+5. Aplicar com `netplan try` e `netplan apply` e conferir o endereço e a rota
+6. Testar internet, DNS e comunicação com as outras VMs
+7. Repetir no DB01 com `192.168.10.30/24`
+8. Registrar o antes e o depois no relatório de rede
 
-**Entrega:** Runbook de operação do Linux Server.
+**Entrega:** Relatório de diagnóstico e configuração de rede do APP01 e do DB01.
 
-**Ferramentas:** 
+**Ferramentas:** VirtualBox, Netplan, systemd-networkd, systemd-resolved, iproute2, `dig` e `ping`
 
 ### Aula 18 - Usuários, grupos e permissões no Linux (10/12/2026 (quinta-feira))
 

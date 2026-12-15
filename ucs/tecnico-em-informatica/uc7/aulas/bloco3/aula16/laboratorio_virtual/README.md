@@ -148,10 +148,13 @@ Com a VM `APP01` selecionada, abra **Configurações**:
    - Se a tela não aparecer, o instalador seguirá com a instalação padrão.
 6. **Rede:**
    - O instalador deve listar as duas interfaces.
+   - Confirme no VirtualBox que o **Adaptador 1 (NAT)** está com o **cabo conectado** antes de iniciar a instalação.
    - Deixe o adaptador **NAT** em **DHCP** para ter internet durante a instalação.
    - No adaptador da **rede interna**, pode manter DHCP ou deixar sem configuração; se aparecer
      *timeout*, prossiga. O IP fixo será configurado depois com Netplan.
    - Anote os nomes das interfaces exibidos (ex.: `enp0s3` e `enp0s8`).
+   - Se a tela de rede não mostrar IP no adaptador NAT, **não continue**: confira o cabo no
+     Adaptador 1. Sem DHCP, o arquivo do Netplan pode não ser criado.
 7. **Proxy HTTP:** deixe em branco.
 8. **Mirror do apt:** mantenha o padrão ou use um mirror brasileiro, por exemplo
    `http://br.archive.ubuntu.com/ubuntu`.
@@ -294,6 +297,10 @@ Resultado esperado:
 > Os nomes podem variar. Use exatamente os nomes que aparecerem no `ip -br a`.
 > Se o arquivo do Netplan tiver outro nome (ex.: `00-installer-config.yaml`), edite o arquivo
 > listado em `/etc/netplan/` em vez do `50-cloud-init.yaml`.
+>
+> **Se `/etc/netplan/` estiver vazio**, o instalador não recebeu DHCP (cabo do Adaptador 1
+> desconectado). Registre a evidência e siga para a **Aula 17**, que recupera esse cenário
+> criando o arquivo do zero. Não tente adivinhar o nome do arquivo.
 
 ### 7.2 Editar o arquivo do Netplan
 
@@ -672,6 +679,7 @@ Registre no documento do projeto integrador:
 | Falta espaço durante o `apt` | Snaps opcionais ou cache acumulado | `sudo apt clean`; não instale snaps opcionais; confira `df -h` |
 | `netplan apply` falha | Indentação com TAB ou nomes de interface errados | Use 2 espaços, confira `ip -br a` e rode `sudo netplan --debug apply` |
 | Sem internet na VM | Adaptador NAT desconectado | Confira **Adaptador 1 = NAT** e **Cabo conectado** |
+| `/etc/netplan/` vazio após a instalação | Instalador sem DHCP porque o cabo do NAT estava desconectado | Reconectar o cabo e criar o arquivo na Aula 17 |
 | Outra VM não responde ao ping | Rede interna diferente ou firewall | Confira o nome `intnet` nas duas VMs e o `ufw` |
 | SSH recusado | Serviço parado ou porta bloqueada | `sudo systemctl status ssh` e `sudo ufw allow OpenSSH` |
 | Teclado com teclas trocadas | Layout incorreto no instalador | `sudo dpkg-reconfigure keyboard-configuration` |
@@ -688,7 +696,7 @@ Esta aula entrega o servidor Linux base da NexaTech. O APP01 será usado para Ap
 DHCP de prática; o DB01 receberá o banco de dados. A instalação documentada e o snapshot
 `baseline-uc7` permitem voltar a um estado conhecido antes das próximas configurações.
 
-**O que fica em aberto:** operar serviços, processos, logs e agendamentos no Linux.
+**O que fica em aberto:** diagnosticar e configurar a rede do servidor Linux.
 
 **Impacto de negócio:** padronizar a instalação reduz erros, facilita a recuperação e garante que
 todos os alunos partam do mesmo ambiente.
